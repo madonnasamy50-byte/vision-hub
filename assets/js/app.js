@@ -307,7 +307,6 @@
 
   /* ---------------- top banner slides ---------------- */
   const BANNERS = () => [
-    { theme: "image", img: "assets/img/products/banner-zercon.webp", alt: "Zercon — The Art of Exceptional Eyewear. Exclusively owned by Vision Hub in Egypt & the Middle East", href: "#/shop" },
     { theme: "wine", img: "assets/img/products/banner-es2706-angle.webp", alt: "Zercon ES 2706", href: "#/offers",
       kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
       title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
@@ -465,6 +464,64 @@
     <section class="wrap shapes-sec">
       ${sectionHead(L("Shop by shape", "دوّر بالشكل"), L("Which shape suits you?", "إيه الشكل اللي يليق عليك؟"))}
       <div class="shape-chips">${Object.keys(SHAPES).map(k => `<a href="#/shop?shape=${k}">${shapeName(k)}</a>`).join("")}</div>
+    </section>`;
+  }
+
+
+  function viewAbout() {
+    const card = (icon, t, d) => `<div class="feat"><span class="feat__ic">${icon}</span><h3>${t}</h3><p>${d}</p></div>`;
+    const ic = {
+      leaf: `<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19l7-7"/></svg>`,
+      gem: `<svg viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/></svg>`,
+      star: `<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>`,
+      lock: `<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`
+    };
+    return `
+    <section class="about-hero">
+      <img src="assets/img/products/banner-zercon.webp" alt="Zercon — The Art of Exceptional Eyewear. Exclusively owned by Vision Hub in Egypt & the Middle East" fetchpriority="high">
+    </section>
+
+    <section class="wrap narrow about-intro">
+      <span class="eyebrow">${L("About us", "من نحن")}</span>
+      <h1 class="page-title">${L("Vision Hub — the home of <em>Zercon</em> in Egypt.", "فيجن هب: بيت <em>زيركون</em> في مصر.")}</h1>
+      <p>${L("Vision Hub is an eyewear house for people who see their glasses as part of who they are. From our showroom at The Market Mall in the Fifth Settlement, we bring you optical frames and sunglasses chosen one by one for their design, their comfort and the way they're made.", "فيجن هب بيت للنظارات لكل حد شايف إن نظارته جزء من شخصيته. من المعرض بتاعنا في ذا ماركت مول بالتجمع الخامس، بنقدّملك إطارات طبية ونظارات شمس متختارة واحدة واحدة على أساس التصميم والراحة وطريقة الصنع.")}</p>
+      <p>${L("At the heart of our collection is <b>Zercon</b>, a line of premium eyewear that Vision Hub owns exclusively in Egypt and the Middle East. You won't find it in any other store.", "وفي قلب مجموعتنا <b>زيركون</b>، خط نظارات بريميوم بتملكه فيجن هب حصريًا في مصر والشرق الأوسط. مش هتلاقيه في أي محل تاني.")}</p>
+    </section>
+
+    <section class="zercon-band">
+      <div class="zercon-band__in">
+        <div class="zercon-band__text">
+          <span class="eyebrow eyebrow--light">${L("The material", "الخامة")}</span>
+          <h2>${L("Crafted from<br><em>natural acetate.</em>", "مصنوعة من<br><em>أسيتات طبيعي.</em>")}</h2>
+          <p>${L("Zercon frames are made from natural acetate, a premium material that comes from plant fibres rather than ordinary plastic. It's the material chosen by the world's finest eyewear houses, and for good reason.", "إطارات زيركون مصنوعة من الأسيتات الطبيعي، وهي خامة بريميوم أصلها ألياف نباتية مش بلاستيك عادي. دي نفس الخامة اللي بتختارها أرقى بيوت النظارات في العالم، وليها أسبابها.")}</p>
+          <ul class="ticks">
+            <li>${L("<b>Colour that lives inside the material.</b> The patterns and tones are layered into the acetate itself, not painted on, so they don't fade or peel.", "<b>اللون جوه الخامة نفسها.</b> النقشات والألوان متطبّقة جوه الأسيتات مش مرشوشة عليه، علشان كده مش بتبهت ولا تتقشر.")}</li>
+            <li>${L("<b>Warm, light and comfortable.</b> Acetate feels soft on the skin and sits comfortably all day.", "<b>دافية وخفيفة ومريحة.</b> الأسيتات ملمسه ناعم على البشرة ومريح طول اليوم.")}</li>
+            <li>${L("<b>Made to fit you.</b> The frame can be gently heat-adjusted so it sits perfectly on your face.", "<b>بتتظبط على وشّك.</b> الإطار ممكن يتظبط بالحرارة بهدوء علشان يقعد على وشّك مظبوط.")}</li>
+            <li>${L("<b>Built to last.</b> A strong, flexible material with a deep, polished shine that stays beautiful for years.", "<b>معمولة تعيش.</b> خامة قوية ومرنة ولمعتها عميقة، وبتفضل حلوة سنين.")}</li>
+          </ul>
+        </div>
+        <div class="zercon-band__img">${imgTag("assets/img/products/banner-es2706-angle.webp", "Zercon natural acetate frame", "", "big")}</div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      ${sectionHead(L("Why Zercon", "ليه زيركون"), L("The art of exceptional eyewear", "فن النظارة الاستثنائية"))}
+      <div class="feats">
+        ${card(ic.lock, L("Exclusively at Vision Hub", "حصريًا في فيجن هب"), L("Zercon is owned exclusively by Vision Hub in Egypt and the Middle East. Every Zercon frame you buy comes from us.", "زيركون ملك فيجن هب حصريًا في مصر والشرق الأوسط. كل نظارة زيركون بتشتريها جاية من عندنا."))}
+        ${card(ic.leaf, L("Natural acetate", "أسيتات طبيعي"), L("A plant-based premium material with rich, lasting colour and a warm, comfortable feel.", "خامة بريميوم أصلها نباتي، ألوانها غنية وبتعيش، وملمسها دافي ومريح."))}
+        ${card(ic.gem, L("Uncompromised quality", "جودة من غير تنازلات"), L("Polished finishes, solid hinges and careful details, checked by our team before any frame reaches you.", "تشطيب لامع ومفصلات ثابتة وتفاصيل مدروسة، وفريقنا بيراجع كل إطار قبل ما يوصلك."))}
+        ${card(ic.star, L("Limited edition", "إصدارات محدودة"), L("Designs come in limited quantities, so your frame stays distinctive.", "التصميمات بتنزل بكميات محدودة، علشان نظارتك تفضل مميزة."))}
+      </div>
+    </section>
+
+    <section class="wrap narrow about-cta">
+      <h2>${L("Find your Zercon.", "لاقي الزيركون بتاعتك.")}</h2>
+      <p class="muted">${L("Shop online, try up to " + MAX + " frames at home, or visit us at " + S.addressEn + ".", "تسوّق أونلاين، أو جرّب لحد " + MAX + " نظارات في البيت، أو زورنا في " + S.address + ".")}</p>
+      <div class="hero__cta" style="justify-content:center">
+        <a class="btn btn--gold" href="#/shop">${L("Shop the collection", "تسوّق المجموعة")}</a>
+        <a class="btn btn--line" href="#/?s=visit">${L("Visit our store", "زورنا في الفرع")}</a>
+      </div>
     </section>`;
   }
 
@@ -698,7 +755,7 @@
     $("#footer").innerHTML = `
       <div class="footer__in">
         <div class="footer__brand"><a href="#/" class="logo-foot" aria-label="Vision Hub"><img src="assets/img/logo-full-light.png" alt="Vision Hub" width="110" height="112"></a><p>${L("Refined eyeglasses and sunglasses. Choose your colour and try them at home.", "نظارات طبية وشمسية بتصميمات راقية. اختار لونك وجرّب في بيتك.")}</p></div>
-        <div><h4>${L("Shop", "تسوّق")}</h4><a href="#/shop?type=optical">${L("Eyeglasses", "نظارات طبية")}</a><a href="#/shop?type=sun">${L("Sunglasses", "نظارات شمسية")}</a><a href="#/offers">${L("Offers", "العروض")}</a><a href="#/try-home">${L("Home Try-On", "التجربة المنزلية")}</a></div>
+        <div><h4>${L("Shop", "تسوّق")}</h4><a href="#/shop?type=optical">${L("Eyeglasses", "نظارات طبية")}</a><a href="#/shop?type=sun">${L("Sunglasses", "نظارات شمسية")}</a><a href="#/offers">${L("Offers", "العروض")}</a><a href="#/try-home">${L("Home Try-On", "التجربة المنزلية")}</a><a href="#/about">${L("About us & Zercon", "من نحن وزيركون")}</a></div>
         <div><h4>${L("Contact us", "تواصل معنا")}</h4><a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener">WhatsApp: <span dir="ltr">${esc(S.phone)}</span></a><a href="tel:${esc(S.phone)}">${L("Call", "اتصل")}: <span dir="ltr">${esc(S.phone)}</span></a><a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(L(S.addressEn, S.address))}</a></div>
         <div><h4>${L("Follow us", "تابعنا")}</h4><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a><a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
       </div>
@@ -751,6 +808,7 @@
     else if (parts[0] === "p") html = viewProduct(parts[1], q);
     else if (parts[0] === "checkout") html = viewCheckout();
     else if (parts[0] === "try-home") html = viewTryHome();
+    else if (parts[0] === "about") html = viewAbout();
     else if (parts[0] === "done") html = viewDone(q);
     else html = viewNotFound();
     if (parts[0] !== "checkout" && parts[0] !== "done") buyNow = null;
