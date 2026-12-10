@@ -459,4 +459,4 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .visit__badge{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(15,14,12,.75);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;padding:6px 14px;border-radius:20px;z-index:1;white-space:nowrap;border:1px solid rgba(205,177,132,.5)}
 .trust__visit a{border-bottom:1px solid var(--gold)}
 @media (max-width:900px){.visit__in{grid-template-columns:1fr;padding:60px 18px;gap:44px}.visit__text{text-align:center;display:flex;flex-direction:column;align-items:center}.visit__cta{justify-content:center}.visit__addr{text-align:start}.visit__phone{width:min(280px,80%)}}
-.reels{grid-template-columns:repeat(auto-fit,minmax(0,300px));justify-content:center;gap:20px}
+@media (min-width:901px){.reels{display:flex;justify-content:center;gap:20px}.reels .reel{flex:0 1 300px;width:auto}}
