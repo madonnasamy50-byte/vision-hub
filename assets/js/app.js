@@ -307,7 +307,7 @@
 
   /* ---------------- top banner slides ---------------- */
   const BANNERS = () => [
-    { theme: "navy", img: "assets/img/products/banner-tortoise.webp", alt: "Zercon tortoiseshell acetate frame", href: "#/offers",
+    { theme: "wine", img: "assets/img/products/banner-aviator-black.webp", alt: "Zercon black aviator sunglasses", href: "#/offers",
       kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
       title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
       sub: L("ON SUNGLASSES AND EYEGLASSES", "على النظارات الشمسية والطبية"),
