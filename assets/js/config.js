@@ -28,9 +28,11 @@ window.STORE = {
   videos: [
     "1Idk3k8hTs7ki42pffWgf--8N-lsP67br",
     "1m3TLxVb58_WX8DJK2oizeOts5Z41JErR",
-    "1M920RS9PLAl_ONGoE-JfEnoHy5rHeGYU",
     "13Pkh9BKqRpvOiL3TClZzHduvxNjq0kUC"
   ],
+
+  // "Visit our store" video (how to reach the branch) — Google Drive file ID.
+  storeVideo: "1M920RS9PLAl_ONGoE-JfEnoHy5rHeGYU",
 
   // Optional: Google Apps Script web-app URL that saves every order into a Google Sheet.
   // Leave empty to send orders by WhatsApp only.

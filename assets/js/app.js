@@ -332,7 +332,7 @@
       <div><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><span>${L("Pay when your glasses arrive", "ادفع لما النظارة توصلك")}</span></div>
       <div><b>${L("Home Try-On", "تجربة منزلية")}</b><span>${L(`Up to ${MAX} frames · EGP ${FEE}`, `لحد ${MAX} نظارات · ${FEE} ج.م`)}</span></div>
       <div><b>${L("Prescription lenses", "عدسات طبية بمقاسك")}</b><span>${L("Send your prescription, we prepare them", "ابعت الروشتة ونجهزها")}</span></div>
-      <div><b>${L("Visit our store", "فرعنا")}</b><span>${esc(L(S.addressEn, S.address))}</span></div>
+      <div class="trust__visit"><b><a href="#/?s=visit">${L("Visit our store", "فرعنا")}</a></b><span>${esc(L(S.addressEn, S.address))}</span></div>
     </section>
 
     <section class="wrap">
@@ -392,6 +392,31 @@
       ${grid(optical)}
     </section>
 
+
+    ${S.storeVideo ? `<section class="visit" id="visit">
+      <div class="visit__in">
+        <div class="visit__text">
+          <span class="eyebrow eyebrow--light">${L("Visit our store", "زورنا في الفرع")}</span>
+          <h2>${L("Come try them<br><em>in person.</em>", "تعالى جرّبهم<br><em>على الطبيعة.</em>")}</h2>
+          <p>${L("Our showroom is waiting for you, with every frame on display and our team ready to help you find the one. Watch the video to see exactly how to reach us.", "المعرض بتاعنا مستنيك، كل النظارات معروضة وفريقنا جاهز يساعدك تلاقي اللي تليق عليك. اتفرج على الفيديو وهتعرف توصلنا بالظبط.")}</p>
+          <div class="visit__addr">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <div><b>${esc(L(S.addressEn, S.address))}</b><span>${L("New Cairo", "القاهرة الجديدة")}</span></div>
+          </div>
+          <div class="visit__cta">
+            <a class="btn btn--gold" href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${L("Get directions", "افتح الموقع على الخريطة")}</a>
+            <a class="btn btn--line-light" href="https://wa.me/${S.whatsapp}?text=${encodeURIComponent(L("Hi Vision Hub, I'd like to visit the store.", "أهلاً فيجن هب، حابب أزوركم في الفرع."))}" target="_blank" rel="noopener">${L("Message us on WhatsApp", "كلّمنا واتساب")}</a>
+          </div>
+        </div>
+        <div class="visit__phone">
+          <button class="reel visit__reel" data-video="${esc(S.storeVideo)}" aria-label="${L("Play the directions video", "شغّل فيديو الوصول للفرع")}">
+            <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(S.storeVideo)}&sz=w600" alt="" loading="lazy" decoding="async">
+            <span class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="visit__badge">${L("How to find us", "إزاي توصلنا")}</span>
+          </button>
+        </div>
+      </div>
+    </section>` : ""}
     <section class="wrap shapes-sec">
       ${sectionHead(L("Shop by shape", "دوّر بالشكل"), L("Which shape suits you?", "إيه الشكل اللي يليق عليك؟"))}
       <div class="shape-chips">${Object.keys(SHAPES).map(k => `<a href="#/shop?shape=${k}">${shapeName(k)}</a>`).join("")}</div>
@@ -666,7 +691,7 @@
   function winterize() {
     if (!S.winter) return;
     document.body.classList.add("winter");
-    $$(".offer-band, .offers-hero, .try-hero, .footer").forEach(el => snow(el, "#ffffff", 0.9));
+    $$(".offer-band, .offers-hero, .try-hero, .footer, .visit").forEach(el => snow(el, "#ffffff", 0.9));
     snow($(".hero__visual"), "#9fb6c9", 0.7);
   }
 
@@ -691,6 +716,7 @@
     renderTrayBits(); renderCartBits(); winterize();
     if (!route.keepScroll) window.scrollTo(0, 0);
     route.keepScroll = false;
+    if (q.s) { const el = document.getElementById(q.s); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60); }
   }
   route.keepScroll = true;
   window.addEventListener("hashchange", route);
