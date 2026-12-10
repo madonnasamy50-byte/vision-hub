@@ -307,7 +307,7 @@
 
   /* ---------------- top banner slides ---------------- */
   const BANNERS = () => [
-    { theme: "wine", img: "assets/img/products/banner-es2706-angle.webp", alt: "Zercon ES 2706", href: "#/offers",
+    { theme: "navy", img: "assets/img/products/banner-tortoise.webp", alt: "Zercon tortoiseshell acetate frame", href: "#/offers",
       kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
       title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
       sub: L("ON SUNGLASSES AND EYEGLASSES", "على النظارات الشمسية والطبية"),
@@ -501,7 +501,7 @@
             <li>${L("<b>Built to last.</b> A strong, flexible material with a deep, polished shine that stays beautiful for years.", "<b>معمولة تعيش.</b> خامة قوية ومرنة ولمعتها عميقة، وبتفضل حلوة سنين.")}</li>
           </ul>
         </div>
-        <div class="zercon-band__img">${imgTag("assets/img/products/banner-es2706-angle.webp", "Zercon natural acetate frame", "", "big")}</div>
+        <div class="zercon-band__img">${imgTag("assets/img/products/banner-tortoise.webp", "Zercon natural acetate frame", "", "big")}</div>
       </div>
     </section>
 
