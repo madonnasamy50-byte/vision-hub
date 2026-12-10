@@ -75,6 +75,7 @@
 
   /* image sizes: WordPress keeps resized copies; try the light one first, fall back to the original */
   function sizes(url, wanted) {
+    if (!url.includes("visionhubeg.com")) return [url]; // our own uploaded photos: use as-is
     const m = url.match(/^(.*?)(-scaled)?\.(png|jpe?g|webp)$/i);
     if (!m) return [url];
     return [...wanted.map(w => `${m[1]}-${w}x${w}.${m[3]}`), url];

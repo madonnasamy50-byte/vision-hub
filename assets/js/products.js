@@ -534,8 +534,8 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c3-2-side-scaled.png"
+     "assets/img/products/es-2706-c3-front.webp",
+     "assets/img/products/es-2706-c3-angle.webp"
     ]
    },
    {
