@@ -1,0 +1,2169 @@
+/* Vision Hub catalogue — generated from visionhubeg.com. Edit prices/colors here. */
+window.PRODUCTS = [
+ {
+  "id": "es-3709",
+  "model": "ES 3709",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2800,
+  "was": 3500,
+  "best": true,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c2-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3707",
+  "model": "ES 3707",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2320,
+  "was": 2900,
+  "best": true,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c2-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3706",
+  "model": "ES 3706",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": true,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3703",
+  "model": "ES 3703",
+  "type": "sun",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3600,
+  "was": 4500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c2-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3702",
+  "model": "ES 3702",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3702-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3702-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3608",
+  "model": "ES 3608",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": true,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3608-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3608-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3608-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3608-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3606",
+  "model": "ES 3606",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3606-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3606-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3604",
+  "model": "ES 3604",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3602",
+  "model": "ES 3602",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c2-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3404",
+  "model": "ES 3404",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c3-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "نبيتي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3403",
+  "model": "ES 3403",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c2-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "بني",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3402",
+  "model": "ES 3402",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3402-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3402-c1-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3401",
+  "model": "ES 3401",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3401-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3401-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3304",
+  "model": "ES 3304",
+  "type": "sun",
+  "gender": "u",
+  "shape": "hex",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3304-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3304-c1-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3303",
+  "model": "ES 3303",
+  "type": "sun",
+  "gender": "u",
+  "shape": "hex",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3303-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3303-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3301",
+  "model": "ES 3301",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2901",
+  "model": "ES 2901",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2901-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2901-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2803",
+  "model": "ES 2803",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2803-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2803-c1-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2802",
+  "model": "ES 2802",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2802-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2802-c1-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2801",
+  "model": "ES 2801",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2706",
+  "model": "ES 2706",
+  "type": "sun",
+  "gender": "w",
+  "shape": "hex",
+  "price": 3600,
+  "was": 4500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c3-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "وردي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2704",
+  "model": "ES 2704",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود وهافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c1-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "وردي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2702",
+  "model": "ES 2702",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود وهافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2702-c1-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2702-c1-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2506",
+  "model": "ES 2506",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "رمادي شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2506-c3-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2506-c3-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2505",
+  "model": "ES 2505",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "بني هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c2-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c2-2-side-scaled.png"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-2504",
+  "model": "ES 2504",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": true,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "بني وسماوي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2504-c4-1-front-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2504-c4-2-side-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10145",
+  "model": "ES-3D 10145",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": true,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C5",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c5-scaled.png"
+    ]
+   },
+   {
+    "code": "C2",
+    "color": "أحمر متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c2-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-9012",
+  "model": "ES-3D 9012",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": true,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "كحلي متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c4-scaled.png"
+    ]
+   },
+   {
+    "code": "C5",
+    "color": "أسود متدرج إلى أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10258",
+  "model": "ES-3D 10258",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10258-c1.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10258-c1-.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10051",
+  "model": "ES-3D 10051",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c4-scaled.png"
+    ]
+   },
+   {
+    "code": "C5",
+    "color": "بني متدرج إلى عسلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10188",
+  "model": "ES-3D 10188",
+  "type": "optical",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c1-upscaled-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c1-upscaled-1-scaled.png"
+    ]
+   },
+   {
+    "code": "C3",
+    "color": "كحلي متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c3-upscaled-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c3-upscaled-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "بنفسجي متدرج إلى أخضر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c4-upscaled-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c4-upscaled-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-2201",
+  "model": "ES-3D 2201",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C5",
+    "color": "أخضر غامق متدرج إلى بني",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-2201-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-2201-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10175",
+  "model": "ES-3D 10175",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "رمادي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c3--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c3-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c4-upscaled-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c4-upscaled-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-4378",
+  "model": "ES-3D 4378",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "بني وأصفر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c4-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-6005",
+  "model": "ES-3D 6005",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c2-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Zercon-Eyewear-Studio-Shot.png"
+    ]
+   },
+   {
+    "code": "C3",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c3--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c3-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c4-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-23sa050",
+  "model": "ES-3D 23SA050",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-23sa050-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-23sa050-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-5345",
+  "model": "ES-3D 5345",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C3",
+    "color": "بنفسجي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c3--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c3-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10046",
+  "model": "ES-3D 10046",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C2",
+    "color": "بنفسجي متدرج إلى ليلكي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c2--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c2-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10139",
+  "model": "ES-3D 10139",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "أسود متدرج إلى أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c4-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-6105",
+  "model": "ES-3D 6105",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c2--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c2-scaled.png"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "كحلي متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c4-scaled.png"
+    ]
+   },
+   {
+    "code": "C5",
+    "color": "أسود متدرج إلى أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-6006",
+  "model": "ES-3D 6006",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2320,
+  "was": 2900,
+  "best": true,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6006-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/9d3fbe8d-5933-4463-9b8b-110f5dc3c656.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-4379",
+  "model": "ES-3D 4379",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4379-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4379-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10346",
+  "model": "ES-3D 10346",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10346-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Zercon-Eyewear-Three-Quarter-Product-Shot.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-4487",
+  "model": "ES-3D 4487",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c2--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c2-scaled.png"
+    ]
+   },
+   {
+    "code": "C3",
+    "color": "شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c3--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c3-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-9010",
+  "model": "ES-3D 9010",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "أسود متدرج إلى أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9010-c3--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9010-c3-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10137",
+  "model": "ES-3D 10137",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C4",
+    "color": "أسود متدرج إلى أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10137-c4--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10137-c4-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-7151",
+  "model": "ES-3D 7151",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-7151-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-7151-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10038",
+  "model": "ES-3D 10038",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C5",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10038-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10038-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10149",
+  "model": "ES-3D 10149",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "أزرق متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10149-c2--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10149-c2-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10176",
+  "model": "ES-3D 10176",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "عنابي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10176-c3-upscaled-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10176-c3-upscaled-1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10154",
+  "model": "ES-3D 10154",
+  "type": "optical",
+  "gender": "w",
+  "shape": "classic",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "C5",
+    "color": "كحلي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10154-c5--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10154-c5-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10153",
+  "model": "ES-3D 10153",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10153-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10153-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-3d-10024",
+  "model": "ES-3D 10024",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10024-c1--scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10024-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-40051",
+  "model": "AS 40051",
+  "type": "optical",
+  "gender": "u",
+  "shape": "metal",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c7",
+    "color": "رمادي معدني",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-1542",
+  "model": "AS 1542",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c1-copy--scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c1-copy-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "أحمر",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c4--scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c4-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-6807",
+  "model": "AS 6807",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 2000,
+  "was": 2500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "أسود وأزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-6807-c2-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-6807-c2-1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-1506",
+  "model": "AS 1506",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1506-c2--scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1506-c2-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-9010",
+  "model": "AS 9010",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9010-c1-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9010-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-5200",
+  "model": "AS 5200",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-5200-c3-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-5200-c3-1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-2502",
+  "model": "AS 2502",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2800,
+  "was": 3500,
+  "best": true,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-2502-c1--scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-2502-c1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-9009",
+  "model": "AS 9009",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9009-c1-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9009-c1-scaled.png"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3288",
+  "model": "AN3288",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-3288-c1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-3288-c1--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an13459",
+  "model": "AN13459",
+  "type": "optical",
+  "gender": "w",
+  "shape": "cat",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "بنفسجي متدرج إلى ليلكي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13459-c3-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13459-c3--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an13451",
+  "model": "AN13451",
+  "type": "optical",
+  "gender": "w",
+  "shape": "classic",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C8",
+    "color": "وردي شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13451-c8-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13451-c8--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an6104",
+  "model": "AN6104",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "B1",
+    "color": "فضي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-6104-B1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-6104-B1--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2434",
+  "model": "AN2434",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C03",
+    "color": "رمادي غامق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2434-c03-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2434-c03--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2287",
+  "model": "AN2287",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2287-c1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2287-c1--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an18004",
+  "model": "AN18004",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-18004-c3-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-18004-c3-1-1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an5972",
+  "model": "AN5972",
+  "type": "optical",
+  "gender": "u",
+  "shape": "classic",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-5972-c1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-5972-c1--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2364",
+  "model": "AN2364",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C6",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2364-c6-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2364-c6--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an8012",
+  "model": "AN8012",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 3160,
+  "was": 3950,
+  "best": true,
+  "variants": [
+   {
+    "code": "C4",
+    "color": "أسود ورمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-8012-c4-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-8012-c4--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2007",
+  "model": "AN2007",
+  "type": "sun",
+  "gender": "w",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c1-1-scaled.png",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c1-scaled.png"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي متدرج إلى أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c3-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c3-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بنفسجي متدرج إلى شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c2-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c2-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "رمادي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c4-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c4-1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2002",
+  "model": "AN2002",
+  "type": "sun",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "M1",
+    "color": "أسود وذهبي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-m1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-m1-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "A1",
+    "color": "رمادي غامق وفضي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-A1-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-A1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "B1",
+    "color": "كحلي وفضي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1--scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an1067",
+  "model": "AN1067",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "بني غامق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-c1-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-c1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "M1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-M1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-M1-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "A3",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A3-move-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A3-move-scaled.jpg"
+    ]
+   },
+   {
+    "code": "A4",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A4-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A4-1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2008",
+  "model": "AN2008",
+  "type": "sun",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c1-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "شفاف",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c2-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "أزرق وبني منقوش",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an1041",
+  "model": "AN1041",
+  "type": "sun",
+  "gender": "u",
+  "shape": "classic",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "A2",
+    "color": "أسود وفضي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an1017",
+  "model": "AN1017",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": true,
+  "variants": [
+   {
+    "code": "A1",
+    "color": "أسود وفضي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-A1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-A1-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني غامق ونحاسي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-c2-1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-c2-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2003",
+  "model": "AN2003",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c1-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني غامق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c2-1-scaled.jpg"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "رمادي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c4-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c4-1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2001",
+  "model": "AN2001",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2001-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2001-c2-1-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa815",
+  "model": "SA815",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": true,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-815-c1-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-815-c1--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa302",
+  "model": "SA302",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-16-at-6.40.28-PM.jpeg"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "أزرق",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c4-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c4--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa303",
+  "model": "SA303",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-303-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-303-c2--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa8202",
+  "model": "SA8202",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "أسود",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-8202-c3-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-8202-c3--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa308",
+  "model": "SA308",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "بني",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-308-c3-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-16-at-6.40.04-PM.jpeg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa304",
+  "model": "SA304",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C6",
+    "color": "أزرق ورمادي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-304-c6-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-304-c6--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa307",
+  "model": "SA307",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C6",
+    "color": "أزرق ورمادي مخطط",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-307-c6-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-307-c6--scaled.jpeg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa0866",
+  "model": "SA0866",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C2",
+    "color": "رمادي",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-0866-c2-scaled.jpg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-0866-c2--scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa3023",
+  "model": "SA3023",
+  "type": "optical",
+  "gender": "u",
+  "shape": "round",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C6",
+    "color": "هافانا",
+    "img": [
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-3023-c6-scaled.jpg"
+    ]
+   }
+  ]
+ }
+];
