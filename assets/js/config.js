@@ -23,16 +23,12 @@ window.STORE = {
     fee: 150                         // service fee in EGP
   },
 
-  // Videos on the home page: Google Drive file IDs (the part after /d/ in the link).
-  // Each file must be shared as "Anyone with the link".
-  videos: [
-    "1Idk3k8hTs7ki42pffWgf--8N-lsP67br",
-    "1m3TLxVb58_WX8DJK2oizeOts5Z41JErR",
-    "13Pkh9BKqRpvOiL3TClZzHduvxNjq0kUC"
-  ],
-
-  // "Visit our store" video (how to reach the branch) — Google Drive file ID.
-  storeVideo: "1M920RS9PLAl_ONGoE-JfEnoHy5rHeGYU",
+  // Videos are stored in the GitHub repo (assets/video) and served fast through the jsDelivr CDN.
+  // To add a video: put the .mp4 + a .jpg cover in assets/video, push, then add its name below
+  // and update the commit id in mediaBase.
+  mediaBase: "https://cdn.jsdelivr.net/gh/madonnasamy50-byte/vision-hub@538afcabaf0a8f8384d16ed5202e0ec3c21ad310/assets/video/",
+  videos: ["reel-1", "reel-2", "reel-3"],      // home page reels (each needs NAME.mp4 + NAME.jpg)
+  storeVideo: "store",                          // "Visit our store" directions video
 
   // Optional: Google Apps Script web-app URL that saves every order into a Google Sheet.
   // Leave empty to send orders by WhatsApp only.

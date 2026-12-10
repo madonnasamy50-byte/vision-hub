@@ -363,7 +363,7 @@
     ${(S.videos || []).length ? `<section class="wrap reels-sec">
       ${sectionHead(L("Vision Hub in motion", "فيجن هب بالفيديو"), L("See the frames up close", "شوف النظارات على الطبيعة"), [L("Follow on Instagram", "تابعنا على إنستجرام"), S.instagram])}
       <div class="reels">${S.videos.map((id, k) => `<button class="reel" data-video="${esc(id)}" aria-label="${L("Play video", "شغّل الفيديو")} ${k + 1}">
-        <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w600" alt="" loading="lazy" decoding="async">
+        <img src="${S.mediaBase}${encodeURIComponent(id)}.jpg" alt="" loading="lazy" decoding="async">
         <span class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>
       </button>`).join("")}</div>
     </section>` : ""}
@@ -411,7 +411,7 @@
         </div>
         <div class="visit__phone">
           <button class="reel visit__reel" data-video="${esc(S.storeVideo)}" aria-label="${L("Play the directions video", "شغّل فيديو الوصول للفرع")}">
-            <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(S.storeVideo)}&sz=w600" alt="" loading="lazy" decoding="async">
+            <img src="${S.mediaBase}${encodeURIComponent(S.storeVideo)}.jpg" alt="" loading="lazy" decoding="async">
             <span class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>
             <span class="visit__badge">${L("How to find us", "إزاي توصلنا")}</span>
           </button>
@@ -750,7 +750,9 @@
     const vid = t.closest("[data-video]");
     if (vid) {
       const id = vid.dataset.video;
-      vid.outerHTML = `<div class="reel reel--on"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vision Hub video"></iframe></div>`;
+      // stop any other playing video, then play this one in place
+      $$(".reel--on video").forEach(v => v.pause());
+      vid.outerHTML = `<div class="reel reel--on"><video src="${S.mediaBase}${encodeURIComponent(id)}.mp4" poster="${S.mediaBase}${encodeURIComponent(id)}.jpg" controls autoplay playsinline preload="auto"></video></div>`;
       return;
     }
     const th = t.closest(".thumb");
