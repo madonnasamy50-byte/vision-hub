@@ -498,3 +498,17 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
   .slide__sub{margin-bottom:22px}
   .banner__arrow{display:none}
 }
+/* full-image slide (artwork with its own text) */
+.slide--image{background:#fff;padding:0;display:block}
+.slide__full{display:block;width:100%;height:100%}
+.slide__full img{width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transform:scale(1.03);transition:opacity 1s,transform 1.4s var(--ease)}
+.slide--image.is-on .slide__full img{opacity:1;transform:none}
+.banner.is-light .banner__arrow{background:rgba(15,14,12,.08);color:var(--ink)}
+.banner.is-light .banner__arrow:hover{background:rgba(15,14,12,.16)}
+.banner.is-light .banner__dots button{background:rgba(15,14,12,.2)}
+.banner.is-light .banner__dots button.on{background:var(--ink)}
+.banner.is-light canvas.snow{opacity:0;transition:opacity .6s}
+.banner canvas.snow{transition:opacity .6s}
+@media (min-width:901px){.banner:has(.slide--image){height:min(82vh,calc(100vw / 2.4))}}
+@media (max-width:900px){.slide--image{padding:0}.slide__full img{height:auto;aspect-ratio:1537/640}}
+@media (max-width:900px){.slide:not(.is-on){display:none}.slide--image.is-on{display:block}.slide--image .slide__full{height:auto}.banner.is-light .banner__dots{bottom:10px}.slide--image{padding-bottom:28px}}

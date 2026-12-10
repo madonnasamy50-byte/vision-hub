@@ -307,6 +307,7 @@
 
   /* ---------------- top banner slides ---------------- */
   const BANNERS = () => [
+    { theme: "image", img: "assets/img/products/banner-zercon.webp", alt: "Zercon — The Art of Exceptional Eyewear. Exclusively owned by Vision Hub in Egypt & the Middle East", href: "#/shop" },
     { theme: "wine", img: "assets/img/products/banner-es2706-angle.webp", alt: "Zercon ES 2706", href: "#/offers",
       kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
       title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
@@ -325,11 +326,12 @@
     const n = (i + s.length) % s.length;
     s.forEach((x, k) => x.classList.toggle("is-on", k === n));
     $$(".banner__dots button").forEach((d, k) => d.classList.toggle("on", k === n));
+    $(".banner").classList.toggle("is-light", s[n].hasAttribute("data-light"));
     return cur;
   }
   function startBanner() {
     clearInterval(slideT);
-    if (!$(".banner") || reduceMotionBanner) return;
+    if (!$(".banner") || reduceMotionBanner || innerWidth <= 900) return; // on phones slides have different heights, so no auto-advance (avoids the page jumping)
     slideT = setInterval(() => { if (!document.hidden) showSlide($$(".banner .slide").findIndex(x => x.classList.contains("is-on")) + 1); }, 6000);
   }
   const reduceMotionBanner = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -341,9 +343,11 @@
     const optical = P.filter(p => p.type === "optical" && p.variants.length > 1).slice(0, 8);
     const pick = id => byId[id] ? byId[id].variants[0].img[0] : P[0].variants[0].img[0];
     return `
-    <section class="banner" aria-roledescription="carousel" aria-label="${L("Offers", "العروض")}">
+    <section class="banner${BANNERS()[0].theme === "image" ? " is-light" : ""}" aria-roledescription="carousel" aria-label="${L("Offers", "العروض")}">
       <div class="banner__track">
-        ${BANNERS().map((b, k) => `<div class="slide slide--${b.theme}${k ? "" : " is-on"}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
+        ${BANNERS().map((b, k) => b.theme === "image" ? `<div class="slide slide--image${k ? "" : " is-on"}" data-light role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
+          <a class="slide__full" href="${b.href}"><img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>
+        </div>` : `<div class="slide slide--${b.theme}${k ? "" : " is-on"}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
           <a class="slide__media" href="${b.href}">${`<img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`}</a>
           <div class="slide__text">
             <span class="slide__kicker">${b.kicker}</span>
