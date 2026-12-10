@@ -596,9 +596,10 @@ html[lang=en] .feat h3{font-family:var(--lat);font-size:22px}
 .nav a{white-space:nowrap}
 .zercon-band__img{background:radial-gradient(circle,rgba(205,177,132,.18),transparent 65%);padding:30px 0}
 .zercon-band__img img{box-shadow:none;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));animation:floaty 6s ease-in-out infinite}
-@media (max-width:1320px){.nav{gap:15px;font-size:13.5px}.nav a[href="#/about"]{display:none}}
+@media (max-width:1320px){.nav{gap:14px;font-size:13.5px}}
 @media (max-width:1100px){.nav{gap:12px;font-size:13px}}
 .zercon-band__img{background:radial-gradient(closest-side,rgba(205,177,132,.16),transparent)}
 html,body{overflow-x:clip}
 .drawer{visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .drawer.open{visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+@media (max-width:1180px){.nav{display:none}.menu-btn{display:grid}}
