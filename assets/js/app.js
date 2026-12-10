@@ -304,6 +304,36 @@
   const sectionHead = (eyebrow, h, link) => `<div class="sec-head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2></div>${link ? `<a class="link-arrow" href="${link[1]}"${link[1].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${link[0]}</a>` : ""}</div>`;
   const offerLabel = () => L(S.offerLabelEn || "20% off all eyewear", S.offerLabel);
 
+
+  /* ---------------- top banner slides ---------------- */
+  const BANNERS = () => [
+    { theme: "wine", img: "assets/img/products/banner-es2706-angle.webp", alt: "Zercon ES 2706", href: "#/offers",
+      kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
+      title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
+      sub: L("ON SUNGLASSES AND EYEGLASSES", "على النظارات الشمسية والطبية"),
+      cta: L("Shop the sale", "تسوّق العروض") },
+    { theme: "navy", img: "assets/img/products/banner-es2706-front.webp", alt: "Zercon ES 2706", href: "#/try-home",
+      kicker: L("Home Try-On", "التجربة المنزلية"),
+      title: L(`TRY ${MAX} FRAMES<br>AT HOME`, `جرّب ${MAX} نظارات<br>في بيتك`),
+      sub: L("PAY ONLY FOR THE ONE YOU KEEP", "وادفع بس تمن اللي هتخليها"),
+      cta: L("Start Home Try-On", "ابدأ التجربة المنزلية") }
+  ];
+  let slideT;
+  function showSlide(i) {
+    const s = $$(".banner .slide"); if (!s.length) return;
+    const cur = s.findIndex(x => x.classList.contains("is-on"));
+    const n = (i + s.length) % s.length;
+    s.forEach((x, k) => x.classList.toggle("is-on", k === n));
+    $$(".banner__dots button").forEach((d, k) => d.classList.toggle("on", k === n));
+    return cur;
+  }
+  function startBanner() {
+    clearInterval(slideT);
+    if (!$(".banner") || reduceMotionBanner) return;
+    slideT = setInterval(() => { if (!document.hidden) showSlide($$(".banner .slide").findIndex(x => x.classList.contains("is-on")) + 1); }, 6000);
+  }
+  const reduceMotionBanner = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function viewHome() {
     const best = P.filter(p => p.best).slice(0, 8);
     const hero = byId["es-3709"] || P[0];
@@ -311,22 +341,21 @@
     const optical = P.filter(p => p.type === "optical" && p.variants.length > 1).slice(0, 8);
     const pick = id => byId[id] ? byId[id].variants[0].img[0] : P[0].variants[0].img[0];
     return `
-    <section class="hero">
-      <div class="hero__text">
-        <span class="eyebrow">${L("❄ The Winter 2026 Collection", "❄ مجموعة شتاء ٢٠٢٦")}</span>
-        <h1>${L("Eyewear that<br><em>speaks for you.</em>", "نظارتك<br><em>بتتكلم عنك.</em>")}</h1>
-        <p>${L("Refined optical frames and sunglasses in multiple colours. Choose, try at home, and pay on delivery.", "إطارات طبية ونظارات شمس بتصميمات راقية وألوان متعددة. اختار، جرّب في البيت، وادفع عند الاستلام.")}</p>
-        <div class="hero__cta">
-          <a class="btn btn--gold" href="#/shop">${L("Shop the collection", "تسوّق المجموعة")}</a>
-          <a class="btn btn--line" href="#/try-home">${L(`Try ${MAX} frames at home`, `جرّب ${MAX} نظارات في البيت`)}</a>
-        </div>
-        <div class="hero__offer"><b>${esc(offerLabel())}</b><span>${L("The discounted price is shown on every frame", "السعر بعد الخصم ظاهر على كل نظارة")}</span></div>
+    <section class="banner" aria-roledescription="carousel" aria-label="${L("Offers", "العروض")}">
+      <div class="banner__track">
+        ${BANNERS().map((b, k) => `<div class="slide slide--${b.theme}${k ? "" : " is-on"}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
+          <a class="slide__media" href="${b.href}">${`<img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`}</a>
+          <div class="slide__text">
+            <span class="slide__kicker">${b.kicker}</span>
+            <h1 class="slide__title">${b.title}</h1>
+            <p class="slide__sub">${b.sub}</p>
+            <a class="slide__cta" href="${b.href}">${b.cta}</a>
+          </div>
+        </div>`).join("")}
       </div>
-      <div class="hero__visual">
-        <div class="hero__ring"></div>
-        ${imgTag(hero.variants[0].img[0], title(hero), "hero__img", "big", true)}
-        <div class="hero__chip"><span>${esc(hero.model)}</span><b>${money(hero.price)}</b></div>
-      </div>
+      <button class="banner__arrow banner__arrow--prev" data-slide="-1" aria-label="${L("Previous", "السابق")}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="banner__arrow banner__arrow--next" data-slide="1" aria-label="${L("Next", "التالي")}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="banner__dots">${BANNERS().map((_, k) => `<button class="${k ? "" : "on"}" data-goto="${k}" aria-label="${k + 1}"></button>`).join("")}</div>
     </section>
 
     <section class="trust">
@@ -692,8 +721,7 @@
   function winterize() {
     if (!S.winter) return;
     document.body.classList.add("winter");
-    $$(".offer-band, .offers-hero, .try-hero, .footer, .visit").forEach(el => snow(el, "#ffffff", 0.9));
-    snow($(".hero__visual"), "#9fb6c9", 0.7);
+    $$(".offer-band, .offers-hero, .try-hero, .footer, .visit, .banner").forEach(el => snow(el, "#ffffff", 0.9));
   }
 
   /* ---------------- router ---------------- */
@@ -714,7 +742,7 @@
     app.innerHTML = html;
     closeAll(); $("#search").hidden = true; $("#toast").classList.remove("show");
     $$(".nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === location.hash));
-    renderTrayBits(); renderCartBits(); winterize();
+    renderTrayBits(); renderCartBits(); winterize(); startBanner();
     if (!route.keepScroll) window.scrollTo(0, 0);
     route.keepScroll = false;
     if (q.s) { const el = document.getElementById(q.s); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60); }
@@ -755,6 +783,10 @@
       vid.outerHTML = `<div class="reel reel--on"><video src="${S.mediaBase}${encodeURIComponent(id)}.mp4" poster="${S.mediaBase}${encodeURIComponent(id)}.jpg" controls autoplay playsinline preload="auto"></video></div>`;
       return;
     }
+    const sl = t.closest("[data-slide]");
+    if (sl) { const cur = $$(".banner .slide").findIndex(x => x.classList.contains("is-on")); const dir = AR() ? -1 : 1; showSlide(cur + (+sl.dataset.slide) * dir); startBanner(); return; }
+    const gt = t.closest("[data-goto]");
+    if (gt) { showSlide(+gt.dataset.goto); startBanner(); return; }
     const th = t.closest(".thumb");
     if (th) {
       const host = th.closest(".pdp"), p = byId[host.dataset.id], v = variant(p, host.dataset.code);
