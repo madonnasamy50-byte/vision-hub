@@ -23,6 +23,15 @@ window.STORE = {
     fee: 150                         // service fee in EGP
   },
 
+  // Videos on the home page: Google Drive file IDs (the part after /d/ in the link).
+  // Each file must be shared as "Anyone with the link".
+  videos: [
+    "1Idk3k8hTs7ki42pffWgf--8N-lsP67br",
+    "1m3TLxVb58_WX8DJK2oizeOts5Z41JErR",
+    "1M920RS9PLAl_ONGoE-JfEnoHy5rHeGYU",
+    "13Pkh9BKqRpvOiL3TClZzHduvxNjq0kUC"
+  ],
+
   // Optional: Google Apps Script web-app URL that saves every order into a Google Sheet.
   // Leave empty to send orders by WhatsApp only.
   orderWebhook: "",

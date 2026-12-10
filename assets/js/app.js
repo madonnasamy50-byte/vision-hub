@@ -300,7 +300,7 @@
   };
 
   /* ---------------- views ---------------- */
-  const sectionHead = (eyebrow, h, link) => `<div class="sec-head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2></div>${link ? `<a class="link-arrow" href="${link[1]}">${link[0]}</a>` : ""}</div>`;
+  const sectionHead = (eyebrow, h, link) => `<div class="sec-head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2></div>${link ? `<a class="link-arrow" href="${link[1]}"${link[1].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${link[0]}</a>` : ""}</div>`;
   const offerLabel = () => L(S.offerLabelEn || "20% off all eyewear", S.offerLabel);
 
   function viewHome() {
@@ -358,6 +358,14 @@
       </div>
     </section>
 
+
+    ${(S.videos || []).length ? `<section class="wrap reels-sec">
+      ${sectionHead(L("Vision Hub in motion", "فيجن هب بالفيديو"), L("See the frames up close", "شوف النظارات على الطبيعة"), [L("Follow on Instagram", "تابعنا على إنستجرام"), S.instagram])}
+      <div class="reels">${S.videos.map((id, k) => `<button class="reel" data-video="${esc(id)}" aria-label="${L("Play video", "شغّل الفيديو")} ${k + 1}">
+        <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w600" alt="" loading="lazy" decoding="async">
+        <span class="reel__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>
+      </button>`).join("")}</div>
+    </section>` : ""}
     <section class="wrap">
       ${sectionHead(L("Winter sun", "شمس الشتا"), L("Sunglasses for bright winter days", "نظارات شمس لأيام الشتا المشمسة"), [L("All sunglasses", "كل الشمسية"), "#/shop?type=sun"])}
       ${grid(newSun)}
@@ -710,6 +718,12 @@
         $$(".sw", host).forEach(s => s.setAttribute("aria-checked", s.dataset.code === v.code));
         renderTrayBits();
       } else selectCardVariant(host, sw.dataset.code);
+      return;
+    }
+    const vid = t.closest("[data-video]");
+    if (vid) {
+      const id = vid.dataset.video;
+      vid.outerHTML = `<div class="reel reel--on"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay; fullscreen" allowfullscreen title="Vision Hub video"></iframe></div>`;
       return;
     }
     const th = t.closest(".thumb");
