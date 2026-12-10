@@ -313,27 +313,37 @@
       title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
       sub: L("ON SUNGLASSES AND EYEGLASSES", "على النظارات الشمسية والطبية"),
       cta: L("Shop the sale", "تسوّق العروض") },
-    { theme: "navy", img: "assets/img/products/banner-es2706-front.webp", alt: "Zercon ES 2706", href: "#/try-home",
+    { theme: "champagne", light: true, img: "assets/img/products/banner-es25647-gold.webp", alt: "Zercon ES 25647 gold rimless", href: "#/try-home",
       kicker: L("Home Try-On", "التجربة المنزلية"),
       title: L(`TRY ${MAX} FRAMES<br>AT HOME`, `جرّب ${MAX} نظارات<br>في بيتك`),
       sub: L("PAY ONLY FOR THE ONE YOU KEEP", "وادفع بس تمن اللي هتخليها"),
       cta: L("Start Home Try-On", "ابدأ التجربة المنزلية") }
   ];
+  // split a title into animated words (each word rises in, one after another)
+  const animWords = html => { let i = 0; return html.split("<br>").map(line => line.trim().split(/\s+/).map(w => `<span class="w" style="--i:${i++}"><span>${w}</span></span>`).join(" ")).join("<br>"); };
   let slideT;
   function showSlide(i) {
     const s = $$(".banner .slide"); if (!s.length) return;
     const cur = s.findIndex(x => x.classList.contains("is-on"));
     const n = (i + s.length) % s.length;
     s.forEach((x, k) => x.classList.toggle("is-on", k === n));
-    $$(".banner__dots button").forEach((d, k) => d.classList.toggle("on", k === n));
+    $$(".banner__dots button").forEach((d, k) => { d.classList.remove("on"); if (k === n) { void d.offsetWidth; d.classList.add("on"); } });
     $(".banner").classList.toggle("is-light", s[n].hasAttribute("data-light"));
     return cur;
   }
   function startBanner() {
     clearInterval(slideT);
+    if ($(".banner")) $(".banner").classList.toggle("is-auto", !(reduceMotionBanner || innerWidth <= 900));
     if (!$(".banner") || reduceMotionBanner || innerWidth <= 900) return; // on phones slides have different heights, so no auto-advance (avoids the page jumping)
     slideT = setInterval(() => { if (!document.hidden) showSlide($$(".banner .slide").findIndex(x => x.classList.contains("is-on")) + 1); }, 6000);
   }
+  document.addEventListener("pointermove", e => {
+    if (reduceMotionBanner || e.pointerType !== "mouse") return;
+    const b = $(".banner"); if (!b) return;
+    const r = b.getBoundingClientRect(); if (e.clientY > r.bottom) return;
+    const x = (e.clientX / innerWidth - .5), y = ((e.clientY - r.top) / r.height - .5);
+    b.style.setProperty("--px", (x * 26).toFixed(1) + "px"); b.style.setProperty("--py", (y * 18).toFixed(1) + "px");
+  }, { passive: true });
   const reduceMotionBanner = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function viewHome() {
@@ -347,11 +357,12 @@
       <div class="banner__track">
         ${BANNERS().map((b, k) => b.theme === "image" ? `<div class="slide slide--image${k ? "" : " is-on"}" data-light role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
           <a class="slide__full" href="${b.href}"><img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>
-        </div>` : `<div class="slide slide--${b.theme}${k ? "" : " is-on"}" role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
-          <a class="slide__media" href="${b.href}">${`<img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`}</a>
+        </div>` : `<div class="slide slide--${b.theme}${k ? "" : " is-on"}"${b.light ? " data-light" : ""} role="group" aria-roledescription="slide" aria-label="${k + 1} / ${BANNERS().length}">
+          <span class="slide__glow" aria-hidden="true"></span>
+          <a class="slide__media" href="${b.href}"><span class="slide__float" data-parallax><img src="${b.img}" alt="${esc(b.alt)}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">${b.light ? "" : `<span class="slide__shine" style="-webkit-mask-image:url(${b.img});mask-image:url(${b.img})"></span>`}</span></a>
           <div class="slide__text">
             <span class="slide__kicker">${b.kicker}</span>
-            <h1 class="slide__title">${b.title}</h1>
+            <h1 class="slide__title">${animWords(b.title)}</h1>
             <p class="slide__sub">${b.sub}</p>
             <a class="slide__cta" href="${b.href}">${b.cta}</a>
           </div>
