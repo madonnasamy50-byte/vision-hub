@@ -405,3 +405,19 @@ html[lang=en] .card__title{font-size:15px}
   .lang-btn{min-width:40px;padding:0 6px;font-size:12px;height:30px}
   .logo{gap:6px}.logo__icon{height:28px}.logo__text{height:21px}
 }
+
+/* ---------- winter mood ---------- */
+canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.winter .topbar,.winter .offer-band,.winter .offers-hero,.winter .try-hero,.winter .footer,.winter .hero__visual{position:relative;overflow:hidden}
+.winter .topbar>*:not(canvas),.winter .offers-hero>*:not(canvas),.winter .try-hero>*:not(canvas),.winter .footer>*:not(canvas){position:relative;z-index:1}
+.winter .hero__visual{overflow:visible}
+.winter .hero__visual canvas.snow{border-radius:50%;inset:6%;width:88%;height:88%;z-index:1}
+.winter .hero__img,.winter .hero__chip{z-index:2}
+.winter .hero__ring{background:radial-gradient(circle at 50% 40%,#ffffff 0,#f2f5f7 50%,#dfe7ee 100%);box-shadow:inset 0 -30px 60px -30px rgba(120,150,175,.35)}
+.winter .hero__ring::after{border-color:#c4d2dd}
+.winter .offer-band{background:linear-gradient(160deg,#0f1418 0%,#18222b 60%,#0f1418 100%)}
+.winter .offer-band::before{color:rgba(200,220,235,.07)}
+.winter .offer-band__in{z-index:1}
+.winter .offers-hero,.winter .try-hero{background:linear-gradient(160deg,#0f1418,#1a252e)}
+.winter .footer{background:linear-gradient(180deg,#0f0e0c,#121820)}
+.winter .trust{background:linear-gradient(90deg,transparent,rgba(214,226,235,.35),transparent)}

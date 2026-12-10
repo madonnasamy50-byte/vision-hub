@@ -312,7 +312,7 @@
     return `
     <section class="hero">
       <div class="hero__text">
-        <span class="eyebrow">${L("The Winter 2026 Collection", "مجموعة الشتاء ٢٠٢٦")}</span>
+        <span class="eyebrow">${L("❄ The Winter 2026 Collection", "❄ مجموعة شتاء ٢٠٢٦")}</span>
         <h1>${L("Eyewear that<br><em>speaks for you.</em>", "نظارتك<br><em>بتتكلم عنك.</em>")}</h1>
         <p>${L("Refined optical frames and sunglasses in multiple colours. Choose, try at home, and pay on delivery.", "إطارات طبية ونظارات شمس بتصميمات راقية وألوان متعددة. اختار، جرّب في البيت، وادفع عند الاستلام.")}</p>
         <div class="hero__cta">
@@ -351,7 +351,7 @@
 
     <section class="offer-band">
       <div class="offer-band__in">
-        <span class="eyebrow eyebrow--light">${L("Limited-time offer", "عرض لفترة محدودة")}</span>
+        <span class="eyebrow eyebrow--light">${L("❄ Winter offer · limited time", "❄ عرض الشتا · لفترة محدودة")}</span>
         <h2>${esc(offerLabel())}</h2>
         <p>${L("Optical and sun, every model and every colour. The price you see is the final frame price.", "طبية وشمسية، كل الموديلات وكل الألوان. السعر اللي تشوفه هو السعر النهائي للإطار.")}</p>
         <a class="btn btn--gold" href="#/offers">${L("See the offers", "شوف العروض")}</a>
@@ -359,7 +359,7 @@
     </section>
 
     <section class="wrap">
-      ${sectionHead(L("New in", "جديد"), L("Just-arrived sunglasses", "نظارات شمس وصلت حالًا"), [L("All sunglasses", "كل الشمسية"), "#/shop?type=sun"])}
+      ${sectionHead(L("Winter sun", "شمس الشتا"), L("Sunglasses for bright winter days", "نظارات شمس لأيام الشتا المشمسة"), [L("All sunglasses", "كل الشمسية"), "#/shop?type=sun"])}
       ${grid(newSun)}
     </section>
 
@@ -616,7 +616,7 @@
 
   /* ---------------- chrome: top bar & footer ---------------- */
   function renderChrome() {
-    $("#topbar").innerHTML = `<div class="marquee"><span>${esc(offerLabel())}</span><i>✦</i><span>${L("Cash on delivery", "الدفع عند الاستلام")}</span><i>✦</i><span>${L(`Try up to ${MAX} frames at home`, `جرّب لحد ${MAX} نظارات في البيت`)}</span><i>✦</i><span>${L("Shipping across Egypt", "الشحن لكل المحافظات")}</span></div>`;
+    $("#topbar").innerHTML = `<div class="marquee"><span>❄ ${L("Winter Collection", "مجموعة الشتاء")}</span><i>✦</i><span>${esc(offerLabel())}</span><i>✦</i><span>${L("Cash on delivery", "الدفع عند الاستلام")}</span><i>✦</i><span>${L(`Try up to ${MAX} frames at home`, `جرّب لحد ${MAX} نظارات في البيت`)}</span><i>✦</i><span>${L("Shipping across Egypt", "الشحن لكل المحافظات")}</span></div>`;
     $("#footer").innerHTML = `
       <div class="footer__in">
         <div class="footer__brand"><a href="#/" class="logo-foot" aria-label="Vision Hub"><img src="assets/img/logo-full-light.png" alt="Vision Hub" width="110" height="112"></a><p>${L("Refined eyeglasses and sunglasses. Choose your colour and try them at home.", "نظارات طبية وشمسية بتصميمات راقية. اختار لونك وجرّب في بيتك.")}</p></div>
@@ -625,6 +625,41 @@
         <div><h4>${L("Follow us", "تابعنا")}</h4><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a><a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
       </div>
       <div class="footer__bottom">© ${new Date().getFullYear()} Vision Hub. ${L("All rights reserved.", "كل الحقوق محفوظة.")}</div>`;
+  }
+
+
+  /* ---------------- winter: falling snow ---------------- */
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function snow(host, color, density) {
+    if (!S.winter || reduceMotion || !host || host.querySelector(":scope > canvas.snow")) return;
+    const cv = document.createElement("canvas"); cv.className = "snow"; cv.setAttribute("aria-hidden", "true");
+    host.prepend(cv);
+    const ctx = cv.getContext("2d"); let w, h, flakes = [], dpr = Math.min(devicePixelRatio || 1, 2), raf, visible = true;
+    const make = (y) => ({ x: Math.random() * w, y: y ?? Math.random() * h, r: 0.6 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.7, d: Math.random() * Math.PI * 2, o: 0.35 + Math.random() * 0.6 });
+    function size() {
+      w = host.clientWidth; h = host.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(w * h / 1e4 * density * (w < 600 ? 0.6 : 1)); flakes = Array.from({ length: Math.min(n, 140) }, () => make());
+    }
+    function tick() {
+      if (!host.isConnected) return cancelAnimationFrame(raf);
+      if (visible) {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.35;
+          if (f.y > h + 4) Object.assign(f, make(-4));
+          ctx.globalAlpha = f.o; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(host);
+    new ResizeObserver(size).observe(host); size(); tick();
+  }
+  function winterize() {
+    if (!S.winter) return;
+    document.body.classList.add("winter");
+    $$(".offer-band, .offers-hero, .try-hero, .footer").forEach(el => snow(el, "#ffffff", 0.9));
+    snow($(".hero__visual"), "#9fb6c9", 0.7);
   }
 
   /* ---------------- router ---------------- */
@@ -645,7 +680,7 @@
     app.innerHTML = html;
     closeAll(); $("#search").hidden = true; $("#toast").classList.remove("show");
     $$(".nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === location.hash));
-    renderTrayBits(); renderCartBits();
+    renderTrayBits(); renderCartBits(); winterize();
     if (!route.keepScroll) window.scrollTo(0, 0);
     route.keepScroll = false;
   }

@@ -11,6 +11,7 @@ window.STORE = {
   facebook: "https://www.facebook.com/share/17psrz6YQB/",
   instagram: "https://www.instagram.com/visionhub.1",
 
+  winter: true,                      // winter mood: falling snow + frosty colours. false = turn it off
   defaultLang: "en",                 // "en" or "ar" — the language a new visitor sees first
   offerLabelEn: "20% off all eyewear",
   offerLabel: "خصم 20% على كل النظارات",   // shown in the top bar and on the offers page
