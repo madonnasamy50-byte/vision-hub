@@ -6,11 +6,13 @@ window.STORE = {
   whatsapp: "201063122722",          // WhatsApp number that receives orders (international format, no +)
   phone: "01063122722",
   address: "ذا ماركت مول – التجمع الخامس",
+  addressEn: "The Market Mall, Fifth Settlement",
   mapsUrl: "https://maps.app.goo.gl/75T1hSEVFkjeC9WF6",
   facebook: "https://www.facebook.com/share/17psrz6YQB/",
   instagram: "https://www.instagram.com/visionhub.1",
 
-  currency: "ج.م",
+  defaultLang: "en",                 // "en" or "ar" — the language a new visitor sees first
+  offerLabelEn: "20% off all eyewear",
   offerLabel: "خصم 20% على كل النظارات",   // shown in the top bar and on the offers page
   shippingFee: 0,                    // 0 = "يحدد عند تأكيد الطلب". Put a number (e.g. 60) to add it to the total.
   freeShippingOver: 0,               // e.g. 3000 → free shipping above 3000. 0 = off.

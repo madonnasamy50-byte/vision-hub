@@ -1,4 +1,4 @@
-/* Vision Hub storefront — no framework, no build step. */
+/* Vision Hub storefront — bilingual (English default / Arabic). No framework, no build step. */
 (() => {
   "use strict";
 
@@ -9,19 +9,69 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const app = $("#app");
 
+  /* ---------------- storage ---------------- */
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem("vh_" + k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("vh_" + k, JSON.stringify(v)); } catch { /* private mode */ } }
+  };
+
+  /* ---------------- language ---------------- */
+  let lang = new URLSearchParams(location.search).get("lang") || store.get("lang", S.defaultLang || "en");
+  if (lang !== "ar") lang = "en";
+  const AR = () => lang === "ar";
+  const L = (en, ar) => AR() ? ar : en;
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = AR() ? "rtl" : "ltr";
+    $$("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+    $$("[data-en-ph]").forEach(el => { el.placeholder = el.dataset[lang + "Ph"]; });
+    $$("[data-en-label]").forEach(el => { el.setAttribute("aria-label", el.dataset[lang + "Label"]); });
+    $("#langBtn").textContent = AR() ? "EN" : "عربي";
+    $("#langBtn").setAttribute("aria-label", AR() ? "Switch to English" : "التحويل للعربي");
+    document.title = L("Vision Hub | Eyeglasses & Sunglasses", "Vision Hub | نظارات طبية وشمسية");
+    renderChrome();
+  }
+
   /* ---------------- helpers ---------------- */
-  const money = n => Number(n).toLocaleString("en-US") + " " + S.currency;
+  const money = n => AR() ? Number(n).toLocaleString("en-US") + " ج.م" : "EGP " + Number(n).toLocaleString("en-US");
   const pct = p => Math.round((1 - p.price / p.was) * 100);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const variant = (p, code) => p.variants.find(v => v.code === code) || p.variants[0];
 
   const SHAPES = {
-    square: "مربعة", round: "دائرية", cat: "كات آي", aviator: "أفييتور", rect: "مستطيلة",
-    hex: "سداسية", metal: "معدن فول فريم", rimless: "فريمليس", classic: "كلاسيك"
+    square: ["Square", "مربعة"], round: ["Round", "دائرية"], cat: ["Cat-Eye", "كات آي"], aviator: ["Aviator", "أفييتور"],
+    rect: ["Rectangular", "مستطيلة"], hex: ["Hexagonal", "سداسية"], metal: ["Metal Full-Frame", "معدن فول فريم"],
+    rimless: ["Rimless", "فريمليس"], classic: ["Classic", "كلاسيك"]
   };
-  const TYPES = { sun: "نظارة شمس", optical: "نظارة طبية" };
-  const title = p => `${TYPES[p.type]} ${SHAPES[p.shape]}`;
-  const forWho = p => p.gender === "w" ? "حريمي" : p.gender === "m" ? "رجالي" : "رجالي وحريمي";
+  const shapeName = k => L(...SHAPES[k]);
+  const title = p => AR() ? `${p.type === "sun" ? "نظارة شمس" : "نظارة طبية"} ${SHAPES[p.shape][1]}`
+    : `${SHAPES[p.shape][0]} ${p.type === "sun" ? "Sunglasses" : "Optical Frame"}`;
+  const forWho = p => p.gender === "w" ? L("Women", "حريمي") : p.gender === "m" ? L("Men", "رجالي") : L("Men & Women", "رجالي وحريمي");
+
+  /* Arabic colour name → English */
+  const EN_COL = {
+    "أسود": "Black", "رمادي": "Grey", "رمادي غامق": "Dark Grey", "رمادي معدني": "Gunmetal Grey", "كحلي": "Navy",
+    "أزرق": "Blue", "سماوي": "Sky Blue", "بني": "Brown", "بني غامق": "Dark Brown", "هافانا": "Havana",
+    "بني هافانا": "Tortoise Brown", "عسلي": "Honey", "نبيتي": "Burgundy", "عنابي": "Burgundy", "أحمر": "Red",
+    "وردي": "Pink", "بنفسجي": "Purple", "ليلكي": "Lilac", "أخضر": "Green", "أخضر غامق": "Dark Green",
+    "أصفر": "Yellow", "فضي": "Silver", "ذهبي": "Gold", "نحاسي": "Copper", "شفاف": "Crystal Clear"
+  };
+  function enWord(w) {
+    w = w.trim();
+    if (w.endsWith(" شفاف") && w !== "شفاف") return "Transparent " + enWord(w.replace(/ شفاف$/, ""));
+    if (w.endsWith(" مخطط")) return "Striped " + enWord(w.replace(/ مخطط$/, ""));
+    if (w.endsWith(" منقوش")) return enWord(w.replace(/ منقوش$/, "")) + " Pattern";
+    if (w === "شفاف") return "Clear";
+    return EN_COL[w] || w;
+  }
+  function enColour(ar) {
+    if (EN_COL[ar]) return EN_COL[ar];
+    if (ar.includes("متدرج إلى")) { const [a, b] = ar.split("متدرج إلى"); return `${enWord(a)} to ${enWord(b)} Gradient`; }
+    const parts = ar.split(/ و(?=\S)/);
+    if (parts.length > 1) return parts.map(enWord).join(" & ");
+    return enWord(ar);
+  }
+  const colName = v => AR() ? v.color : enColour(v.color);
 
   /* image sizes: WordPress keeps resized copies; try the light one first, fall back to the original */
   function sizes(url, wanted) {
@@ -34,7 +84,6 @@
     const list = sizes(url, SIZES[kind]);
     return `<img class="${cls}" src="${list[0]}" data-fb='${JSON.stringify(list.slice(1))}' alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   }
-  // global fallback handler for every product image
   document.addEventListener("error", e => {
     const img = e.target;
     if (img.tagName !== "IMG" || !img.dataset.fb) return;
@@ -64,33 +113,28 @@
     let clear = false;
     if (word.endsWith(" شفاف") && word !== "شفاف") { clear = true; word = word.replace(/ شفاف$/, ""); }
     const striped = word.endsWith(" مخطط"); if (striped) word = word.replace(/ مخطط$/, "");
-    const pattern = word.endsWith(" منقوش"); if (pattern) word = word.replace(/ منقوش$/, "");
+    if (word.endsWith(" منقوش")) word = word.replace(/ منقوش$/, "");
     if (word === "هافانا" || word === "بني هافانا") return { bg: TORT };
     const c = HEX[word] || "#999";
     if (striped) return { bg: `repeating-linear-gradient(135deg,${c} 0 3px,#d9d9d9 3px 6px)` };
-    if (clear) return { bg: c, clear: true };
-    return { bg: c, clear: word === "شفاف" };
+    return { bg: c, clear: clear || word === "شفاف" };
   }
   function swatchStyle(colour) {
     let parts, mode = "split";
     if (colour.includes("متدرج إلى")) { parts = colour.split("متدرج إلى"); mode = "fade"; }
     else parts = colour.split(/ و(?=\S)/);
     const p = parts.map(paintOne);
-    if (p.length === 1) return `background:${p[0].bg}` + (p[0].clear ? ";--clear:1" : "");
+    if (p.length === 1) return `background:${p[0].bg}`;
     const a = p[0].bg.startsWith("#") ? p[0].bg : "#5a3216", b = p[1].bg.startsWith("#") ? p[1].bg : "#5a3216";
     if (p[0].bg === TORT || p[1].bg === TORT) return `background:linear-gradient(180deg,${a} 50%,transparent 50%),${TORT}`;
     return mode === "fade" ? `background:linear-gradient(180deg,${a},${b})` : `background:linear-gradient(135deg,${a} 50%,${b} 50%)`;
   }
   const swatches = (p, active, size = "sm") => `
-    <div class="swatches swatches--${size}" role="radiogroup" aria-label="الألوان">
-      ${p.variants.map(v => `<button class="sw" role="radio" aria-checked="${v.code === active}" aria-label="${esc(v.color)}" title="${esc(v.color)} · ${esc(v.code)}" data-code="${esc(v.code)}"><i style="${swatchStyle(v.color)}"></i></button>`).join("")}
+    <div class="swatches swatches--${size}" role="radiogroup" aria-label="${L("Colours", "الألوان")}">
+      ${p.variants.map(v => `<button class="sw" role="radio" aria-checked="${v.code === active}" aria-label="${esc(colName(v))}" title="${esc(colName(v))} · ${esc(v.code)}" data-code="${esc(v.code)}"><i style="${swatchStyle(v.color)}"></i></button>`).join("")}
     </div>`;
 
-  /* ---------------- storage ---------------- */
-  const store = {
-    get(k, d) { try { return JSON.parse(localStorage.getItem("vh_" + k)) ?? d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem("vh_" + k, JSON.stringify(v)); } catch { /* private mode */ } }
-  };
+  /* ---------------- state ---------------- */
   let cart = store.get("cart", []).filter(i => byId[i.id]);
   let tray = store.get("tray", []).filter(i => byId[i.id]);
   const saveCart = () => { store.set("cart", cart); renderCartBits(); };
@@ -119,7 +163,7 @@
     track("AddToCart", { value: p.price * qty, content_ids: [id + "-" + v.code], content_type: "product" });
     $("#cartBtn").classList.remove("bump"); void $("#cartBtn").offsetWidth; $("#cartBtn").classList.add("bump");
     if (open) openCart();
-    else toast(`<span>اتضافت للسلة: ${esc(p.model)} · ${esc(v.color)}</span><button class="toast__act" data-open-cart>عرض السلة</button>`);
+    else toast(`<span>${L("Added to bag", "اتضافت للسلة")}: ${esc(p.model)} · ${esc(colName(v))}</span><button class="toast__act" data-open-cart>${L("View bag", "عرض السلة")}</button>`);
   }
   const cartTotal = items => items.reduce((s, i) => s + byId[i.id].price * i.qty, 0);
   const cartWas = items => items.reduce((s, i) => s + byId[i.id].was * i.qty, 0);
@@ -129,8 +173,9 @@
     const n = cartQty(), b = $("#cartCount");
     b.textContent = n; b.hidden = !n;
     const body = $("#cartBody"), foot = $("#cartFoot");
+    $("#cartTitle").textContent = L("Your bag", "عربة التسوق");
     if (!cart.length) {
-      body.innerHTML = `<div class="empty"><p>السلة فاضية.</p><a class="btn btn--ghost" href="#/shop" data-close>تصفّح النظارات</a></div>`;
+      body.innerHTML = `<div class="empty"><p>${L("Your bag is empty.", "السلة فاضية.")}</p><a class="btn btn--ghost" href="#/shop" data-close>${L("Shop eyewear", "تصفّح النظارات")}</a></div>`;
       foot.innerHTML = ""; return;
     }
     body.innerHTML = cart.map((i, idx) => {
@@ -139,21 +184,21 @@
         <a class="line__img" href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" data-close>${imgTag(v.img[0], p.model, "", "small")}</a>
         <div class="line__info">
           <a href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" data-close class="line__name">${esc(title(p))}</a>
-          <span class="line__meta">${esc(p.model)} · ${esc(v.color)}</span>
+          <span class="line__meta">${esc(p.model)} · ${esc(colName(v))}</span>
           <div class="line__row">
-            <div class="qty" data-idx="${idx}"><button data-q="-1" aria-label="أقل">−</button><span>${i.qty}</span><button data-q="1" aria-label="أكتر">+</button></div>
+            <div class="qty" data-idx="${idx}"><button data-q="-1" aria-label="${L("Decrease", "أقل")}">−</button><span>${i.qty}</span><button data-q="1" aria-label="${L("Increase", "أكتر")}">+</button></div>
             <span class="line__price">${money(p.price * i.qty)}</span>
           </div>
         </div>
-        <button class="line__rm" data-rm="${idx}" aria-label="حذف">×</button>
+        <button class="line__rm" data-rm="${idx}" aria-label="${L("Remove", "حذف")}">×</button>
       </div>`;
     }).join("");
     const save = cartWas(cart) - cartTotal(cart);
     foot.innerHTML = `
-      <div class="sum-row"><span>الإجمالي</span><strong>${money(cartTotal(cart))}</strong></div>
-      ${save > 0 ? `<div class="sum-save">وفّرت ${money(save)}</div>` : ""}
-      <a class="btn btn--gold btn--block" href="#/checkout" data-close>إتمام الطلب</a>
-      <p class="drawer__note">الدفع عند الاستلام · الشحن لكل المحافظات</p>`;
+      <div class="sum-row"><span>${L("Total", "الإجمالي")}</span><strong>${money(cartTotal(cart))}</strong></div>
+      ${save > 0 ? `<div class="sum-save">${L("You save", "وفّرت")} ${money(save)}</div>` : ""}
+      <a class="btn btn--gold btn--block" href="#/checkout" data-close>${L("Checkout", "إتمام الطلب")}</a>
+      <p class="drawer__note">${L("Cash on delivery · Shipping across Egypt", "الدفع عند الاستلام · الشحن لكل المحافظات")}</p>`;
   }
   function openCart() {
     $("#cartDrawer").classList.add("open"); $("#cartDrawer").setAttribute("aria-hidden", "false");
@@ -166,11 +211,12 @@
   }
 
   /* ---------------- try at home tray ---------------- */
+  const MAX = S.tryHome.maxFrames, FEE = S.tryHome.fee;
   const inTray = (id, code) => tray.some(t => t.id === id && t.code === code);
   function toggleTray(id, code) {
     const p = byId[id], v = variant(p, code);
     if (inTray(id, v.code)) { tray = tray.filter(t => !(t.id === id && t.code === v.code)); saveTray(); return false; }
-    if (tray.length >= S.tryHome.maxFrames) { toast(`تقدر تختار ${S.tryHome.maxFrames} نظارات بس للتجربة المنزلية. شيل واحدة الأول.`); return null; }
+    if (tray.length >= MAX) { toast(L(`You can pick up to ${MAX} frames for Home Try-On. Remove one first.`, `تقدر تختار ${MAX} نظارات بس للتجربة المنزلية. شيل واحدة الأول.`)); return null; }
     tray.push({ id, code: v.code }); saveTray();
     track("AddToWishlist", { content_ids: [id + "-" + v.code] });
     return true;
@@ -181,23 +227,22 @@
     const route = location.hash.split("?")[0];
     if (!tray.length || route === "#/try-home" || route === "#/checkout" || route === "#/done") { el.hidden = true; document.body.classList.remove("has-tray"); }
     else {
-      const slots = Array.from({ length: S.tryHome.maxFrames }, (_, k) => {
+      const slots = Array.from({ length: MAX }, (_, k) => {
         const t = tray[k]; if (!t) return `<span class="slot"></span>`;
         const p = byId[t.id], v = variant(p, t.code);
         return `<span class="slot slot--full">${imgTag(v.img[0], p.model, "", "small")}</span>`;
       }).join("");
       el.innerHTML = `<div class="try-tray__in">
-        <div class="try-tray__txt"><strong>التجربة المنزلية</strong><span>${tray.length} من ${S.tryHome.maxFrames} نظارات</span></div>
+        <div class="try-tray__txt"><strong>${L("Home Try-On", "التجربة المنزلية")}</strong><span>${L(`${tray.length} of ${MAX} frames`, `${tray.length} من ${MAX} نظارات`)}</span></div>
         <div class="try-tray__slots">${slots}</div>
-        <a class="btn btn--gold btn--sm" href="#/try-home">احجز التجربة</a></div>`;
+        <a class="btn btn--gold btn--sm" href="#/try-home">${L("Book try-on", "احجز التجربة")}</a></div>`;
       el.hidden = false; document.body.classList.add("has-tray");
     }
-    // sync any visible try buttons
     $$("[data-try]").forEach(btn => {
       const card = btn.closest("[data-id]");
       const on = inTray(card.dataset.id, card.dataset.code);
       btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
-      if (btn.dataset.label) btn.querySelector("span").textContent = on ? "في قائمة التجربة ✓" : "جرّبها في البيت";
+      if (btn.dataset.label !== undefined) btn.querySelector("span").textContent = on ? L("In your try-on list ✓", "في قائمة التجربة ✓") : L("Try it at home", "جرّبها في البيت");
     });
   }
 
@@ -207,19 +252,19 @@
     const v = p.variants[0];
     return `<article class="card" data-id="${p.id}" data-code="${esc(v.code)}">
       <a class="card__media" href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" aria-label="${esc(title(p) + " " + p.model)}">
-        ${imgTag(v.img[0], `${title(p)} ${p.model} ${v.color}`, "card__img", "card", eager)}
+        ${imgTag(v.img[0], `${title(p)} ${p.model} ${colName(v)}`, "card__img", "card", eager)}
         ${v.img[1] ? imgTag(v.img[1], "", "card__img2") : ""}
         <span class="tag" dir="ltr">-${pct(p)}%</span>
-        ${p.best ? `<span class="tag tag--dark">الأكثر مبيعًا</span>` : ""}
+        ${p.best ? `<span class="tag tag--dark">${L("Best seller", "الأكثر مبيعًا")}</span>` : ""}
       </a>
-      <button class="card__try" data-try aria-pressed="false" aria-label="أضف للتجربة المنزلية" title="جرّبها في البيت">${tryIcon}</button>
+      <button class="card__try" data-try aria-pressed="false" aria-label="${L("Add to Home Try-On", "أضف للتجربة المنزلية")}" title="${L("Try it at home", "جرّبها في البيت")}">${tryIcon}</button>
       ${swatches(p, v.code)}
       <div class="card__info">
         <a href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" class="card__title">${esc(title(p))}</a>
-        <div class="card__model"><span>${esc(p.model)}</span> · <span class="card__colour">${esc(v.color)}</span>${p.variants.length > 1 ? ` <em>· ${p.variants.length} ألوان</em>` : ""}</div>
+        <div class="card__model"><span>${esc(p.model)}</span> · <span class="card__colour">${esc(colName(v))}</span>${p.variants.length > 1 ? ` <em>· ${p.variants.length} ${L("colours", "ألوان")}</em>` : ""}</div>
         <div class="price"><strong>${money(p.price)}</strong><s>${money(p.was)}</s></div>
       </div>
-      <button class="card__add" data-add>أضف للسلة</button>
+      <button class="card__add" data-add>${L("Add to bag", "أضف للسلة")}</button>
     </article>`;
   }
   const grid = (list, eagerN = 0) => `<div class="grid">${list.map((p, i) => card(p, i < eagerN)).join("")}</div>`;
@@ -230,8 +275,8 @@
     setImg($(".card__img", cardEl), v.img[0]);
     const i2 = $(".card__img2", cardEl);
     if (i2) v.img[1] ? (setImg(i2, v.img[1]), i2.hidden = false) : (i2.hidden = true);
-    $(".card__img", cardEl).alt = `${title(p)} ${p.model} ${v.color}`;
-    $(".card__colour", cardEl).textContent = v.color;
+    $(".card__img", cardEl).alt = `${title(p)} ${p.model} ${colName(v)}`;
+    $(".card__colour", cardEl).textContent = colName(v);
     $$("a[href^='#/p/']", cardEl).forEach(a => a.href = `#/p/${p.id}?c=${encodeURIComponent(v.code)}`);
     $$(".sw", cardEl).forEach(s => s.setAttribute("aria-checked", s.dataset.code === v.code));
     renderTrayBits();
@@ -239,23 +284,24 @@
 
   /* ---------------- description ---------------- */
   const SHAPE_COPY = {
-    square: "خطوط واضحة وحضور قوي؛ بتدي ملامح الوش تحديد وثقة، ومناسبة جدًا للوش الدائري والبيضاوي.",
-    round: "إطار دائري ناعم بلمسة ريترو؛ بيوازن الوش المربع والطويل ويدي إطلالة هادية وراقية.",
-    cat: "زوايا مرفوعة لفوق بتبرز العينين وتدي لمسة أنوثة وجرأة؛ اختيار مثالي للوش البيضاوي وشكل القلب.",
-    aviator: "التصميم الأيقوني الخالد؛ خفيف وكلاسيك وبيليق على أغلب أشكال الوش.",
-    rect: "خطوط مستطيلة عملية وراقية؛ مناسبة للشغل واليوم الطويل، وبتليق على الوش الدائري والبيضاوي.",
-    hex: "زوايا هندسية مختلفة بتلفت النظر من غير مبالغة؛ لمسة موضة واثقة.",
-    metal: "إطار معدن كامل رفيع وخفيف؛ شكل نضيف وأنيق يعيش معاك سنين.",
-    rimless: "من غير إطار حوالين العدسة؛ أخف إحساس على الوش وشكل شيك جدًا.",
-    classic: "تصميم كلاسيك متوازن يناسب أغلب أشكال الوش ويتلبس مع أي ستايل."
+    square: ["Clean lines and a confident presence; adds definition to the face and works beautifully on round and oval faces.", "خطوط واضحة وحضور قوي؛ بتدي ملامح الوش تحديد وثقة، ومناسبة جدًا للوش الدائري والبيضاوي."],
+    round: ["A soft round frame with a retro touch; balances square and long faces for a calm, refined look.", "إطار دائري ناعم بلمسة ريترو؛ بيوازن الوش المربع والطويل ويدي إطلالة هادية وراقية."],
+    cat: ["Upswept corners that lift the eyes with a feminine, daring edge; ideal for oval and heart-shaped faces.", "زوايا مرفوعة لفوق بتبرز العينين وتدي لمسة أنوثة وجرأة؛ اختيار مثالي للوش البيضاوي وشكل القلب."],
+    aviator: ["The timeless icon; light, classic and flattering on most face shapes.", "التصميم الأيقوني الخالد؛ خفيف وكلاسيك وبيليق على أغلب أشكال الوش."],
+    rect: ["Practical, polished rectangular lines; made for long workdays and suits round and oval faces.", "خطوط مستطيلة عملية وراقية؛ مناسبة للشغل واليوم الطويل، وبتليق على الوش الدائري والبيضاوي."],
+    hex: ["Geometric angles that stand out without trying too hard; a confident fashion statement.", "زوايا هندسية مختلفة بتلفت النظر من غير مبالغة؛ لمسة موضة واثقة."],
+    metal: ["A slim, lightweight full metal frame; a clean, elegant look that lasts for years.", "إطار معدن كامل رفيع وخفيف؛ شكل نضيف وأنيق يعيش معاك سنين."],
+    rimless: ["No frame around the lens; the lightest feel on the face and a very refined look.", "من غير إطار حوالين العدسة؛ أخف إحساس على الوش وشكل شيك جدًا."],
+    classic: ["A balanced classic design that suits most face shapes and goes with any style.", "تصميم كلاسيك متوازن يناسب أغلب أشكال الوش ويتلبس مع أي ستايل."]
   };
   const TYPE_COPY = {
-    sun: "نظارة شمس من مجموعة Zercon بتشطيب أنيق، تكمّل لبسك في الشغل والسفر والخروج.",
-    optical: "إطار طبي من مجموعة Zercon، تقدر تركّب عليه عدسات طبية بمقاسك؛ بعد الطلب ابعت لنا الروشتة على واتساب ونأكد معاك نوع العدسات وسعرها."
+    sun: ["Sunglasses from the Zercon collection with an elegant finish, made to complete your look at work, on the road or out with friends.", "نظارة شمس من مجموعة Zercon بتشطيب أنيق، تكمّل لبسك في الشغل والسفر والخروج."],
+    optical: ["An optical frame from the Zercon collection, ready for prescription lenses made to your measurements; after ordering, send us your prescription on WhatsApp and we'll confirm lens options and prices with you.", "إطار طبي من مجموعة Zercon، تقدر تركّب عليه عدسات طبية بمقاسك؛ بعد الطلب ابعت لنا الروشتة على واتساب ونأكد معاك نوع العدسات وسعرها."]
   };
 
   /* ---------------- views ---------------- */
   const sectionHead = (eyebrow, h, link) => `<div class="sec-head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2></div>${link ? `<a class="link-arrow" href="${link[1]}">${link[0]}</a>` : ""}</div>`;
+  const offerLabel = () => L(S.offerLabelEn || "20% off all eyewear", S.offerLabel);
 
   function viewHome() {
     const best = P.filter(p => p.best).slice(0, 8);
@@ -266,67 +312,67 @@
     return `
     <section class="hero">
       <div class="hero__text">
-        <span class="eyebrow">مجموعة الشتاء ٢٠٢٦</span>
-        <h1>نظارتك<br><em>بتتكلم عنك.</em></h1>
-        <p>إطارات طبية ونظارات شمس بتصميمات راقية وألوان متعددة. اختار، جرّب في البيت، وادفع عند الاستلام.</p>
+        <span class="eyebrow">${L("The Winter 2026 Collection", "مجموعة الشتاء ٢٠٢٦")}</span>
+        <h1>${L("Eyewear that<br><em>speaks for you.</em>", "نظارتك<br><em>بتتكلم عنك.</em>")}</h1>
+        <p>${L("Refined optical frames and sunglasses in multiple colours. Choose, try at home, and pay on delivery.", "إطارات طبية ونظارات شمس بتصميمات راقية وألوان متعددة. اختار، جرّب في البيت، وادفع عند الاستلام.")}</p>
         <div class="hero__cta">
-          <a class="btn btn--gold" href="#/shop">تسوّق المجموعة</a>
-          <a class="btn btn--line" href="#/try-home">جرّب ٥ نظارات في البيت</a>
+          <a class="btn btn--gold" href="#/shop">${L("Shop the collection", "تسوّق المجموعة")}</a>
+          <a class="btn btn--line" href="#/try-home">${L(`Try ${MAX} frames at home`, `جرّب ${MAX} نظارات في البيت`)}</a>
         </div>
-        <div class="hero__offer"><b>${esc(S.offerLabel)}</b><span>السعر بعد الخصم ظاهر على كل نظارة</span></div>
+        <div class="hero__offer"><b>${esc(offerLabel())}</b><span>${L("The discounted price is shown on every frame", "السعر بعد الخصم ظاهر على كل نظارة")}</span></div>
       </div>
       <div class="hero__visual">
         <div class="hero__ring"></div>
-        ${imgTag(hero.variants[0].img[0], "نظارة شمس أفييتور من Vision Hub", "hero__img", "big", true)}
+        ${imgTag(hero.variants[0].img[0], title(hero), "hero__img", "big", true)}
         <div class="hero__chip"><span>${esc(hero.model)}</span><b>${money(hero.price)}</b></div>
       </div>
     </section>
 
     <section class="trust">
-      <div><b>الدفع عند الاستلام</b><span>ادفع لما النظارة توصلك</span></div>
-      <div><b>تجربة منزلية</b><span>لحد ${S.tryHome.maxFrames} نظارات · ${S.tryHome.fee} ج.م</span></div>
-      <div><b>عدسات طبية بمقاسك</b><span>ابعت الروشتة ونجهزها</span></div>
-      <div><b>فرعنا</b><span>${esc(S.address)}</span></div>
+      <div><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><span>${L("Pay when your glasses arrive", "ادفع لما النظارة توصلك")}</span></div>
+      <div><b>${L("Home Try-On", "تجربة منزلية")}</b><span>${L(`Up to ${MAX} frames · EGP ${FEE}`, `لحد ${MAX} نظارات · ${FEE} ج.م`)}</span></div>
+      <div><b>${L("Prescription lenses", "عدسات طبية بمقاسك")}</b><span>${L("Send your prescription, we prepare them", "ابعت الروشتة ونجهزها")}</span></div>
+      <div><b>${L("Visit our store", "فرعنا")}</b><span>${esc(L(S.addressEn, S.address))}</span></div>
     </section>
 
     <section class="wrap">
       <div class="cats">
-        <a class="cat" href="#/shop?type=optical">${imgTag(pick("es-3d-9012"), "نظارات طبية")}<span><small>إطارات</small>نظارات طبية</span></a>
-        <a class="cat" href="#/shop?type=sun">${imgTag(pick("es-3707"), "نظارات شمسية")}<span><small>صيف وشتا</small>نظارات شمسية</span></a>
-        <a class="cat" href="#/shop?gender=w">${imgTag(pick("es-2706"), "حريمي")}<span><small>لها</small>حريمي</span></a>
-        <a class="cat" href="#/shop?gender=m">${imgTag(pick("an1017"), "رجالي")}<span><small>له</small>رجالي</span></a>
+        <a class="cat" href="#/shop?type=optical">${imgTag(pick("es-3d-9012"), "")}<span><small>${L("Frames", "إطارات")}</small>${L("Eyeglasses", "نظارات طبية")}</span></a>
+        <a class="cat" href="#/shop?type=sun">${imgTag(pick("es-3707"), "")}<span><small>${L("All seasons", "صيف وشتا")}</small>${L("Sunglasses", "نظارات شمسية")}</span></a>
+        <a class="cat" href="#/shop?gender=w">${imgTag(pick("es-2706"), "")}<span><small>${L("For her", "لها")}</small>${L("Women", "حريمي")}</span></a>
+        <a class="cat" href="#/shop?gender=m">${imgTag(pick("an1017"), "")}<span><small>${L("For him", "له")}</small>${L("Men", "رجالي")}</span></a>
       </div>
     </section>
 
     <section class="wrap">
-      ${sectionHead("الأكثر طلبًا", "اختيارات عملائنا", ["عرض الكل", "#/shop?sort=best"])}
+      ${sectionHead(L("Most loved", "الأكثر طلبًا"), L("Our customers' picks", "اختيارات عملائنا"), [L("View all", "عرض الكل"), "#/shop"])}
       <div class="best-grid">${grid(best, 4)}</div>
     </section>
 
     <section class="offer-band">
       <div class="offer-band__in">
-        <span class="eyebrow eyebrow--light">عرض لفترة محدودة</span>
-        <h2>${esc(S.offerLabel)}</h2>
-        <p>طبية وشمسية، كل الموديلات وكل الألوان. السعر اللي تشوفه هو السعر النهائي للإطار.</p>
-        <a class="btn btn--gold" href="#/offers">شوف العروض</a>
+        <span class="eyebrow eyebrow--light">${L("Limited-time offer", "عرض لفترة محدودة")}</span>
+        <h2>${esc(offerLabel())}</h2>
+        <p>${L("Optical and sun, every model and every colour. The price you see is the final frame price.", "طبية وشمسية، كل الموديلات وكل الألوان. السعر اللي تشوفه هو السعر النهائي للإطار.")}</p>
+        <a class="btn btn--gold" href="#/offers">${L("See the offers", "شوف العروض")}</a>
       </div>
     </section>
 
     <section class="wrap">
-      ${sectionHead("جديد", "نظارات شمس وصلت حالًا", ["كل الشمسية", "#/shop?type=sun"])}
+      ${sectionHead(L("New in", "جديد"), L("Just-arrived sunglasses", "نظارات شمس وصلت حالًا"), [L("All sunglasses", "كل الشمسية"), "#/shop?type=sun"])}
       ${grid(newSun)}
     </section>
 
     <section class="try-feature">
       <div class="try-feature__text">
-        <span class="eyebrow">خدمة حصرية</span>
-        <h2>جرّب في البيت<br><em>قبل ما تقرر.</em></h2>
+        <span class="eyebrow">${L("Exclusive service", "خدمة حصرية")}</span>
+        <h2>${L("Try at home<br><em>before you decide.</em>", "جرّب في البيت<br><em>قبل ما تقرر.</em>")}</h2>
         <ol class="steps">
-          <li><b>اختار لحد ${S.tryHome.maxFrames} نظارات</b><span>دوس على علامة البيت على أي نظارة.</span></li>
-          <li><b>بنوصلهم لحد عندك</b><span>جرّبهم براحتك قدام المراية ومع أهلك.</span></li>
-          <li><b>خلّي اللي عجبتك بس</b><span>بتدفع تمنها + ${S.tryHome.fee} ج.م رسوم الخدمة، والباقي يرجع مع المندوب.</span></li>
+          <li><b>${L(`Pick up to ${MAX} frames`, `اختار لحد ${MAX} نظارات`)}</b><span>${L("Tap the house icon on any frame.", "دوس على علامة البيت على أي نظارة.")}</span></li>
+          <li><b>${L("We bring them to you", "بنوصلهم لحد عندك")}</b><span>${L("Try them in front of your own mirror, with your family.", "جرّبهم براحتك قدام المراية ومع أهلك.")}</span></li>
+          <li><b>${L("Keep only the one you love", "خلّي اللي عجبتك بس")}</b><span>${L(`Pay for it plus an EGP ${FEE} service fee; the rest go back with the courier.`, `بتدفع تمنها + ${FEE} ج.م رسوم الخدمة، والباقي يرجع مع المندوب.`)}</span></li>
         </ol>
-        <a class="btn btn--dark" href="#/try-home">ابدأ التجربة المنزلية</a>
+        <a class="btn btn--dark" href="#/try-home">${L("Start Home Try-On", "ابدأ التجربة المنزلية")}</a>
       </div>
       <div class="try-feature__art">
         ${["es-3404", "sa815", "an2002", "es-3d-10188", "es-3707"].filter(id => byId[id]).map(id => `<div>${imgTag(byId[id].variants[0].img[0], "")}</div>`).join("")}
@@ -334,15 +380,13 @@
     </section>
 
     <section class="wrap">
-      ${sectionHead("إطارات طبية", "بألوان تختار منها", ["كل الطبية", "#/shop?type=optical"])}
+      ${sectionHead(L("Optical frames", "إطارات طبية"), L("In colours to choose from", "بألوان تختار منها"), [L("All eyeglasses", "كل الطبية"), "#/shop?type=optical"])}
       ${grid(optical)}
     </section>
 
     <section class="wrap shapes-sec">
-      ${sectionHead("دوّر بالشكل", "إيه الشكل اللي يليق عليك؟")}
-      <div class="shape-chips">
-        ${Object.entries(SHAPES).map(([k, v]) => `<a href="#/shop?shape=${k}">${v}</a>`).join("")}
-      </div>
+      ${sectionHead(L("Shop by shape", "دوّر بالشكل"), L("Which shape suits you?", "إيه الشكل اللي يليق عليك؟"))}
+      <div class="shape-chips">${Object.keys(SHAPES).map(k => `<a href="#/shop?shape=${k}">${shapeName(k)}</a>`).join("")}</div>
     </section>`;
   }
 
@@ -357,7 +401,9 @@
       const q = f.q.trim().toLowerCase().replace(/\s+/g, " ");
       const n = s => s.toLowerCase().replace(/[\s-]+/g, "");
       list = list.filter(p => {
-        const hay = [p.model, title(p), SHAPES[p.shape], forWho(p), ...p.variants.map(v => v.color + " " + v.code)].join(" ").toLowerCase();
+        const hay = [p.model, ...SHAPES[p.shape], p.type === "sun" ? "sunglasses sun نظارة شمس شمسية" : "optical eyeglasses frame نظارة طبية",
+          p.gender === "w" ? "women حريمي" : p.gender === "m" ? "men رجالي" : "men women unisex رجالي حريمي",
+          ...p.variants.map(v => v.color + " " + enColour(v.color) + " " + v.code)].join(" ").toLowerCase();
         return q.split(" ").every(w => hay.includes(w) || n(hay).includes(n(w)));
       });
     }
@@ -371,32 +417,32 @@
     const list = filterList(f);
     const qs = o => "#/" + (offers ? "offers" : "shop") + "?" + new URLSearchParams(Object.fromEntries(Object.entries({ ...f, ...o }).filter(([, v]) => v))).toString();
     const chip = (label, key, val) => `<a class="chip ${(f[key] || "") === val ? "on" : ""}" href="${qs({ [key]: val })}">${label}</a>`;
-    let h = "كل النظارات";
-    if (f.type) h = f.type === "sun" ? "نظارات شمسية" : "نظارات طبية";
-    if (f.gender) h += f.gender === "w" ? " · حريمي" : " · رجالي";
-    if (f.shape) h += " · " + SHAPES[f.shape];
-    if (f.q) h = `نتائج البحث: “${esc(f.q)}”`;
+    let h = L("All eyewear", "كل النظارات");
+    if (f.type) h = f.type === "sun" ? L("Sunglasses", "نظارات شمسية") : L("Eyeglasses", "نظارات طبية");
+    if (f.gender) h += " · " + (f.gender === "w" ? L("Women", "حريمي") : L("Men", "رجالي"));
+    if (f.shape && SHAPES[f.shape]) h += " · " + shapeName(f.shape);
+    if (f.q) h = `${L("Search results", "نتائج البحث")}: “${esc(f.q)}”`;
     return `
-    ${offers ? `<section class="offers-hero"><span class="eyebrow eyebrow--light">العروض</span><h1>${esc(S.offerLabel)}</h1><p>الخصم محسوب في السعر اللي قدامك على كل نظارة. السعر القديم مشطوب جنبه.</p></section>` : ""}
+    ${offers ? `<section class="offers-hero"><span class="eyebrow eyebrow--light">${L("Offers", "العروض")}</span><h1>${esc(offerLabel())}</h1><p>${L("The discount is already applied to the price on every frame, with the original price struck through next to it.", "الخصم محسوب في السعر اللي قدامك على كل نظارة. السعر القديم مشطوب جنبه.")}</p></section>` : ""}
     <section class="wrap shop">
       <div class="shop__head">
-        <h1 class="page-title">${offers ? "كل العروض" : h}</h1>
-        <span class="muted">${list.length} موديل</span>
+        <h1 class="page-title">${offers ? L("All offers", "كل العروض") : h}</h1>
+        <span class="muted">${list.length} ${L("models", "موديل")}</span>
       </div>
       <div class="filters">
-        <div class="chips">${chip("الكل", "type", "")}${chip("طبية", "type", "optical")}${chip("شمسية", "type", "sun")}</div>
-        <div class="chips">${chip("الجميع", "gender", "")}${chip("حريمي", "gender", "w")}${chip("رجالي", "gender", "m")}</div>
-        <div class="chips chips--scroll">${chip("كل الأشكال", "shape", "")}${Object.entries(SHAPES).map(([k, v]) => chip(v, "shape", k)).join("")}</div>
-        <label class="sort">ترتيب
+        <div class="chips">${chip(L("All", "الكل"), "type", "")}${chip(L("Optical", "طبية"), "type", "optical")}${chip(L("Sun", "شمسية"), "type", "sun")}</div>
+        <div class="chips">${chip(L("Everyone", "الجميع"), "gender", "")}${chip(L("Women", "حريمي"), "gender", "w")}${chip(L("Men", "رجالي"), "gender", "m")}</div>
+        <div class="chips chips--scroll">${chip(L("All shapes", "كل الأشكال"), "shape", "")}${Object.keys(SHAPES).map(k => chip(shapeName(k), "shape", k)).join("")}</div>
+        <label class="sort">${L("Sort", "ترتيب")}
           <select id="sortSel">
-            <option value="">الأكثر مبيعًا</option>
-            <option value="low" ${f.sort === "low" ? "selected" : ""}>السعر: من الأقل</option>
-            <option value="high" ${f.sort === "high" ? "selected" : ""}>السعر: من الأعلى</option>
-            <option value="colors" ${f.sort === "colors" ? "selected" : ""}>ألوان أكتر</option>
+            <option value="">${L("Best sellers", "الأكثر مبيعًا")}</option>
+            <option value="low" ${f.sort === "low" ? "selected" : ""}>${L("Price: low to high", "السعر: من الأقل")}</option>
+            <option value="high" ${f.sort === "high" ? "selected" : ""}>${L("Price: high to low", "السعر: من الأعلى")}</option>
+            <option value="colors" ${f.sort === "colors" ? "selected" : ""}>${L("Most colours", "ألوان أكتر")}</option>
           </select>
         </label>
       </div>
-      ${list.length ? grid(list, 4) : `<div class="empty"><p>مفيش نظارات بالمواصفات دي.</p><a class="btn btn--ghost" href="#/shop">امسح الفلاتر</a></div>`}
+      ${list.length ? grid(list, 4) : `<div class="empty"><p>${L("No frames match these filters.", "مفيش نظارات بالمواصفات دي.")}</p><a class="btn btn--ghost" href="#/shop">${L("Clear filters", "امسح الفلاتر")}</a></div>`}
     </section>`;
   }
 
@@ -405,129 +451,131 @@
     const v = variant(p, q.c);
     track("ViewContent", { value: p.price, content_ids: [p.id + "-" + v.code], content_type: "product" });
     const related = P.filter(x => x.id !== p.id && x.type === p.type && (x.shape === p.shape || x.gender === p.gender)).slice(0, 4);
+    const nC = p.variants.length;
     return `
     <section class="wrap pdp" data-id="${p.id}" data-code="${esc(v.code)}">
-      <nav class="crumbs"><a href="#/">الرئيسية</a><span>/</span><a href="#/shop?type=${p.type}">${p.type === "sun" ? "نظارات شمسية" : "نظارات طبية"}</a><span>/</span><b>${esc(p.model)}</b></nav>
+      <nav class="crumbs"><a href="#/">${L("Home", "الرئيسية")}</a><span>/</span><a href="#/shop?type=${p.type}">${p.type === "sun" ? L("Sunglasses", "نظارات شمسية") : L("Eyeglasses", "نظارات طبية")}</a><span>/</span><b>${esc(p.model)}</b></nav>
       <div class="pdp__grid">
         <div class="gallery">
-          <div class="gallery__main">${imgTag(v.img[0], `${title(p)} ${p.model} ${v.color}`, "gallery__img", "big", true)}<span class="tag" dir="ltr">-${pct(p)}%</span></div>
+          <div class="gallery__main">${imgTag(v.img[0], `${title(p)} ${p.model} ${colName(v)}`, "gallery__img", "big", true)}<span class="tag" dir="ltr">-${pct(p)}%</span></div>
           <div class="gallery__thumbs">${v.img.map((u, k) => `<button class="thumb ${k ? "" : "on"}" data-img="${k}">${imgTag(u, "", "", "small")}</button>`).join("")}</div>
         </div>
         <div class="pdp__info">
           <span class="eyebrow">Zercon · ${esc(p.model)}</span>
           <h1>${esc(title(p))}</h1>
-          <div class="price price--lg"><strong>${money(p.price)}</strong><s>${money(p.was)}</s><span class="save">وفّر ${money(p.was - p.price)}</span></div>
-          <div class="pdp__colour"><span>اللون:</span> <b class="pdp__colour-name">${esc(v.color)}</b> <small class="muted">(${p.variants.length} ${p.variants.length > 1 ? "ألوان" : "لون"})</small></div>
+          <div class="price price--lg"><strong>${money(p.price)}</strong><s>${money(p.was)}</s><span class="save">${L("Save", "وفّر")} ${money(p.was - p.price)}</span></div>
+          <div class="pdp__colour"><span>${L("Colour", "اللون")}:</span> <b class="pdp__colour-name">${esc(colName(v))}</b> <small class="muted">(${nC} ${nC > 1 ? L("colours", "ألوان") : L("colour", "لون")})</small></div>
           ${swatches(p, v.code, "lg")}
-          <p class="pdp__desc">${TYPE_COPY[p.type]} ${SHAPE_COPY[p.shape]}</p>
+          <p class="pdp__desc">${L(...TYPE_COPY[p.type])} ${L(...SHAPE_COPY[p.shape])}</p>
           <div class="buy">
-            <div class="qty qty--lg" id="pdpQty"><button data-pq="-1" aria-label="أقل">−</button><span>1</span><button data-pq="1" aria-label="أكتر">+</button></div>
-            <button class="btn btn--line btn--grow" data-pdp-add>أضف للسلة</button>
+            <div class="qty qty--lg" id="pdpQty"><button data-pq="-1" aria-label="${L("Decrease", "أقل")}">−</button><span>1</span><button data-pq="1" aria-label="${L("Increase", "أكتر")}">+</button></div>
+            <button class="btn btn--line btn--grow" data-pdp-add>${L("Add to bag", "أضف للسلة")}</button>
           </div>
-          <button class="btn btn--gold btn--block btn--big" data-buy-now>اشتري الآن · الدفع عند الاستلام</button>
-          <button class="btn btn--try btn--block" data-try data-label><span>جرّبها في البيت</span></button>
+          <button class="btn btn--gold btn--block btn--big" data-buy-now>${L("Buy now · Cash on delivery", "اشتري الآن · الدفع عند الاستلام")}</button>
+          <button class="btn btn--try btn--block" data-try data-label><span>${L("Try it at home", "جرّبها في البيت")}</span></button>
           <ul class="specs">
-            <li><span>الموديل</span><b>${esc(p.model)} · ${esc(v.code)}</b></li>
-            <li><span>النوع</span><b>${p.type === "sun" ? "نظارة شمس" : "إطار طبي"}</b></li>
-            <li><span>الشكل</span><b>${SHAPES[p.shape]}</b></li>
-            <li><span>مناسبة لـ</span><b>${forWho(p)}</b></li>
+            <li><span>${L("Model", "الموديل")}</span><b class="spec-model">${esc(p.model)} · ${esc(v.code)}</b></li>
+            <li><span>${L("Type", "النوع")}</span><b>${p.type === "sun" ? L("Sunglasses", "نظارة شمس") : L("Optical frame", "إطار طبي")}</b></li>
+            <li><span>${L("Shape", "الشكل")}</span><b>${shapeName(p.shape)}</b></li>
+            <li><span>${L("For", "مناسبة لـ")}</span><b>${forWho(p)}</b></li>
           </ul>
-          <details class="acc" open><summary>الشحن والدفع</summary><p>الشحن لكل محافظات مصر والدفع عند الاستلام. هنكلمك نأكد الطلب والعنوان قبل الشحن.</p></details>
-          ${p.type === "optical" ? `<details class="acc"><summary>العدسات الطبية</summary><p>السعر ده للإطار. لو محتاج عدسات بمقاسك ابعت الروشتة على واتساب بعد الطلب ونقولك الأنواع والأسعار قبل التجهيز.</p></details>` : ""}
-          <details class="acc"><summary>عايز تشوفها على الطبيعة؟</summary><p>زورنا في ${esc(S.address)}، أو اطلبها ضمن <a href="#/try-home">التجربة المنزلية</a> وجرّبها في بيتك.</p></details>
+          <details class="acc" open><summary>${L("Shipping & payment", "الشحن والدفع")}</summary><p>${L("We ship across Egypt and you pay cash on delivery. We'll call you to confirm your order and address before shipping.", "الشحن لكل محافظات مصر والدفع عند الاستلام. هنكلمك نأكد الطلب والعنوان قبل الشحن.")}</p></details>
+          ${p.type === "optical" ? `<details class="acc"><summary>${L("Prescription lenses", "العدسات الطبية")}</summary><p>${L("This price is for the frame. If you need prescription lenses, send your prescription on WhatsApp after ordering and we'll share lens options and prices before preparing them.", "السعر ده للإطار. لو محتاج عدسات بمقاسك ابعت الروشتة على واتساب بعد الطلب ونقولك الأنواع والأسعار قبل التجهيز.")}</p></details>` : ""}
+          <details class="acc"><summary>${L("Want to see it in person?", "عايز تشوفها على الطبيعة؟")}</summary><p>${L(`Visit us at ${esc(S.addressEn)}, or add it to your <a href="#/try-home">Home Try-On</a> and try it at home.`, `زورنا في ${esc(S.address)}، أو اطلبها ضمن <a href="#/try-home">التجربة المنزلية</a> وجرّبها في بيتك.`)}</p></details>
         </div>
       </div>
     </section>
-    ${related.length ? `<section class="wrap">${sectionHead("ممكن تعجبك كمان", "موديلات قريبة")}${grid(related)}</section>` : ""}`;
+    ${related.length ? `<section class="wrap">${sectionHead(L("You may also like", "ممكن تعجبك كمان"), L("Similar styles", "موديلات قريبة"))}${grid(related)}</section>` : ""}`;
   }
 
-  const GOVS = ["القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الشرقية", "الدقهلية", "الغربية", "المنوفية", "البحيرة", "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "مطروح", "شمال سيناء", "جنوب سيناء", "الوادي الجديد"];
+  const GOVS = [["Cairo", "القاهرة"], ["Giza", "الجيزة"], ["Alexandria", "الإسكندرية"], ["Qalyubia", "القليوبية"], ["Sharqia", "الشرقية"], ["Dakahlia", "الدقهلية"], ["Gharbia", "الغربية"], ["Monufia", "المنوفية"], ["Beheira", "البحيرة"], ["Kafr El Sheikh", "كفر الشيخ"], ["Damietta", "دمياط"], ["Port Said", "بورسعيد"], ["Ismailia", "الإسماعيلية"], ["Suez", "السويس"], ["Faiyum", "الفيوم"], ["Beni Suef", "بني سويف"], ["Minya", "المنيا"], ["Asyut", "أسيوط"], ["Sohag", "سوهاج"], ["Qena", "قنا"], ["Luxor", "الأقصر"], ["Aswan", "أسوان"], ["Red Sea", "البحر الأحمر"], ["Matrouh", "مطروح"], ["North Sinai", "شمال سيناء"], ["South Sinai", "جنوب سيناء"], ["New Valley", "الوادي الجديد"]];
   const formFields = (extra = "") => `
-    <div class="field"><label for="f_name">الاسم بالكامل</label><input id="f_name" name="name" required autocomplete="name"></div>
-    <div class="field"><label for="f_phone">رقم الموبايل</label><input id="f_phone" name="phone" required inputmode="tel" autocomplete="tel" pattern="^(\\+?20|0)?1[0125][0-9]{8}$" placeholder="01xxxxxxxxx"><small class="err">اكتب رقم موبايل مصري صحيح (11 رقم)</small></div>
+    <div class="field"><label for="f_name">${L("Full name", "الاسم بالكامل")}</label><input id="f_name" name="name" required autocomplete="name"></div>
+    <div class="field"><label for="f_phone">${L("Mobile number", "رقم الموبايل")}</label><input id="f_phone" name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" pattern="^(\\+?20|0)?1[0125][0-9]{8}$" placeholder="01xxxxxxxxx"><small class="err">${L("Enter a valid Egyptian mobile number (11 digits)", "اكتب رقم موبايل مصري صحيح (11 رقم)")}</small></div>
     <div class="field-row">
-      <div class="field"><label for="f_gov">المحافظة</label><select id="f_gov" name="gov" required><option value="">اختار</option>${GOVS.map(g => `<option>${g}</option>`).join("")}</select></div>
-      <div class="field"><label for="f_area">المنطقة</label><input id="f_area" name="area" required></div>
+      <div class="field"><label for="f_gov">${L("Governorate", "المحافظة")}</label><select id="f_gov" name="gov" required><option value="">${L("Select", "اختار")}</option>${GOVS.map(g => `<option value="${g[1]}">${L(...g)}</option>`).join("")}</select></div>
+      <div class="field"><label for="f_area">${L("Area", "المنطقة")}</label><input id="f_area" name="area" required></div>
     </div>
-    <div class="field"><label for="f_addr">العنوان بالتفصيل</label><input id="f_addr" name="address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة" autocomplete="street-address"></div>
+    <div class="field"><label for="f_addr">${L("Full address", "العنوان بالتفصيل")}</label><input id="f_addr" name="address" required placeholder="${L("Street, building no., floor, apartment, landmark", "الشارع، رقم العمارة، الدور، الشقة، علامة مميزة")}" autocomplete="street-address"></div>
     ${extra}
-    <div class="field"><label for="f_notes">ملاحظات (اختياري)</label><textarea id="f_notes" name="notes" rows="2"></textarea></div>`;
+    <div class="field"><label for="f_notes">${L("Notes (optional)", "ملاحظات (اختياري)")}</label><textarea id="f_notes" name="notes" rows="2"></textarea></div>`;
 
   let buyNow = null; // {id, code, qty} — bypasses the cart
   function viewCheckout() {
     const items = buyNow ? [buyNow] : cart;
-    if (!items.length) return `<section class="wrap narrow"><div class="empty"><h1 class="page-title">السلة فاضية</h1><a class="btn btn--gold" href="#/shop">تسوّق النظارات</a></div></section>`;
+    if (!items.length) return `<section class="wrap narrow"><div class="empty"><h1 class="page-title">${L("Your bag is empty", "السلة فاضية")}</h1><a class="btn btn--gold" href="#/shop">${L("Shop eyewear", "تسوّق النظارات")}</a></div></section>`;
     track("InitiateCheckout", { value: cartTotal(items), num_items: items.reduce((s, i) => s + i.qty, 0) });
     const ship = S.shippingFee && !(S.freeShippingOver && cartTotal(items) >= S.freeShippingOver) ? S.shippingFee : 0;
     return `
     <section class="wrap checkout">
-      <h1 class="page-title">إتمام الطلب</h1>
+      <h1 class="page-title">${L("Checkout", "إتمام الطلب")}</h1>
       <div class="checkout__grid">
         <form id="orderForm" class="form" novalidate>
-          <h3>بيانات التوصيل</h3>
+          <h3>${L("Delivery details", "بيانات التوصيل")}</h3>
           ${formFields()}
-          <div class="pay"><h3>طريقة الدفع</h3>
-            <label class="radio on"><input type="radio" name="pay" value="cod" checked> <span><b>الدفع عند الاستلام</b><small>ادفع كاش للمندوب لما الطلب يوصلك</small></span></label>
+          <div class="pay"><h3>${L("Payment method", "طريقة الدفع")}</h3>
+            <label class="radio on"><input type="radio" name="pay" value="cod" checked> <span><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><small>${L("Pay the courier in cash when your order arrives", "ادفع كاش للمندوب لما الطلب يوصلك")}</small></span></label>
           </div>
-          <button class="btn btn--gold btn--block btn--big" type="submit">تأكيد الطلب · ${money(cartTotal(items) + ship)}</button>
-          <p class="muted small">هنكلمك على الرقم ده عشان نأكد الطلب. هيتفتح واتساب برسالة فيها تفاصيل طلبك، دوس إرسال.</p>
+          <button class="btn btn--gold btn--block btn--big" type="submit">${L("Place order", "تأكيد الطلب")} · ${money(cartTotal(items) + ship)}</button>
+          <p class="muted small">${L("We'll call this number to confirm. WhatsApp will open with your order details — just tap send.", "هنكلمك على الرقم ده عشان نأكد الطلب. هيتفتح واتساب برسالة فيها تفاصيل طلبك، دوس إرسال.")}</p>
         </form>
         <aside class="summary">
-          <h3>طلبك ${buyNow ? `<a class="small" href="#/checkout" data-clear-buynow>(رجوع للسلة)</a>` : ""}</h3>
-          ${items.map(i => { const p = byId[i.id], v = variant(p, i.code); return `<div class="sline">${imgTag(v.img[0], p.model, "", "small")}<div><b>${esc(title(p))}</b><span>${esc(p.model)} · ${esc(v.color)} × ${i.qty}</span></div><strong>${money(p.price * i.qty)}</strong></div>`; }).join("")}
-          <div class="sum-row"><span>المجموع</span><span>${money(cartTotal(items))}</span></div>
-          <div class="sum-row"><span>الشحن</span><span>${ship ? money(ship) : (S.shippingFee ? "مجاني" : "يحدد عند التأكيد")}</span></div>
-          <div class="sum-row sum-row--total"><span>الإجمالي</span><strong>${money(cartTotal(items) + ship)}</strong></div>
-          <div class="sum-save">وفّرت ${money(cartWas(items) - cartTotal(items))}</div>
+          <h3>${L("Your order", "طلبك")} ${buyNow ? `<a class="small" href="#/checkout" data-clear-buynow>(${L("back to bag", "رجوع للسلة")})</a>` : ""}</h3>
+          ${items.map(i => { const p = byId[i.id], v = variant(p, i.code); return `<div class="sline">${imgTag(v.img[0], p.model, "", "small")}<div><b>${esc(title(p))}</b><span>${esc(p.model)} · ${esc(colName(v))} × ${i.qty}</span></div><strong>${money(p.price * i.qty)}</strong></div>`; }).join("")}
+          <div class="sum-row"><span>${L("Subtotal", "المجموع")}</span><span>${money(cartTotal(items))}</span></div>
+          <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><span>${ship ? money(ship) : (S.shippingFee ? L("Free", "مجاني") : L("Confirmed by phone", "يحدد عند التأكيد"))}</span></div>
+          <div class="sum-row sum-row--total"><span>${L("Total", "الإجمالي")}</span><strong>${money(cartTotal(items) + ship)}</strong></div>
+          <div class="sum-save">${L("You save", "وفّرت")} ${money(cartWas(items) - cartTotal(items))}</div>
         </aside>
       </div>
     </section>`;
   }
 
   function viewTryHome() {
-    const slots = Array.from({ length: S.tryHome.maxFrames }, (_, k) => {
+    const slots = Array.from({ length: MAX }, (_, k) => {
       const t = tray[k];
-      if (!t) return `<a class="tslot tslot--empty" href="#/shop"><span>+</span><small>أضف نظارة</small></a>`;
+      if (!t) return `<a class="tslot tslot--empty" href="#/shop"><span>+</span><small>${L("Add a frame", "أضف نظارة")}</small></a>`;
       const p = byId[t.id], v = variant(p, t.code);
-      return `<div class="tslot">${imgTag(v.img[0], p.model, "", "small")}<b>${esc(p.model)}</b><small>${esc(v.color)}</small><button data-untray="${k}" aria-label="شيل">×</button></div>`;
+      return `<div class="tslot">${imgTag(v.img[0], p.model, "", "small")}<b>${esc(p.model)}</b><small>${esc(colName(v))}</small><button data-untray="${k}" aria-label="${L("Remove", "شيل")}">×</button></div>`;
     }).join("");
     const suggestions = P.filter(p => p.best && !tray.some(t => t.id === p.id)).slice(0, 8);
     return `
     <section class="try-hero">
-      <span class="eyebrow eyebrow--light">التجربة المنزلية</span>
-      <h1>اختار لحد ${S.tryHome.maxFrames} نظارات<br><em>وجرّبهم في بيتك.</em></h1>
-      <p>بدون أي التزام: بتدفع بس تمن النظارة اللي هتختارها + ${S.tryHome.fee} ج.م رسوم الخدمة. الباقي يرجع مع المندوب.</p>
+      <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>
+      <h1>${L(`Pick up to ${MAX} frames<br><em>and try them at home.</em>`, `اختار لحد ${MAX} نظارات<br><em>وجرّبهم في بيتك.</em>`)}</h1>
+      <p>${L(`No commitment: you only pay for the frame you keep, plus an EGP ${FEE} service fee. The rest go back with the courier.`, `بدون أي التزام: بتدفع بس تمن النظارة اللي هتختارها + ${FEE} ج.م رسوم الخدمة. الباقي يرجع مع المندوب.`)}</p>
     </section>
     <section class="wrap narrow">
       <ol class="steps steps--row">
-        <li><b>١. اختار</b><span>دوس على علامة البيت على أي نظارة في الموقع.</span></li>
-        <li><b>٢. احجز</b><span>اكتب عنوانك ورقمك تحت.</span></li>
-        <li><b>٣. جرّب واختار</b><span>المندوب يستناك تختار، وتدفع اللي هتخليه بس.</span></li>
+        <li><b>${L("1. Pick", "١. اختار")}</b><span>${L("Tap the house icon on any frame on the site.", "دوس على علامة البيت على أي نظارة في الموقع.")}</span></li>
+        <li><b>${L("2. Book", "٢. احجز")}</b><span>${L("Enter your address and number below.", "اكتب عنوانك ورقمك تحت.")}</span></li>
+        <li><b>${L("3. Try & choose", "٣. جرّب واختار")}</b><span>${L("The courier waits while you choose; you only pay for what you keep.", "المندوب يستناك تختار، وتدفع اللي هتخليه بس.")}</span></li>
       </ol>
-      <h2 class="h-sm">نظاراتك للتجربة (${tray.length}/${S.tryHome.maxFrames})</h2>
+      <h2 class="h-sm">${L("Your try-on frames", "نظاراتك للتجربة")} (${tray.length}/${MAX})</h2>
       <div class="tslots">${slots}</div>
       ${tray.length ? `
       <form id="tryForm" class="form form--card" novalidate>
-        <h3>بيانات الزيارة</h3>
-        ${formFields(`<div class="field"><label for="f_time">أنسب وقت للزيارة</label><select id="f_time" name="time"><option>أي وقت</option><option>الصبح (10 – 2)</option><option>بعد الضهر (2 – 6)</option><option>بالليل (6 – 10)</option></select></div>`)}
-        <div class="sum-row"><span>رسوم الخدمة</span><strong>${S.tryHome.fee} ج.م</strong></div>
-        <button class="btn btn--gold btn--block btn--big" type="submit">احجز التجربة المنزلية</button>
-        <p class="muted small">الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.</p>
-      </form>` : `<div class="empty"><p>لسه مختارتش نظارات للتجربة. دوس على علامة البيت على أي نظارة.</p></div>`}
+        <h3>${L("Visit details", "بيانات الزيارة")}</h3>
+        ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`)}
+        <div class="sum-row"><span>${L("Service fee", "رسوم الخدمة")}</span><strong>${money(FEE)}</strong></div>
+        <button class="btn btn--gold btn--block btn--big" type="submit">${L("Book Home Try-On", "احجز التجربة المنزلية")}</button>
+        <p class="muted small">${L("This booking is separate from your shopping bag. WhatsApp will open with the frames you picked.", "الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.")}</p>
+      </form>` : `<div class="empty"><p>${L("You haven't picked any frames yet. Tap the house icon on any frame.", "لسه مختارتش نظارات للتجربة. دوس على علامة البيت على أي نظارة.")}</p></div>`}
     </section>
-    <section class="wrap">${sectionHead("اقتراحات", "ابدأ بالأكثر طلبًا", ["كل النظارات", "#/shop"])}${grid(suggestions)}</section>`;
+    <section class="wrap">${sectionHead(L("Suggestions", "اقتراحات"), L("Start with our best sellers", "ابدأ بالأكثر طلبًا"), [L("All eyewear", "كل النظارات"), "#/shop"])}${grid(suggestions)}</section>`;
   }
 
   function viewDone(q) {
+    const tryK = q.k === "try";
     return `<section class="wrap narrow done">
       <div class="done__mark">✓</div>
-      <h1 class="page-title">${q.k === "try" ? "تم حجز التجربة المنزلية" : "تم استلام طلبك"}</h1>
-      <p>رقم الطلب: <b>${esc(q.n || "")}</b></p>
-      <p class="muted">لو واتساب ما اتفتحش، <a href="${esc(sessionStorage.getItem("vh_last_wa") || "#")}" target="_blank" rel="noopener">دوس هنا وابعت الرسالة</a>. هنكلمك خلال ساعات العمل لتأكيد ${q.k === "try" ? "ميعاد الزيارة" : "الطلب"}.</p>
-      <a class="btn btn--line" href="#/shop">كمّل تسوّق</a>
+      <h1 class="page-title">${tryK ? L("Your Home Try-On is booked", "تم حجز التجربة المنزلية") : L("We've received your order", "تم استلام طلبك")}</h1>
+      <p>${L("Order number", "رقم الطلب")}: <b dir="ltr">${esc(q.n || "")}</b></p>
+      <p class="muted">${L("If WhatsApp didn't open,", "لو واتساب ما اتفتحش،")} <a href="${esc(sessionStorage.getItem("vh_last_wa") || "#")}" target="_blank" rel="noopener">${L("tap here to send the message", "دوس هنا وابعت الرسالة")}</a>. ${tryK ? L("We'll call you during working hours to confirm the visit time.", "هنكلمك خلال ساعات العمل لتأكيد ميعاد الزيارة.") : L("We'll call you during working hours to confirm your order.", "هنكلمك خلال ساعات العمل لتأكيد الطلب.")}</p>
+      <a class="btn btn--line" href="#/shop">${L("Continue shopping", "كمّل تسوّق")}</a>
     </section>`;
   }
-  const viewNotFound = () => `<section class="wrap narrow"><div class="empty"><h1 class="page-title">الصفحة مش موجودة</h1><a class="btn btn--gold" href="#/">الرئيسية</a></div></section>`;
+  const viewNotFound = () => `<section class="wrap narrow"><div class="empty"><h1 class="page-title">${L("Page not found", "الصفحة مش موجودة")}</h1><a class="btn btn--gold" href="#/">${L("Home", "الرئيسية")}</a></div></section>`;
 
   /* ---------------- order submission ---------------- */
   function validate(form) {
@@ -539,25 +587,27 @@
     });
     return ok;
   }
+  // The shop receives every message in Arabic + English so staff can read it and the customer understands what they send.
   function sendOrder(kind, form, items) {
     const d = Object.fromEntries(new FormData(form));
     const no = "VH-" + Date.now().toString(36).toUpperCase().slice(-6);
-    const lines = items.map((i, k) => { const p = byId[i.id], v = variant(p, i.code); return `${k + 1}) ${p.model} – ${v.color} (${v.code})${kind === "order" ? ` × ${i.qty} = ${money(p.price * i.qty)}` : ` – ${money(p.price)}`}`; });
+    const lines = items.map((i, k) => { const p = byId[i.id], v = variant(p, i.code); return `${k + 1}) ${p.model} – ${v.color} / ${enColour(v.color)} (${v.code})${kind === "order" ? ` × ${i.qty} = ${Number(p.price * i.qty).toLocaleString("en-US")} EGP` : ` – ${Number(p.price).toLocaleString("en-US")} EGP`}`; });
     const total = cartTotal(items);
     const msg = [
-      kind === "order" ? `🛍️ طلب جديد من الموقع – ${no}` : `🏠 حجز تجربة منزلية – ${no}`,
+      kind === "order" ? `🛍️ ${L("New website order", "طلب جديد من الموقع")} – ${no}` : `🏠 ${L("Home Try-On booking", "حجز تجربة منزلية")} – ${no}`,
       "", ...lines, "",
-      kind === "order" ? `الإجمالي: ${money(total)} (الدفع عند الاستلام)` : `رسوم الخدمة: ${S.tryHome.fee} ج.م`,
-      "", `الاسم: ${d.name}`, `الموبايل: ${d.phone}`, `العنوان: ${d.gov} – ${d.area} – ${d.address}`,
-      d.time ? `وقت الزيارة: ${d.time}` : "", d.notes ? `ملاحظات: ${d.notes}` : ""
-    ].filter(x => x !== "").join("\n").replace(/\n\n\n/g, "\n\n");
+      kind === "order" ? `${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Service fee", "رسوم الخدمة")}: ${FEE} EGP`,
+      "", `${L("Name", "الاسم")}: ${d.name}`, `${L("Mobile", "الموبايل")}: ${d.phone}`, `${L("Address", "العنوان")}: ${d.gov} – ${d.area} – ${d.address}`,
+      d.time ? `${L("Visit time", "وقت الزيارة")}: ${d.time}` : "", d.notes ? `${L("Notes", "ملاحظات")}: ${d.notes}` : "",
+      `${L("Language", "اللغة")}: ${AR() ? "عربي" : "English"}`
+    ].filter(x => x !== "").join("\n");
     const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
     sessionStorage.setItem("vh_last_wa", wa);
     if (S.orderWebhook) {
-      fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), total, date: new Date().toISOString() }) }).catch(() => { });
+      fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), total, date: new Date().toISOString() }) }).catch(() => { });
     }
     if (kind === "order") track("Purchase", { value: total, num_items: items.reduce((s, i) => s + i.qty, 0) });
-    else track("Lead", { value: S.tryHome.fee });
+    else track("Lead", { value: FEE });
     window.open(wa, "_blank", "noopener");
     if (kind === "order") { if (buyNow) buyNow = null; else { cart = []; saveCart(); } }
     else { tray = []; saveTray(); }
@@ -565,15 +615,17 @@
   }
 
   /* ---------------- chrome: top bar & footer ---------------- */
-  $("#topbar").innerHTML = `<div class="marquee"><span>${esc(S.offerLabel)}</span><i>✦</i><span>الدفع عند الاستلام</span><i>✦</i><span>جرّب لحد ${S.tryHome.maxFrames} نظارات في البيت</span><i>✦</i><span>الشحن لكل المحافظات</span></div>`;
-  $("#footer").innerHTML = `
-    <div class="footer__in">
-      <div class="footer__brand"><a href="#/" class="logo logo--light"><span class="logo__mark">VISION</span><span class="logo__sub">HUB</span></a><p>نظارات طبية وشمسية بتصميمات راقية. اختار لونك وجرّب في بيتك.</p></div>
-      <div><h4>تسوّق</h4><a href="#/shop?type=optical">نظارات طبية</a><a href="#/shop?type=sun">نظارات شمسية</a><a href="#/offers">العروض</a><a href="#/try-home">التجربة المنزلية</a></div>
-      <div><h4>تواصل معنا</h4><a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener">واتساب: ${esc(S.phone)}</a><a href="tel:${esc(S.phone)}">اتصل: ${esc(S.phone)}</a><a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(S.address)}</a></div>
-      <div><h4>تابعنا</h4><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a><a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
-    </div>
-    <div class="footer__bottom">© ${new Date().getFullYear()} Vision Hub. كل الحقوق محفوظة.</div>`;
+  function renderChrome() {
+    $("#topbar").innerHTML = `<div class="marquee"><span>${esc(offerLabel())}</span><i>✦</i><span>${L("Cash on delivery", "الدفع عند الاستلام")}</span><i>✦</i><span>${L(`Try up to ${MAX} frames at home`, `جرّب لحد ${MAX} نظارات في البيت`)}</span><i>✦</i><span>${L("Shipping across Egypt", "الشحن لكل المحافظات")}</span></div>`;
+    $("#footer").innerHTML = `
+      <div class="footer__in">
+        <div class="footer__brand"><a href="#/" class="logo logo--light"><span class="logo__mark">VISION</span><span class="logo__sub">HUB</span></a><p>${L("Refined eyeglasses and sunglasses. Choose your colour and try them at home.", "نظارات طبية وشمسية بتصميمات راقية. اختار لونك وجرّب في بيتك.")}</p></div>
+        <div><h4>${L("Shop", "تسوّق")}</h4><a href="#/shop?type=optical">${L("Eyeglasses", "نظارات طبية")}</a><a href="#/shop?type=sun">${L("Sunglasses", "نظارات شمسية")}</a><a href="#/offers">${L("Offers", "العروض")}</a><a href="#/try-home">${L("Home Try-On", "التجربة المنزلية")}</a></div>
+        <div><h4>${L("Contact us", "تواصل معنا")}</h4><a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener">WhatsApp: <span dir="ltr">${esc(S.phone)}</span></a><a href="tel:${esc(S.phone)}">${L("Call", "اتصل")}: <span dir="ltr">${esc(S.phone)}</span></a><a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(L(S.addressEn, S.address))}</a></div>
+        <div><h4>${L("Follow us", "تابعنا")}</h4><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a><a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div class="footer__bottom">© ${new Date().getFullYear()} Vision Hub. ${L("All rights reserved.", "كل الحقوق محفوظة.")}</div>`;
+  }
 
   /* ---------------- router ---------------- */
   function route() {
@@ -592,17 +644,21 @@
     if (parts[0] !== "checkout" && parts[0] !== "done") buyNow = null;
     app.innerHTML = html;
     closeAll(); $("#search").hidden = true; $("#toast").classList.remove("show");
-    $$(".nav a").forEach(a => a.classList.toggle("active", location.hash.startsWith(a.getAttribute("href").split("?")[0]) && a.getAttribute("href") === location.hash));
-    renderTrayBits();
-    if (!route.first) window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-    route.first = false;
+    $$(".nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === location.hash));
+    renderTrayBits(); renderCartBits();
+    if (!route.keepScroll) window.scrollTo(0, 0);
+    route.keepScroll = false;
   }
-  route.first = true;
+  route.keepScroll = true;
   window.addEventListener("hashchange", route);
 
   /* ---------------- events (delegated) ---------------- */
   document.addEventListener("click", e => {
     const t = e.target;
+    if (t.closest("#langBtn")) {
+      lang = AR() ? "en" : "ar"; store.set("lang", lang);
+      applyLang(); route.keepScroll = true; route(); return;
+    }
     const sw = t.closest(".sw");
     if (sw) {
       e.preventDefault();
@@ -612,10 +668,10 @@
         history.replaceState(null, "", `#/p/${p.id}?c=${encodeURIComponent(v.code)}`);
         host.dataset.code = v.code;
         setImg($(".gallery__img", host), v.img[0], "big");
-        $(".gallery__img", host).alt = `${title(p)} ${p.model} ${v.color}`;
+        $(".gallery__img", host).alt = `${title(p)} ${p.model} ${colName(v)}`;
         $(".gallery__thumbs", host).innerHTML = v.img.map((u, k) => `<button class="thumb ${k ? "" : "on"}" data-img="${k}">${imgTag(u, "", "", "small")}</button>`).join("");
-        $(".pdp__colour-name", host).textContent = v.color;
-        $(".specs li b", host).textContent = `${p.model} · ${v.code}`;
+        $(".pdp__colour-name", host).textContent = colName(v);
+        $(".spec-model", host).textContent = `${p.model} · ${v.code}`;
         $$(".sw", host).forEach(s => s.setAttribute("aria-checked", s.dataset.code === v.code));
         renderTrayBits();
       } else selectCardVariant(host, sw.dataset.code);
@@ -642,11 +698,11 @@
     if (tr) {
       e.preventDefault();
       const c = tr.closest("[data-id]"); const r = toggleTray(c.dataset.id, c.dataset.code);
-      if (r === true) toast(`اتضافت للتجربة المنزلية (${tray.length}/${S.tryHome.maxFrames})<a class="toast__act" href="#/try-home">احجز</a>`);
+      if (r === true) toast(`${L("Added to Home Try-On", "اتضافت للتجربة المنزلية")} (${tray.length}/${MAX})<a class="toast__act" href="#/try-home">${L("Book", "احجز")}</a>`);
       return;
     }
     const un = t.closest("[data-untray]");
-    if (un) { tray.splice(+un.dataset.untray, 1); saveTray(); route(); return; }
+    if (un) { tray.splice(+un.dataset.untray, 1); saveTray(); route.keepScroll = true; route(); return; }
     const q = t.closest(".qty[data-idx] button");
     if (q) { const i = +q.parentElement.dataset.idx; cart[i].qty += +q.dataset.q; if (cart[i].qty < 1) cart.splice(i, 1); else cart[i].qty = Math.min(cart[i].qty, 10); saveCart(); return; }
     const rm = t.closest("[data-rm]");
@@ -677,10 +733,8 @@
     if (f.id === "tryForm") sendOrder("try", f, tray.map(t => ({ ...t, qty: 1 })));
   });
   document.addEventListener("input", e => { const fl = e.target.closest(".field.invalid"); if (fl && e.target.checkValidity()) fl.classList.remove("invalid"); });
-
-  /* header shadow on scroll */
   window.addEventListener("scroll", () => $("#header").classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-  renderCartBits();
+  applyLang();
   route();
 })();

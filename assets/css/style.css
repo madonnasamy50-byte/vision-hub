@@ -364,3 +364,28 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .best-grid .tag--dark{display:none}
 .toast{width:max-content}
 @media (max-width:520px){.toast{width:calc(100% - 24px);justify-content:space-between}.try-tray__txt strong{font-size:13px}}
+
+/* ---------- language: switch + English (LTR) ---------- */
+.lang-btn{height:34px;min-width:46px;padding:0 10px;border:1px solid var(--line);border-radius:17px;font-size:13px;font-weight:500;margin-inline-end:4px;align-self:center;transition:all .2s}
+.lang-btn:hover{border-color:var(--ink)}
+html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:.005em}
+html[lang=en] .hero h1,html[lang=en] h2,html[lang=en] .page-title,html[lang=en] .pdp__info h1,html[lang=en] .offers-hero h1,html[lang=en] .try-hero h1,html[lang=en] .cat span,html[lang=en] .drawer__head h3,html[lang=en] .form h3,html[lang=en] .summary h3,html[lang=en] .footer h4{font-family:var(--lat);font-weight:500;letter-spacing:-.005em}
+html[lang=en] .hero h1{font-size:clamp(44px,6vw,84px);line-height:1.02}
+html[lang=en] h1 em,html[lang=en] h2 em{font-style:italic}
+html[lang=en] h2{font-size:clamp(28px,3vw,40px)}
+html[lang=en] .page-title{font-size:clamp(30px,3.4vw,42px)}
+html[lang=en] .pdp__info h1{font-size:clamp(32px,3.4vw,44px)}
+html[lang=en] .cat span{font-size:26px}
+html[lang=en] .card__title{font-size:15px}
+[dir=ltr] .tag{right:auto;left:12px}
+[dir=ltr] .card__try{left:auto;right:8px}
+[dir=ltr] .badge{left:auto;right:2px}
+[dir=ltr] .cat span{right:auto;left:20px}
+[dir=ltr] .steps li::before{right:auto;left:0}
+[dir=ltr] .drawer{left:auto;right:0;transform:translateX(100%)}
+[dir=ltr] .drawer.open{transform:none}
+[dir=ltr] .hero__chip{left:auto;right:4%}
+[dir=ltr] .link-arrow::after{content:" →"}
+[dir=ltr] .nav a::after{inset:auto auto 0 0}
+[dir=ltr] .tslot button{left:auto;right:6px}
+[dir=ltr] .card__model{direction:ltr}
