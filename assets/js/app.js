@@ -624,11 +624,13 @@
   }
 
   const GOVS = [["Cairo", "القاهرة"], ["Giza", "الجيزة"], ["Alexandria", "الإسكندرية"], ["Qalyubia", "القليوبية"], ["Sharqia", "الشرقية"], ["Dakahlia", "الدقهلية"], ["Gharbia", "الغربية"], ["Monufia", "المنوفية"], ["Beheira", "البحيرة"], ["Kafr El Sheikh", "كفر الشيخ"], ["Damietta", "دمياط"], ["Port Said", "بورسعيد"], ["Ismailia", "الإسماعيلية"], ["Suez", "السويس"], ["Faiyum", "الفيوم"], ["Beni Suef", "بني سويف"], ["Minya", "المنيا"], ["Asyut", "أسيوط"], ["Sohag", "سوهاج"], ["Qena", "قنا"], ["Luxor", "الأقصر"], ["Aswan", "أسوان"], ["Red Sea", "البحر الأحمر"], ["Matrouh", "مطروح"], ["North Sinai", "شمال سيناء"], ["South Sinai", "جنوب سيناء"], ["New Valley", "الوادي الجديد"]];
-  const formFields = (extra = "") => `
+  const TRY_GOVS = (S.tryHome && S.tryHome.governorates && S.tryHome.governorates.length) ? GOVS.filter(g => S.tryHome.governorates.includes(g[0])) : GOVS;
+  const TRY_AREA_EN = TRY_GOVS.map(g => g[0]).join(" & "), TRY_AREA_AR = TRY_GOVS.map(g => g[1]).join(" و");
+  const formFields = (extra = "", govs = GOVS) => `
     <div class="field"><label for="f_name">${L("Full name", "الاسم بالكامل")}</label><input id="f_name" name="name" required autocomplete="name"></div>
     <div class="field"><label for="f_phone">${L("Mobile number", "رقم الموبايل")}</label><input id="f_phone" name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" pattern="^(\\+?20|0)?1[0125][0-9]{8}$" placeholder="01xxxxxxxxx"><small class="err">${L("Enter a valid Egyptian mobile number (11 digits)", "اكتب رقم موبايل مصري صحيح (11 رقم)")}</small></div>
     <div class="field-row">
-      <div class="field"><label for="f_gov">${L("Governorate", "المحافظة")}</label><select id="f_gov" name="gov" required><option value="">${L("Select", "اختار")}</option>${GOVS.map(g => `<option value="${g[1]}">${L(...g)}</option>`).join("")}</select></div>
+      <div class="field"><label for="f_gov">${L("Governorate", "المحافظة")}</label><select id="f_gov" name="gov" required><option value="">${L("Select", "اختار")}</option>${govs.map(g => `<option value="${g[1]}">${L(...g)}</option>`).join("")}</select>${govs !== GOVS ? `<small class="muted">${L(`Home Try-On is available in ${TRY_AREA_EN} only`, `التجربة المنزلية متاحة في ${TRY_AREA_AR} بس`)}</small>` : ""}</div>
       <div class="field"><label for="f_area">${L("Area", "المنطقة")}</label><input id="f_area" name="area" required></div>
     </div>
     <div class="field"><label for="f_addr">${L("Full address", "العنوان بالتفصيل")}</label><input id="f_addr" name="address" required placeholder="${L("Street, building no., floor, apartment, landmark", "الشارع، رقم العمارة، الدور، الشقة، علامة مميزة")}" autocomplete="street-address"></div>
@@ -679,6 +681,7 @@
       <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>
       <h1>${L(`Pick up to ${MAX} frames<br><em>and try them at home.</em>`, `اختار لحد ${MAX} نظارات<br><em>وجرّبهم في بيتك.</em>`)}</h1>
       <p>${L(`No commitment: you only pay for the frame you keep, plus an EGP ${FEE} service fee. The rest go back with the courier.`, `بدون أي التزام: بتدفع بس تمن النظارة اللي هتختارها + ${FEE} ج.م رسوم الخدمة. الباقي يرجع مع المندوب.`)}</p>
+      <p><strong>${L(`Available in ${TRY_AREA_EN} only.`, `متاحة في ${TRY_AREA_AR} بس.`)}</strong></p>
     </section>
     <section class="wrap narrow">
       <ol class="steps steps--row">
@@ -691,7 +694,7 @@
       ${tray.length ? `
       <form id="tryForm" class="form form--card" novalidate>
         <h3>${L("Visit details", "بيانات الزيارة")}</h3>
-        ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`)}
+        ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`, TRY_GOVS)}
         <div class="sum-row"><span>${L("Service fee", "رسوم الخدمة")}</span><strong>${money(FEE)}</strong></div>
         <button class="btn btn--gold btn--block btn--big" type="submit">${L("Book Home Try-On", "احجز التجربة المنزلية")}</button>
         <p class="muted small">${L("This booking is separate from your shopping bag. WhatsApp will open with the frames you picked.", "الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.")}</p>

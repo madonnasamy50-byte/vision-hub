@@ -20,7 +20,8 @@ window.STORE = {
 
   tryHome: {
     maxFrames: 5,                    // how many frames a customer can pick for home try-on
-    fee: 150                         // service fee in EGP
+    fee: 150,                        // service fee in EGP
+    governorates: ["Cairo", "Giza"]  // Home Try-On is offered only here (English names). Empty [] = all Egypt
   },
 
   // Videos are stored in the GitHub repo (assets/video) and served fast through the jsDelivr CDN.
