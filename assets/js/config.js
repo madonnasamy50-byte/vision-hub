@@ -35,5 +35,5 @@ window.STORE = {
   orderWebhook: "",
 
   // Optional: Meta (Facebook) Pixel ID — fires ViewContent, AddToCart, InitiateCheckout, Purchase, Lead.
-  metaPixelId: ""
+  metaPixelId: "1659231412650786"
 };

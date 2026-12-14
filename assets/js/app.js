@@ -821,7 +821,7 @@
     if (q.s) { const el = document.getElementById(q.s); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60); }
   }
   route.keepScroll = true;
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => { route(); try { window.fbq && fbq("track", "PageView"); } catch { } });
 
   /* ---------------- events (delegated) ---------------- */
   document.addEventListener("click", e => {
