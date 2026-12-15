@@ -48,5 +48,9 @@ window.STORE = {
   orderWebhook: "https://script.google.com/macros/s/AKfycbwhBO72Ts1NWN-DKAfZZuH1RA7_2OILVJHZYKGKYxahR8eLIBf17vPe_60Sx_r4wMGZ/exec",
 
   // Optional: Meta (Facebook) Pixel ID — fires ViewContent, AddToCart, InitiateCheckout, Purchase, Lead.
-  metaPixelId: "1659231412650786"
+  metaPixelId: "1659231412650786",
+
+  // Optional: Microsoft Clarity project ID (heatmaps + session recordings). From clarity.microsoft.com →
+  // your project → Settings → Setup: the short code after "clarity.ms/tag/". Leave empty to turn it off.
+  clarityId: ""
 };
