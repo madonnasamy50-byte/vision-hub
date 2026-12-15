@@ -916,10 +916,10 @@ window.PRODUCTS = [
   "variants": [
    {
     "code": "C2",
-    "color": "أسود",
+    "color": "بني غامق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c2-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Zercon-Eyewear-Studio-Shot.png"
+     "assets/img/products/es-3d-6005-c2-front.webp?v=1",
+     "assets/img/products/es-3d-6005-c2-side.webp?v=1"
     ]
    },
    {
