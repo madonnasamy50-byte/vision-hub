@@ -694,6 +694,7 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "أحمر متدرج إلى رمادي",
     "img": [
+     "assets/img/products/es-3d-10145-c2-front.webp",
      "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c2-scaled.png"
     ]
    }
