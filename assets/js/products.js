@@ -918,7 +918,7 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "بني غامق",
     "img": [
-     "assets/img/products/es-3d-6005-c2-front.webp?v=1",
+     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c2-scaled.png",
      "assets/img/products/es-3d-6005-c2-side.webp?v=1"
     ]
    },
@@ -926,8 +926,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c3--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c3-scaled.png"
+     "assets/img/products/es-3d-6005-c3-front.webp?v=1",
+     "assets/img/products/es-3d-6005-c3-side.webp?v=1"
     ]
    },
    {
