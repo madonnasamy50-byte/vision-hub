@@ -2014,8 +2014,8 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-16-at-6.40.28-PM.jpeg"
+     "https://visionhubeg.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-16-at-6.40.28-PM.jpeg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c2-scaled.jpg"
     ]
    },
    {
