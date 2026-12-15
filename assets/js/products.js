@@ -770,7 +770,7 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "assets/img/products/es-3d-10051-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10051-c1-front.webp?v=2",
      "assets/img/products/es-3d-10051-c1-side.webp?v=1"
     ]
    },
