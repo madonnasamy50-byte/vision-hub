@@ -2162,6 +2162,7 @@ window.PRODUCTS = [
     "code": "C6",
     "color": "هافانا",
     "img": [
+     "assets/img/products/sa3023-c6-front.webp?v=1",
      "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-3023-c6-scaled.jpg"
     ]
    }
