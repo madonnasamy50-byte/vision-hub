@@ -918,7 +918,7 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "بني غامق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c2-scaled.png",
+     "assets/img/products/es-3d-6005-c2-front.webp?v=2",
      "assets/img/products/es-3d-6005-c2-side.webp?v=1"
     ]
    },
