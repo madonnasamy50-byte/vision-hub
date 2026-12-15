@@ -2082,8 +2082,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "بني",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-308-c3-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-16-at-6.40.04-PM.jpeg"
+     "https://visionhubeg.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-16-at-6.40.04-PM.jpeg",
+     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-308-c3-scaled.jpg"
     ]
    }
   ]
