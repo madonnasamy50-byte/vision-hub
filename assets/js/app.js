@@ -625,6 +625,13 @@
 
   const GOVS = [["Cairo", "القاهرة"], ["Giza", "الجيزة"], ["Alexandria", "الإسكندرية"], ["Qalyubia", "القليوبية"], ["Sharqia", "الشرقية"], ["Dakahlia", "الدقهلية"], ["Gharbia", "الغربية"], ["Monufia", "المنوفية"], ["Beheira", "البحيرة"], ["Kafr El Sheikh", "كفر الشيخ"], ["Damietta", "دمياط"], ["Port Said", "بورسعيد"], ["Ismailia", "الإسماعيلية"], ["Suez", "السويس"], ["Faiyum", "الفيوم"], ["Beni Suef", "بني سويف"], ["Minya", "المنيا"], ["Asyut", "أسيوط"], ["Sohag", "سوهاج"], ["Qena", "قنا"], ["Luxor", "الأقصر"], ["Aswan", "أسوان"], ["Red Sea", "البحر الأحمر"], ["Matrouh", "مطروح"], ["North Sinai", "شمال سيناء"], ["South Sinai", "جنوب سيناء"], ["New Valley", "الوادي الجديد"]];
   const TRY_GOVS = (S.tryHome && S.tryHome.governorates && S.tryHome.governorates.length) ? GOVS.filter(g => S.tryHome.governorates.includes(g[0])) : GOVS;
+  // shipping price for a governorate (select value is the Arabic name); null = not chosen yet
+  const shipFor = (govAr, items) => {
+    if (!govAr) return null;
+    const g = GOVS.find(x => x[1] === govAr), R = S.shippingRates || {};
+    const fee = g && R[g[0]] != null ? R[g[0]] : (S.shippingFee || 0);
+    return S.freeShippingOver && cartTotal(items) >= S.freeShippingOver ? 0 : fee;
+  };
   const TRY_AREA_EN = TRY_GOVS.map(g => g[0]).join(" & "), TRY_AREA_AR = TRY_GOVS.map(g => g[1]).join(" و");
   const formFields = (extra = "", govs = GOVS) => `
     <div class="field"><label for="f_name">${L("Full name", "الاسم بالكامل")}</label><input id="f_name" name="name" required autocomplete="name"></div>
@@ -642,7 +649,7 @@
     const items = buyNow ? [buyNow] : cart;
     if (!items.length) return `<section class="wrap narrow"><div class="empty"><h1 class="page-title">${L("Your bag is empty", "السلة فاضية")}</h1><a class="btn btn--gold" href="#/shop">${L("Shop eyewear", "تسوّق النظارات")}</a></div></section>`;
     track("InitiateCheckout", { value: cartTotal(items), num_items: items.reduce((s, i) => s + i.qty, 0) });
-    const ship = S.shippingFee && !(S.freeShippingOver && cartTotal(items) >= S.freeShippingOver) ? S.shippingFee : 0;
+    const ship = 0;
     return `
     <section class="wrap checkout">
       <h1 class="page-title">${L("Checkout", "إتمام الطلب")}</h1>
@@ -653,15 +660,15 @@
           <div class="pay"><h3>${L("Payment method", "طريقة الدفع")}</h3>
             <label class="radio on"><input type="radio" name="pay" value="cod" checked> <span><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><small>${L("Pay the courier in cash when your order arrives", "ادفع كاش للمندوب لما الطلب يوصلك")}</small></span></label>
           </div>
-          <button class="btn btn--gold btn--block btn--big" type="submit">${L("Place order", "تأكيد الطلب")} · ${money(cartTotal(items) + ship)}</button>
+          <button class="btn btn--gold btn--block btn--big" type="submit">${L("Place order", "تأكيد الطلب")} · <span data-grand>${money(cartTotal(items) + ship)}</span></button>
           <p class="muted small">${L("We'll call this number to confirm. WhatsApp will open with your order details — just tap send.", "هنكلمك على الرقم ده عشان نأكد الطلب. هيتفتح واتساب برسالة فيها تفاصيل طلبك، دوس إرسال.")}</p>
         </form>
         <aside class="summary">
           <h3>${L("Your order", "طلبك")} ${buyNow ? `<a class="small" href="#/checkout" data-clear-buynow>(${L("back to bag", "رجوع للسلة")})</a>` : ""}</h3>
           ${items.map(i => { const p = byId[i.id], v = variant(p, i.code); return `<div class="sline">${imgTag(v.img[0], p.model, "", "small")}<div><b>${esc(title(p))}</b><span>${esc(p.model)} · ${esc(colName(v))} × ${i.qty}</span></div><strong>${money(p.price * i.qty)}</strong></div>`; }).join("")}
           <div class="sum-row"><span>${L("Subtotal", "المجموع")}</span><span>${money(cartTotal(items))}</span></div>
-          <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><span>${ship ? money(ship) : (S.shippingFee ? L("Free", "مجاني") : L("Confirmed by phone", "يحدد عند التأكيد"))}</span></div>
-          <div class="sum-row sum-row--total"><span>${L("Total", "الإجمالي")}</span><strong>${money(cartTotal(items) + ship)}</strong></div>
+          <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><span data-ship>${L("Choose governorate", "اختار المحافظة")}</span></div>
+          <div class="sum-row sum-row--total"><span>${L("Total", "الإجمالي")}</span><strong data-grand>${money(cartTotal(items) + ship)}</strong></div>
           <div class="sum-save">${L("You save", "وفّرت")} ${money(cartWas(items) - cartTotal(items))}</div>
         </aside>
       </div>
@@ -730,11 +737,11 @@
     const d = Object.fromEntries(new FormData(form));
     const no = "VH-" + Date.now().toString(36).toUpperCase().slice(-6);
     const lines = items.map((i, k) => { const p = byId[i.id], v = variant(p, i.code); return `${k + 1}) ${p.model} – ${v.color} / ${enColour(v.color)} (${v.code})${kind === "order" ? ` × ${i.qty} = ${Number(p.price * i.qty).toLocaleString("en-US")} EGP` : ` – ${Number(p.price).toLocaleString("en-US")} EGP`}`; });
-    const total = cartTotal(items);
+    const sub = cartTotal(items), ship = kind === "order" ? (shipFor(d.gov, items) || 0) : 0, total = sub + ship;
     const msg = [
       kind === "order" ? `🛍️ ${L("New website order", "طلب جديد من الموقع")} – ${no}` : `🏠 ${L("Home Try-On booking", "حجز تجربة منزلية")} – ${no}`,
       "", ...lines, "",
-      kind === "order" ? `${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Service fee", "رسوم الخدمة")}: ${FEE} EGP`,
+      kind === "order" ? `${L("Subtotal", "المجموع")}: ${sub.toLocaleString("en-US")} EGP\n${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Service fee", "رسوم الخدمة")}: ${FEE} EGP`,
       "", `${L("Name", "الاسم")}: ${d.name}`, `${L("Mobile", "الموبايل")}: ${d.phone}`, `${L("Address", "العنوان")}: ${d.gov} – ${d.area} – ${d.address}`,
       d.time ? `${L("Visit time", "وقت الزيارة")}: ${d.time}` : "", d.notes ? `${L("Notes", "ملاحظات")}: ${d.notes}` : "",
       `${L("Language", "اللغة")}: ${AR() ? "عربي" : "English"}`
@@ -742,7 +749,7 @@
     const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
     sessionStorage.setItem("vh_last_wa", wa);
     if (S.orderWebhook) {
-      fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), total, date: new Date().toISOString() }) }).catch(() => { });
+      fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), subtotal: sub, shipping: ship, total, date: new Date().toISOString() }) }).catch(() => { });
     }
     if (kind === "order") track("Purchase", { value: total, num_items: items.reduce((s, i) => s + i.qty, 0) });
     else track("Lead", { value: FEE });
@@ -900,6 +907,11 @@
     if (t.closest("#mobileNav a")) { $("#mobileNav").hidden = true; }
   });
   document.addEventListener("change", e => {
+    if (e.target.id === "f_gov" && e.target.form && e.target.form.id === "orderForm") {
+      const items = buyNow ? [buyNow] : cart, sh = shipFor(e.target.value, items);
+      $$("[data-ship]").forEach(x => x.textContent = sh == null ? L("Choose governorate", "اختار المحافظة") : (sh ? money(sh) : L("Free", "مجاني")));
+      $$("[data-grand]").forEach(x => x.textContent = money(cartTotal(items) + (sh || 0)));
+    }
     if (e.target.id === "sortSel") {
       const [path, qs] = location.hash.split("?"); const q = parseQuery(qs);
       e.target.value ? q.sort = e.target.value : delete q.sort;

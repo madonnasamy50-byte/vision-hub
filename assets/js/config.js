@@ -15,7 +15,19 @@ window.STORE = {
   defaultLang: "en",                 // "en" or "ar" — the language a new visitor sees first
   offerLabelEn: "20% off all eyewear",
   offerLabel: "خصم 20% على كل النظارات",   // shown in the top bar and on the offers page
-  shippingFee: 0,                    // 0 = "يحدد عند تأكيد الطلب". Put a number (e.g. 60) to add it to the total.
+  shippingFee: 0,                    // fallback only — used for a governorate missing from shippingRates below
+  // Shipping price per governorate (EGP). Keys are the English governorate names.
+  shippingRates: {
+    "Cairo": 100, "Giza": 100,                                                     // القاهرة والجيزة
+    "Alexandria": 120, "Qalyubia": 120, "Sharqia": 120, "Dakahlia": 120,           // الإسكندرية والدلتا والقناة
+    "Gharbia": 120, "Monufia": 120, "Beheira": 120, "Kafr El Sheikh": 120,
+    "Damietta": 120, "Port Said": 120, "Ismailia": 120, "Suez": 120,
+    "Faiyum": 135, "Beni Suef": 135, "Minya": 135, "Asyut": 135,                  // الصعيد
+    "Sohag": 135, "Qena": 135, "Luxor": 135, "Aswan": 135,
+    "Red Sea": 190, "New Valley": 190,                                             // الوادي الجديد والبحر الأحمر
+    "Matrouh": 190,                                                                // مطروح والساحل الشمالي
+    "North Sinai": 190, "South Sinai": 190                                         // سيناء: not in the price list — set to 190
+  },
   freeShippingOver: 0,               // e.g. 3000 → free shipping above 3000. 0 = off.
 
   tryHome: {
