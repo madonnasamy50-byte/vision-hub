@@ -771,7 +771,7 @@ window.PRODUCTS = [
     "color": "أسود",
     "img": [
      "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c1-scaled.png"
+     "assets/img/products/es-3d-10051-c1-side.webp?v=1"
     ]
    },
    {
