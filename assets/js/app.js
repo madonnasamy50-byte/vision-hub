@@ -531,12 +531,16 @@
     </section>`;
   }
 
+  /* colours that read as girly (pink / purple / lilac / red) stay out of the men's filter; a variant can also set gender itself */
+  const girly = v => v.gender === "w" || (v.gender !== "m" && /وردي|بنفسجي|ليلكي|أحمر/.test(v.color));
   function parseQuery(q) { return Object.fromEntries(new URLSearchParams(q || "")); }
   function filterList(f) {
     let list = P.slice();
     if (f.type) list = list.filter(p => p.type === f.type);
     if (f.gender === "w") list = list.filter(p => p.gender !== "m");
-    if (f.gender === "m") list = list.filter(p => p.gender !== "w");
+    if (f.gender === "m") list = list.filter(p => p.gender !== "w")
+      .map(p => ({ ...p, variants: p.variants.filter(v => !girly(v)) }))
+      .filter(p => p.variants.length);
     if (f.shape) list = list.filter(p => p.shape === f.shape);
     if (f.q) {
       const q = f.q.trim().toLowerCase().replace(/\s+/g, " ");
