@@ -3455,6 +3455,82 @@ window.PRODUCTS = [
      "assets/img/products/an2009-c2-front.webp?v=1",
      "assets/img/products/an2009-c2-side.webp?v=1"
     ]
+   },
+   {
+    "code": "c4",
+    "color": "أزرق منقوش",
+    "img": [
+     "assets/img/products/an2009-c4-front.webp?v=1",
+     "assets/img/products/an2009-c4-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an2009-c3-front.webp?v=1",
+     "assets/img/products/an2009-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an6134",
+  "model": "AN6134",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an6134-m1-front.webp?v=1",
+     "assets/img/products/an6134-m1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an4607",
+  "model": "AN4607",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "كحلي شفاف",
+    "img": [
+     "assets/img/products/an4607-c4-front.webp?v=1",
+     "assets/img/products/an4607-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2423",
+  "model": "AN2423",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m1",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/an2423-m1-front.webp?v=1",
+     "assets/img/products/an2423-m1-side.webp?v=1"
+    ]
    }
   ]
  }
