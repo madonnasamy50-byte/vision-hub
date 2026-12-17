@@ -3817,5 +3817,85 @@ window.PRODUCTS = [
     ]
    }
   ]
+ },
+ {
+  "id": "an60001",
+  "model": "AN60001",
+  "type": "optical",
+  "gender": "u",
+  "shape": "cat",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an60001-c1-front.webp?v=1",
+     "assets/img/products/an60001-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an24007",
+  "model": "AN24007",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "C3",
+    "color": "ذهبي",
+    "img": [
+     "assets/img/products/an24007-c3-front.webp?v=1",
+     "assets/img/products/an24007-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2001-opt",
+  "model": "AN2001",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "C5",
+    "color": "رمادي متدرج إلى كحلي",
+    "img": [
+     "assets/img/products/an2001-opt-c5-front.webp?v=1",
+     "assets/img/products/an2001-opt-c5-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an13457",
+  "model": "AN13457",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "C4A",
+    "color": "كحلي شفاف",
+    "img": [
+     "assets/img/products/an13457-c4a-front.webp?v=1",
+     "assets/img/products/an13457-c4a-side.webp?v=1"
+    ]
+   }
+  ]
  }
 ];
