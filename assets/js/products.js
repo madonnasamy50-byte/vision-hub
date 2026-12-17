@@ -3317,5 +3317,69 @@ window.PRODUCTS = [
     ]
    }
   ]
+ },
+ {
+  "id": "an2011",
+  "model": "AN2011",
+  "type": "sun",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an2011-c1-front.webp?v=1",
+     "assets/img/products/an2011-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c6",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an2011-c6-front.webp?v=1",
+     "assets/img/products/an2011-c6-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "بني مخطط",
+    "img": [
+     "assets/img/products/an2011-c3-front.webp?v=1",
+     "assets/img/products/an2011-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an5133",
+  "model": "AN5133",
+  "type": "sun",
+  "gender": "u",
+  "shape": "hex",
+  "price": 2000,
+  "was": 2500,
+  "best": false,
+  "variants": [
+   {
+    "code": "a2",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/an5133-a2-front.webp?v=1",
+     "assets/img/products/an5133-a2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "g2",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an5133-g2-front.webp?v=1",
+     "assets/img/products/an5133-g2-side.webp?v=1"
+    ]
+   }
+  ]
  }
 ];
