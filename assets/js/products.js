@@ -2916,7 +2916,7 @@ window.PRODUCTS = [
   "variants": [
    {
     "code": "m1",
-    "color": "أسود وفضي",
+    "color": "أسود وفضي، عدسة رمادي",
     "img": [
      "assets/img/products/an1005-m1-front.webp?v=1",
      "assets/img/products/an1005-m1-side.webp?v=1"
@@ -2924,21 +2924,22 @@ window.PRODUCTS = [
    },
    {
     "code": "m3",
-    "color": "أسود وذهبي",
+    "color": "أسود وذهبي، عدسة خضراء",
     "img": [
      "assets/img/products/an1005-m3-front.webp?v=1"
     ]
    },
    {
     "code": "m2",
-    "color": "أسود وفضي",
+    "color": "أسود وفضي، عدسة متدرجة",
     "img": [
-     "assets/img/products/an1005-m2-front.webp?v=1"
+     "assets/img/products/an1005-m2-front.webp?v=2",
+     "assets/img/products/an1005-m2-side.webp?v=2"
     ]
    },
    {
     "code": "g1",
-    "color": "أسود وفضي",
+    "color": "أزرق وفضي، عدسة متدرجة",
     "img": [
      "assets/img/products/an1005-g1-front.webp?v=1",
      "assets/img/products/an1005-g1-side.webp?v=1"

@@ -64,7 +64,9 @@
     if (w === "شفاف") return "Clear";
     return EN_COL[w] || w;
   }
+  const LENS_EN = { "رمادي": "Grey", "متدرجة": "Gradient", "خضراء": "Green", "بني": "Brown", "زرقاء": "Blue" };
   function enColour(ar) {
+    if (ar.includes("، عدسة ")) { const [f, l] = ar.split("، عدسة "); return `${enColour(f)}, ${LENS_EN[l.trim()] || l} Lens`; }
     if (EN_COL[ar]) return EN_COL[ar];
     if (ar.includes("متدرج إلى")) { const [a, b] = ar.split("متدرج إلى"); return `${enWord(a)} to ${enWord(b)} Gradient`; }
     const parts = ar.split(/ و(?=\S)/);
@@ -121,6 +123,7 @@
     return { bg: c, clear: clear || word === "شفاف" };
   }
   function swatchStyle(colour) {
+    colour = colour.split("، عدسة ")[0]; // lens note is text only, the swatch shows the frame
     let parts, mode = "split";
     if (colour.includes("متدرج إلى")) { parts = colour.split("متدرج إلى"); mode = "fade"; }
     else parts = colour.split(/ و(?=\S)/);
