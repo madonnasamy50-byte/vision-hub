@@ -2659,5 +2659,105 @@ window.PRODUCTS = [
     ]
    }
   ]
+ },
+ {
+  "id": "es-5565",
+  "model": "ES 5565",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/es-5565-c1-front.webp?v=1",
+     "assets/img/products/es-5565-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "رمادي مخطط",
+    "img": [
+     "assets/img/products/es-5565-c2-front.webp?v=1",
+     "assets/img/products/es-5565-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-5982",
+  "model": "ES 5982",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "رمادي متدرج إلى سماوي",
+    "img": [
+     "assets/img/products/es-5982-c3-front.webp?v=1",
+     "assets/img/products/es-5982-c3-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c5",
+    "color": "بني متدرج إلى عسلي",
+    "img": [
+     "assets/img/products/es-5982-c5-front.webp?v=1",
+     "assets/img/products/es-5982-c5-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-5979",
+  "model": "ES 5979",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/es-5979-c1-front.webp?v=1",
+     "assets/img/products/es-5979-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "بني متدرج إلى عسلي",
+    "img": [
+     "assets/img/products/es-5979-c2-front.webp?v=1",
+     "assets/img/products/es-5979-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c5",
+    "color": "أزرق وبني مخطط",
+    "img": [
+     "assets/img/products/es-5979-c5-front.webp?v=1",
+     "assets/img/products/es-5979-c5-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c3",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/es-5979-c3-front.webp?v=1",
+     "assets/img/products/es-5979-c3-side.webp?v=1"
+    ]
+   }
+  ]
  }
 ];
