@@ -1365,6 +1365,14 @@ window.PRODUCTS = [
      "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-1-scaled.png",
      "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-scaled.png"
     ]
+   },
+   {
+    "code": "c9",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/as-40051-c9-front.webp?v=1",
+     "assets/img/products/as-40051-c9-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -2164,6 +2172,490 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/sa3023-c6-front.webp?v=1",
      "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-3023-c6-scaled.jpg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25626",
+  "model": "ES 25626",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-25626-c2-front.webp?v=1",
+     "assets/img/products/es-25626-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25637",
+  "model": "ES 25637",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "وردي",
+    "img": [
+     "assets/img/products/es-25637-c3-front.webp?v=1",
+     "assets/img/products/es-25637-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25633",
+  "model": "ES 25633",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "وردي",
+    "img": [
+     "assets/img/products/es-25633-c3-front.webp?v=1",
+     "assets/img/products/es-25633-c3-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "نحاسي",
+    "img": [
+     "assets/img/products/es-25633-c4-front.webp?v=1",
+     "assets/img/products/es-25633-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-40044",
+  "model": "ES 40044",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c8",
+    "color": "رمادي معدني",
+    "img": [
+     "assets/img/products/es-40044-c8-front.webp?v=1",
+     "assets/img/products/es-40044-c8-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c9",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-40044-c9-front.webp?v=1",
+     "assets/img/products/es-40044-c9-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-88027",
+  "model": "ES 88027",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c9",
+    "color": "فضي وأسود",
+    "img": [
+     "assets/img/products/es-88027-c9-front.webp?v=1",
+     "assets/img/products/es-88027-c9-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c5",
+    "color": "ذهبي وأسود",
+    "img": [
+     "assets/img/products/es-88027-c5-front.webp?v=1",
+     "assets/img/products/es-88027-c5-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25653",
+  "model": "ES 25653",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-25653-c2-front.webp?v=1",
+     "assets/img/products/es-25653-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "وردي",
+    "img": [
+     "assets/img/products/es-25653-c4-front.webp?v=1",
+     "assets/img/products/es-25653-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25647",
+  "model": "ES 25647",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "ذهبي",
+    "img": [
+     "assets/img/products/es-25647-c1-front.webp?v=1",
+     "assets/img/products/es-25647-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-25647-c2-front.webp?v=1",
+     "assets/img/products/es-25647-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-88128",
+  "model": "ES 88128",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "بني",
+    "img": [
+     "assets/img/products/es-88128-c3-front.webp?v=1",
+     "assets/img/products/es-88128-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25654",
+  "model": "ES 25654",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "بنفسجي",
+    "img": [
+     "assets/img/products/es-25654-c4-front.webp?v=1",
+     "assets/img/products/es-25654-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25661",
+  "model": "ES 25661",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-25661-c2-front.webp?v=1",
+     "assets/img/products/es-25661-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-40227",
+  "model": "ES 40227",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c7",
+    "color": "رمادي معدني",
+    "img": [
+     "assets/img/products/es-40227-c7-front.webp?v=1",
+     "assets/img/products/es-40227-c7-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "ذهبي",
+    "img": [
+     "assets/img/products/es-40227-c4-front.webp?v=1",
+     "assets/img/products/es-40227-c4-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c9",
+    "color": "فضي",
+    "img": [
+     "assets/img/products/es-40227-c9-front.webp?v=1",
+     "assets/img/products/es-40227-c9-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-25657",
+  "model": "ES 25657",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rimless",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "رمادي معدني",
+    "img": [
+     "assets/img/products/es-25657-c4-front.webp?v=1",
+     "assets/img/products/es-25657-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "es-40120",
+  "model": "ES 40120",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "ذهبي وأسود",
+    "img": [
+     "assets/img/products/es-40120-c4-front.webp?v=1",
+     "assets/img/products/es-40120-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-5004",
+  "model": "AS 5004",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "هافانا",
+    "img": [
+     "assets/img/products/as-5004-c2-front.webp?v=1",
+     "assets/img/products/as-5004-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-88207",
+  "model": "AS 88207",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 3160,
+  "was": 3950,
+  "best": false,
+  "variants": [
+   {
+    "code": "c8",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/as-88207-c8-front.webp?v=1",
+     "assets/img/products/as-88207-c8-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-40231",
+  "model": "AS 40231",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/as-40231-c1-front.webp?v=1",
+     "assets/img/products/as-40231-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-40227",
+  "model": "AS 40227",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "ذهبي",
+    "img": [
+     "assets/img/products/as-40227-c4-front.webp?v=1",
+     "assets/img/products/as-40227-c4-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c7",
+    "color": "رمادي معدني",
+    "img": [
+     "assets/img/products/as-40227-c7-front.webp?v=1",
+     "assets/img/products/as-40227-c7-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-88026",
+  "model": "AS 88026",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c7",
+    "color": "رمادي معدني",
+    "img": [
+     "assets/img/products/as-88026-c7-front.webp?v=1",
+     "assets/img/products/as-88026-c7-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-88027",
+  "model": "AS 88027",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2560,
+  "was": 3200,
+  "best": false,
+  "variants": [
+   {
+    "code": "c9",
+    "color": "فضي وأسود",
+    "img": [
+     "assets/img/products/as-88027-c9-front.webp?v=1",
+     "assets/img/products/as-88027-c9-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-40229",
+  "model": "AS 40229",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "ذهبي وأسود",
+    "img": [
+     "assets/img/products/as-40229-c4-front.webp?v=1",
+     "assets/img/products/as-40229-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "as-88297",
+  "model": "AS 88297",
+  "type": "optical",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c5",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/as-88297-c5-front.webp?v=1",
+     "assets/img/products/as-88297-c5-side.webp?v=1"
     ]
    }
   ]
