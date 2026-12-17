@@ -1881,6 +1881,14 @@ window.PRODUCTS = [
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-1-scaled.jpg",
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-scaled.jpg"
     ]
+   },
+   {
+    "code": "c5",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an2008-c5-front.webp?v=1",
+     "assets/img/products/an2008-c5-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -2898,6 +2906,114 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an1005-g1-front.webp?v=1",
      "assets/img/products/an1005-g1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2256",
+  "model": "AN2256",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "a2",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an2256-a2-front.webp?v=1",
+     "assets/img/products/an2256-a2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "a4",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an2256-a4-front.webp?v=1",
+     "assets/img/products/an2256-a4-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "b1",
+    "color": "كحلي",
+    "img": [
+     "assets/img/products/an2256-b1-front.webp?v=1",
+     "assets/img/products/an2256-b1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2012",
+  "model": "AN2012",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "رمادي متدرج إلى سماوي",
+    "img": [
+     "assets/img/products/an2012-c3-front.webp?v=1",
+     "assets/img/products/an2012-c3-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "رمادي مخطط",
+    "img": [
+     "assets/img/products/an2012-c4-front.webp?v=1",
+     "assets/img/products/an2012-c4-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an2012-c1-front.webp?v=1",
+     "assets/img/products/an2012-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "وردي متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an2012-c2-front.webp?v=1",
+     "assets/img/products/an2012-c2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2254",
+  "model": "AN2254",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "g1",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an2254-g1-front.webp?v=1",
+     "assets/img/products/an2254-g1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "a3",
+    "color": "أسود متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an2254-a3-front.webp?v=1",
+     "assets/img/products/an2254-a3-side.webp?v=1"
     ]
    }
   ]
