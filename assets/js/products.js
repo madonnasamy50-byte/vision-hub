@@ -2926,7 +2926,8 @@ window.PRODUCTS = [
     "code": "m3",
     "color": "أسود وذهبي، عدسة خضراء",
     "img": [
-     "assets/img/products/an1005-m3-front.webp?v=1"
+     "assets/img/products/an1005-m3-front.webp?v=1",
+     "assets/img/products/an1005-m3-side.webp?v=1"
     ]
    },
    {
