@@ -3241,5 +3241,81 @@ window.PRODUCTS = [
     ]
    }
   ]
+ },
+ {
+  "id": "an4606",
+  "model": "AN4606",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an4606-c2-front.webp?v=1",
+     "assets/img/products/an4606-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c5",
+    "color": "هافانا",
+    "img": [
+     "assets/img/products/an4606-c5-front.webp?v=1",
+     "assets/img/products/an4606-c5-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3010",
+  "model": "AN3010",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an3010-c1-front.webp?v=1",
+     "assets/img/products/an3010-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3009",
+  "model": "AN3009",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c2",
+    "color": "رمادي مخطط",
+    "img": [
+     "assets/img/products/an3009-c2-front.webp?v=1",
+     "assets/img/products/an3009-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "هافانا",
+    "img": [
+     "assets/img/products/an3009-c4-front.webp?v=1",
+     "assets/img/products/an3009-c4-side.webp?v=1"
+    ]
+   }
+  ]
  }
 ];
