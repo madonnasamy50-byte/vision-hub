@@ -2865,6 +2865,14 @@ window.PRODUCTS = [
      "assets/img/products/an2418-b1-front.webp?v=1",
      "assets/img/products/an2418-b1-side.webp?v=1"
     ]
+   },
+   {
+    "code": "a1",
+    "color": "أسود ورمادي معدني",
+    "img": [
+     "assets/img/products/an2418-a1-front.webp?v=1",
+     "assets/img/products/an2418-a1-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3530,6 +3538,66 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an2423-m1-front.webp?v=1",
      "assets/img/products/an2423-m1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an5116",
+  "model": "AN5116",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "b1",
+    "color": "كحلي وفضي",
+    "img": [
+     "assets/img/products/an5116-b1-front.webp?v=1",
+     "assets/img/products/an5116-b1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an1077",
+  "model": "AN1077",
+  "type": "sun",
+  "gender": "u",
+  "shape": "hex",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m2",
+    "color": "أسود متدرج إلى رمادي",
+    "img": [
+     "assets/img/products/an1077-m2-front.webp?v=1",
+     "assets/img/products/an1077-m2-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2424",
+  "model": "AN2424",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m1",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/an2424-m1-front.webp?v=1",
+     "assets/img/products/an2424-m1-side.webp?v=1"
     ]
    }
   ]
