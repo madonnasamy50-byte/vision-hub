@@ -1909,6 +1909,14 @@ window.PRODUCTS = [
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-1-scaled.jpg",
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-scaled.jpg"
     ]
+   },
+   {
+    "code": "b1",
+    "color": "كحلي وفضي",
+    "img": [
+     "assets/img/products/an1041-b1-front.webp?v=1",
+     "assets/img/products/an1041-b1-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3598,6 +3606,86 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an2424-m1-front.webp?v=1",
      "assets/img/products/an2424-m1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an1016",
+  "model": "AN1016",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود ورمادي معدني",
+    "img": [
+     "assets/img/products/an1016-c1-front.webp?v=1",
+     "assets/img/products/an1016-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an6014",
+  "model": "AN6014",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m1",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/an6014-m1-front.webp?v=1",
+     "assets/img/products/an6014-m1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2202",
+  "model": "AN2202",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود ورمادي معدني",
+    "img": [
+     "assets/img/products/an2202-c1-front.webp?v=1",
+     "assets/img/products/an2202-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an4610",
+  "model": "AN4610",
+  "type": "sun",
+  "gender": "u",
+  "shape": "cat",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "كحلي متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an4610-c4-front.webp?v=1",
+     "assets/img/products/an4610-c4-side.webp?v=1"
     ]
    }
   ]
