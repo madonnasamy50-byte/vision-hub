@@ -3177,5 +3177,69 @@ window.PRODUCTS = [
     ]
    }
   ]
+ },
+ {
+  "id": "an2004",
+  "model": "AN2004",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "بنفسجي متدرج إلى ليلكي",
+    "img": [
+     "assets/img/products/an2004-c1-front.webp?v=1",
+     "assets/img/products/an2004-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an2010",
+  "model": "AN2010",
+  "type": "sun",
+  "gender": "u",
+  "shape": "aviator",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "c6",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an2010-c6-front.webp?v=1",
+     "assets/img/products/an2010-c6-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an2010-c1-front.webp?v=1",
+     "assets/img/products/an2010-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "هافانا",
+    "img": [
+     "assets/img/products/an2010-c2-front.webp?v=1",
+     "assets/img/products/an2010-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c4",
+    "color": "كحلي",
+    "img": [
+     "assets/img/products/an2010-c4-front.webp?v=1",
+     "assets/img/products/an2010-c4-side.webp?v=1"
+    ]
+   }
+  ]
  }
 ];
