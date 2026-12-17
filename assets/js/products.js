@@ -1801,6 +1801,14 @@ window.PRODUCTS = [
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1--scaled.jpg",
      "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1-scaled.jpg"
     ]
+   },
+   {
+    "code": "c5",
+    "color": "بنفسجي",
+    "img": [
+     "assets/img/products/an2002-c5-front.webp?v=1",
+     "assets/img/products/an2002-c5-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3211,6 +3219,14 @@ window.PRODUCTS = [
      "assets/img/products/an2004-c1-front.webp?v=1",
      "assets/img/products/an2004-c1-side.webp?v=1"
     ]
+   },
+   {
+    "code": "c2",
+    "color": "وردي شفاف",
+    "img": [
+     "assets/img/products/an2004-c2-front.webp?v=1",
+     "assets/img/products/an2004-c2-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3255,6 +3271,14 @@ window.PRODUCTS = [
      "assets/img/products/an2010-c4-front.webp?v=1",
      "assets/img/products/an2010-c4-side.webp?v=1"
     ]
+   },
+   {
+    "code": "c5",
+    "color": "رمادي مخطط",
+    "img": [
+     "assets/img/products/an2010-c5-front.webp?v=1",
+     "assets/img/products/an2010-c5-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3283,6 +3307,14 @@ window.PRODUCTS = [
      "assets/img/products/an4606-c5-front.webp?v=1",
      "assets/img/products/an4606-c5-side.webp?v=1"
     ]
+   },
+   {
+    "code": "c3",
+    "color": "وردي",
+    "img": [
+     "assets/img/products/an4606-c3-front.webp?v=1",
+     "assets/img/products/an4606-c3-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -3302,6 +3334,14 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an3010-c1-front.webp?v=1",
      "assets/img/products/an3010-c1-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "c2",
+    "color": "رمادي مخطط",
+    "img": [
+     "assets/img/products/an3010-c2-front.webp?v=1",
+     "assets/img/products/an3010-c2-side.webp?v=1"
     ]
    }
   ]
@@ -3394,6 +3434,14 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an5133-g2-front.webp?v=1",
      "assets/img/products/an5133-g2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "a1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an5133-a1-front.webp?v=1",
+     "assets/img/products/an5133-a1-side.webp?v=1"
     ]
    }
   ]
@@ -3686,6 +3734,86 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/an4610-c4-front.webp?v=1",
      "assets/img/products/an4610-c4-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3006",
+  "model": "AN3006",
+  "type": "sun",
+  "gender": "u",
+  "shape": "square",
+  "price": 2320,
+  "was": 2900,
+  "best": false,
+  "variants": [
+   {
+    "code": "m1",
+    "color": "أسود وذهبي",
+    "img": [
+     "assets/img/products/an3006-m1-front.webp?v=1",
+     "assets/img/products/an3006-m1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an4236",
+  "model": "AN4236",
+  "type": "sun",
+  "gender": "u",
+  "shape": "round",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/an4236-c1-front.webp?v=1",
+     "assets/img/products/an4236-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3304",
+  "model": "AN3304",
+  "type": "sun",
+  "gender": "u",
+  "shape": "hex",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c3",
+    "color": "رمادي متدرج إلى شفاف",
+    "img": [
+     "assets/img/products/an3304-c3-front.webp?v=1",
+     "assets/img/products/an3304-c3-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "an3298",
+  "model": "AN3298",
+  "type": "sun",
+  "gender": "u",
+  "shape": "rect",
+  "price": 2800,
+  "was": 3500,
+  "best": false,
+  "variants": [
+   {
+    "code": "c4",
+    "color": "رمادي شفاف",
+    "img": [
+     "assets/img/products/an3298-c4-front.webp?v=1",
+     "assets/img/products/an3298-c4-side.webp?v=1"
     ]
    }
   ]
