@@ -14,24 +14,24 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c1-2-side-scaled.png"
+     "assets/img/products/es-3709-c1-front.webp?v=1",
+     "assets/img/products/es-3709-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c2-2-side-scaled.png"
+     "assets/img/products/es-3709-c2-front.webp?v=1",
+     "assets/img/products/es-3709-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "رمادي شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3709-c3-2-side-scaled.png"
+     "assets/img/products/es-3709-c3-front.webp?v=1",
+     "assets/img/products/es-3709-c3-side.webp?v=1"
     ]
    }
   ]
@@ -50,24 +50,24 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c1-2-side-scaled.png"
+     "assets/img/products/es-3707-c1-front.webp?v=1",
+     "assets/img/products/es-3707-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c2-2-side-scaled.png"
+     "assets/img/products/es-3707-c2-front.webp?v=1",
+     "assets/img/products/es-3707-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "رمادي شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3707-c3-2-side-scaled.png"
+     "assets/img/products/es-3707-c3-front.webp?v=1",
+     "assets/img/products/es-3707-c3-side.webp?v=1"
     ]
    }
   ]
@@ -86,16 +86,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c1-2-side-scaled.png"
+     "assets/img/products/es-3706-c1-front.webp?v=1",
+     "assets/img/products/es-3706-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3706-c3-2-side-scaled.png"
+     "assets/img/products/es-3706-c3-front.webp?v=1",
+     "assets/img/products/es-3706-c3-side.webp?v=1"
     ]
    }
   ]
@@ -122,8 +122,8 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c2-2-side-scaled.png"
+     "assets/img/products/es-3703-c2-front.webp?v=1",
+     "assets/img/products/es-3703-c2-side.webp?v=1"
     ]
    }
   ]
@@ -142,8 +142,8 @@ window.PRODUCTS = [
     "code": "c4",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3702-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3702-c4-2-side-scaled.png"
+     "assets/img/products/es-3702-c4-front.webp?v=1",
+     "assets/img/products/es-3702-c4-side.webp?v=1"
     ]
    }
   ]
@@ -190,8 +190,8 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3606-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3606-c3-2-side-scaled.png"
+     "assets/img/products/es-3606-c3-front.webp?v=1",
+     "assets/img/products/es-3606-c3-side.webp?v=1"
     ]
    }
   ]
@@ -210,16 +210,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c1-2-side-scaled.png"
+     "assets/img/products/es-3604-c1-front.webp?v=1",
+     "assets/img/products/es-3604-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3604-c3-2-side-scaled.png"
+     "assets/img/products/es-3604-c3-front.webp?v=1",
+     "assets/img/products/es-3604-c3-side.webp?v=1"
     ]
    }
   ]
@@ -238,24 +238,24 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c1-2-side-scaled.png"
+     "assets/img/products/es-3602-c1-front.webp?v=1",
+     "assets/img/products/es-3602-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c2-2-side-scaled.png"
+     "assets/img/products/es-3602-c2-front.webp?v=1",
+     "assets/img/products/es-3602-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3602-c3-2-side-scaled.png"
+     "assets/img/products/es-3602-c3-front.webp?v=1",
+     "assets/img/products/es-3602-c3-side.webp?v=1"
     ]
    }
   ]
@@ -274,16 +274,16 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c3-2-side-scaled.png"
+     "assets/img/products/es-3404-c3-front.webp?v=1",
+     "assets/img/products/es-3404-c3-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "نبيتي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3404-c4-2-side-scaled.png"
+     "assets/img/products/es-3404-c4-front.webp?v=1",
+     "assets/img/products/es-3404-c4-side.webp?v=1"
     ]
    }
   ]
@@ -302,16 +302,16 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c2-2-side-scaled.png"
+     "assets/img/products/es-3403-c2-front.webp?v=1",
+     "assets/img/products/es-3403-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "بني",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3403-c3-2-side-scaled.png"
+     "assets/img/products/es-3403-c3-front.webp?v=1",
+     "assets/img/products/es-3403-c3-side.webp?v=1"
     ]
    }
   ]
@@ -330,8 +330,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3402-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3402-c1-2-side-scaled.png"
+     "assets/img/products/es-3402-c1-front.webp?v=1",
+     "assets/img/products/es-3402-c1-side.webp?v=1"
     ]
    }
   ]
@@ -350,8 +350,8 @@ window.PRODUCTS = [
     "code": "c4",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3401-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3401-c4-2-side-scaled.png"
+     "assets/img/products/es-3401-c4-front.webp?v=1",
+     "assets/img/products/es-3401-c4-side.webp?v=1"
     ]
    }
   ]
@@ -370,8 +370,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3304-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3304-c1-2-side-scaled.png"
+     "assets/img/products/es-3304-c1-front.webp?v=1",
+     "assets/img/products/es-3304-c1-side.webp?v=1"
     ]
    }
   ]
@@ -390,8 +390,8 @@ window.PRODUCTS = [
     "code": "c4",
     "color": "رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3303-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3303-c4-2-side-scaled.png"
+     "assets/img/products/es-3303-c4-front.webp?v=1",
+     "assets/img/products/es-3303-c4-side.webp?v=1"
     ]
    }
   ]
@@ -410,16 +410,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c1-2-side-scaled.png"
+     "assets/img/products/es-3301-c1-front.webp?v=1",
+     "assets/img/products/es-3301-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3301-c4-2-side-scaled.png"
+     "assets/img/products/es-3301-c4-front.webp?v=1",
+     "assets/img/products/es-3301-c4-side.webp?v=1"
     ]
    }
   ]
@@ -438,8 +438,8 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2901-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2901-c3-2-side-scaled.png"
+     "assets/img/products/es-2901-c3-front.webp?v=1",
+     "assets/img/products/es-2901-c3-side.webp?v=1"
     ]
    }
   ]
@@ -458,8 +458,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2803-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2803-c1-2-side-scaled.png"
+     "assets/img/products/es-2803-c1-front.webp?v=1",
+     "assets/img/products/es-2803-c1-side.webp?v=1"
     ]
    }
   ]
@@ -478,8 +478,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2802-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2802-c1-2-side-scaled.png"
+     "assets/img/products/es-2802-c1-front.webp?v=1",
+     "assets/img/products/es-2802-c1-side.webp?v=1"
     ]
    }
   ]
@@ -498,16 +498,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c1-2-side-scaled.png"
+     "assets/img/products/es-2801-c1-front.webp?v=1",
+     "assets/img/products/es-2801-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2801-c4-2-side-scaled.png"
+     "assets/img/products/es-2801-c4-front.webp?v=1",
+     "assets/img/products/es-2801-c4-side.webp?v=1"
     ]
    }
   ]
@@ -526,8 +526,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c1-2-side-scaled.png"
+     "assets/img/products/es-2706-c1-front.webp?v=1",
+     "assets/img/products/es-2706-c1-side.webp?v=1"
     ]
    },
    {
@@ -542,8 +542,8 @@ window.PRODUCTS = [
     "code": "c4",
     "color": "وردي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2706-c4-2-side-scaled.png"
+     "assets/img/products/es-2706-c4-front.webp?v=1",
+     "assets/img/products/es-2706-c4-side.webp?v=1"
     ]
    }
   ]
@@ -562,16 +562,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود وهافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c1-2-side-scaled.png"
+     "assets/img/products/es-2704-c1-front.webp?v=1",
+     "assets/img/products/es-2704-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "وردي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2704-c4-2-side-scaled.png"
+     "assets/img/products/es-2704-c4-front.webp?v=1",
+     "assets/img/products/es-2704-c4-side.webp?v=1"
     ]
    }
   ]
@@ -590,8 +590,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود وهافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2702-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2702-c1-2-side-scaled.png"
+     "assets/img/products/es-2702-c1-front.webp?v=1",
+     "assets/img/products/es-2702-c1-side.webp?v=1"
     ]
    }
   ]
@@ -610,8 +610,8 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "رمادي شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2506-c3-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2506-c3-2-side-scaled.png"
+     "assets/img/products/es-2506-c3-front.webp?v=1",
+     "assets/img/products/es-2506-c3-side.webp?v=1"
     ]
    }
   ]
@@ -630,16 +630,16 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "بني هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c2-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c2-2-side-scaled.png"
+     "assets/img/products/es-2505-c2-front.webp?v=1",
+     "assets/img/products/es-2505-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2505-c4-2-side-scaled.png"
+     "assets/img/products/es-2505-c4-front.webp?v=1",
+     "assets/img/products/es-2505-c4-side.webp?v=1"
     ]
    }
   ]
@@ -658,8 +658,8 @@ window.PRODUCTS = [
     "code": "c4",
     "color": "بني وسماوي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2504-c4-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-2504-c4-2-side-scaled.png"
+     "assets/img/products/es-2504-c4-front.webp?v=1",
+     "assets/img/products/es-2504-c4-side.webp?v=1"
     ]
    }
   ]
@@ -678,16 +678,16 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c1-scaled.png"
+     "assets/img/products/es-3d-10145-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10145-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C5",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c5-scaled.png"
+     "assets/img/products/es-3d-10145-c5-front.webp?v=1",
+     "assets/img/products/es-3d-10145-c5-side.webp?v=1"
     ]
    },
    {
@@ -695,7 +695,7 @@ window.PRODUCTS = [
     "color": "أحمر متدرج إلى رمادي",
     "img": [
      "assets/img/products/es-3d-10145-c2-front.webp?v=3",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10145-c2-scaled.png"
+     "assets/img/products/es-3d-10145-c2-side.webp?v=1"
     ]
    }
   ]
@@ -714,24 +714,24 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c1-scaled.png"
+     "assets/img/products/es-3d-9012-c1-front.webp?v=1",
+     "assets/img/products/es-3d-9012-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "كحلي متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c4-scaled.png"
+     "assets/img/products/es-3d-9012-c4-front.webp?v=1",
+     "assets/img/products/es-3d-9012-c4-side.webp?v=1"
     ]
    },
    {
     "code": "C5",
     "color": "أسود متدرج إلى أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9012-c5-scaled.png"
+     "assets/img/products/es-3d-9012-c5-front.webp?v=1",
+     "assets/img/products/es-3d-9012-c5-side.webp?v=1"
     ]
    }
   ]
@@ -750,8 +750,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10258-c1.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10258-c1-.png"
+     "assets/img/products/es-3d-10258-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10258-c1-side.webp?v=1"
     ]
    }
   ]
@@ -778,16 +778,16 @@ window.PRODUCTS = [
     "code": "C4",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c4-scaled.png"
+     "assets/img/products/es-3d-10051-c4-front.webp?v=1",
+     "assets/img/products/es-3d-10051-c4-side.webp?v=1"
     ]
    },
    {
     "code": "C5",
     "color": "بني متدرج إلى عسلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10051-c5-scaled.png"
+     "assets/img/products/es-3d-10051-c5-front.webp?v=1",
+     "assets/img/products/es-3d-10051-c5-side.webp?v=1"
     ]
    }
   ]
@@ -806,24 +806,24 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c1-upscaled-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c1-upscaled-1-scaled.png"
+     "assets/img/products/es-3d-10188-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10188-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C3",
     "color": "كحلي متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c3-upscaled-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c3-upscaled-scaled.png"
+     "assets/img/products/es-3d-10188-c3-front.webp?v=1",
+     "assets/img/products/es-3d-10188-c3-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "بنفسجي متدرج إلى أخضر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c4-upscaled-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10188-c4-upscaled-scaled.png"
+     "assets/img/products/es-3d-10188-c4-front.webp?v=1",
+     "assets/img/products/es-3d-10188-c4-side.webp?v=1"
     ]
    }
   ]
@@ -842,8 +842,8 @@ window.PRODUCTS = [
     "code": "C5",
     "color": "أخضر غامق متدرج إلى بني",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-2201-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-2201-c5-scaled.png"
+     "assets/img/products/es-3d-2201-c5-front.webp?v=1",
+     "assets/img/products/es-3d-2201-c5-side.webp?v=1"
     ]
    }
   ]
@@ -862,16 +862,16 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "رمادي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c3--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c3-scaled.png"
+     "assets/img/products/es-3d-10175-c3-front.webp?v=1",
+     "assets/img/products/es-3d-10175-c3-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c4-upscaled-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10175-c4-upscaled-scaled.png"
+     "assets/img/products/es-3d-10175-c4-front.webp?v=1",
+     "assets/img/products/es-3d-10175-c4-side.webp?v=1"
     ]
    }
   ]
@@ -890,16 +890,16 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c1-scaled.png"
+     "assets/img/products/es-3d-4378-c1-front.webp?v=1",
+     "assets/img/products/es-3d-4378-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "بني وأصفر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4378-c4-scaled.png"
+     "assets/img/products/es-3d-4378-c4-front.webp?v=1",
+     "assets/img/products/es-3d-4378-c4-side.webp?v=1"
     ]
    }
   ]
@@ -934,8 +934,8 @@ window.PRODUCTS = [
     "code": "C4",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6005-c4-scaled.png"
+     "assets/img/products/es-3d-6005-c4-front.webp?v=1",
+     "assets/img/products/es-3d-6005-c4-side.webp?v=1"
     ]
    }
   ]
@@ -954,8 +954,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-23sa050-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-23sa050-c1-scaled.png"
+     "assets/img/products/es-3d-23sa050-c1-front.webp?v=1",
+     "assets/img/products/es-3d-23sa050-c1-side.webp?v=1"
     ]
    }
   ]
@@ -974,16 +974,16 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c1-scaled.png"
+     "assets/img/products/es-3d-5345-c1-front.webp?v=1",
+     "assets/img/products/es-3d-5345-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C3",
     "color": "بنفسجي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c3--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-5345-c3-scaled.png"
+     "assets/img/products/es-3d-5345-c3-front.webp?v=1",
+     "assets/img/products/es-3d-5345-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1002,16 +1002,16 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c1-scaled.png"
+     "assets/img/products/es-3d-10046-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10046-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C2",
     "color": "بنفسجي متدرج إلى ليلكي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c2--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10046-c2-scaled.png"
+     "assets/img/products/es-3d-10046-c2-front.webp?v=1",
+     "assets/img/products/es-3d-10046-c2-side.webp?v=1"
     ]
    }
   ]
@@ -1030,16 +1030,16 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c1-scaled.png"
+     "assets/img/products/es-3d-10139-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10139-c1-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "أسود متدرج إلى أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10139-c4-scaled.png"
+     "assets/img/products/es-3d-10139-c4-front.webp?v=1",
+     "assets/img/products/es-3d-10139-c4-side.webp?v=1"
     ]
    }
   ]
@@ -1058,24 +1058,24 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c2--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c2-scaled.png"
+     "assets/img/products/es-3d-6105-c2-front.webp?v=1",
+     "assets/img/products/es-3d-6105-c2-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "كحلي متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c4-scaled.png"
+     "assets/img/products/es-3d-6105-c4-front.webp?v=1",
+     "assets/img/products/es-3d-6105-c4-side.webp?v=1"
     ]
    },
    {
     "code": "C5",
     "color": "أسود متدرج إلى أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6105-c5-scaled.png"
+     "assets/img/products/es-3d-6105-c5-front.webp?v=1",
+     "assets/img/products/es-3d-6105-c5-side.webp?v=1"
     ]
    }
   ]
@@ -1094,8 +1094,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-6006-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/9d3fbe8d-5933-4463-9b8b-110f5dc3c656.png"
+     "assets/img/products/es-3d-6006-c1-front.webp?v=1",
+     "assets/img/products/es-3d-6006-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1114,8 +1114,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4379-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4379-c1-scaled.png"
+     "assets/img/products/es-3d-4379-c1-front.webp?v=1",
+     "assets/img/products/es-3d-4379-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1134,8 +1134,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10346-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Zercon-Eyewear-Three-Quarter-Product-Shot.png"
+     "assets/img/products/es-3d-10346-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10346-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1154,16 +1154,16 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c2--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c2-scaled.png"
+     "assets/img/products/es-3d-4487-c2-front.webp?v=1",
+     "assets/img/products/es-3d-4487-c2-side.webp?v=1"
     ]
    },
    {
     "code": "C3",
     "color": "شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c3--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-4487-c3-scaled.png"
+     "assets/img/products/es-3d-4487-c3-front.webp?v=1",
+     "assets/img/products/es-3d-4487-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1182,8 +1182,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "أسود متدرج إلى أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9010-c3--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-9010-c3-scaled.png"
+     "assets/img/products/es-3d-9010-c3-front.webp?v=1",
+     "assets/img/products/es-3d-9010-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1202,8 +1202,8 @@ window.PRODUCTS = [
     "code": "C4",
     "color": "أسود متدرج إلى أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10137-c4--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10137-c4-scaled.png"
+     "assets/img/products/es-3d-10137-c4-front.webp?v=1",
+     "assets/img/products/es-3d-10137-c4-side.webp?v=1"
     ]
    }
   ]
@@ -1222,8 +1222,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-7151-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-7151-c1-scaled.png"
+     "assets/img/products/es-3d-7151-c1-front.webp?v=1",
+     "assets/img/products/es-3d-7151-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1242,8 +1242,8 @@ window.PRODUCTS = [
     "code": "C5",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10038-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10038-c5-scaled.png"
+     "assets/img/products/es-3d-10038-c5-front.webp?v=1",
+     "assets/img/products/es-3d-10038-c5-side.webp?v=1"
     ]
    }
   ]
@@ -1262,8 +1262,8 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "أزرق متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10149-c2--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10149-c2-scaled.png"
+     "assets/img/products/es-3d-10149-c2-front.webp?v=1",
+     "assets/img/products/es-3d-10149-c2-side.webp?v=1"
     ]
    }
   ]
@@ -1282,8 +1282,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "عنابي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10176-c3-upscaled-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10176-c3-upscaled-1-scaled.png"
+     "assets/img/products/es-3d-10176-c3-front.webp?v=1",
+     "assets/img/products/es-3d-10176-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1302,8 +1302,8 @@ window.PRODUCTS = [
     "code": "C5",
     "color": "كحلي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10154-c5--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10154-c5-scaled.png"
+     "assets/img/products/es-3d-10154-c5-front.webp?v=1",
+     "assets/img/products/es-3d-10154-c5-side.webp?v=1"
     ]
    }
   ]
@@ -1322,8 +1322,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10153-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10153-c1-scaled.png"
+     "assets/img/products/es-3d-10153-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10153-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1342,8 +1342,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10024-c1--scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/11/Emy-short-3D-10024-c1-scaled.png"
+     "assets/img/products/es-3d-10024-c1-front.webp?v=1",
+     "assets/img/products/es-3d-10024-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1362,8 +1362,8 @@ window.PRODUCTS = [
     "code": "c7",
     "color": "رمادي معدني",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-40051-c7-scaled.png"
+     "assets/img/products/as-40051-c7-front.webp?v=1",
+     "assets/img/products/as-40051-c7-side.webp?v=1"
     ]
    },
    {
@@ -1390,16 +1390,16 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c1-copy--scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c1-copy-scaled.jpg"
+     "assets/img/products/as-1542-c1-front.webp?v=1",
+     "assets/img/products/as-1542-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "أحمر",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c4--scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1542-c4-scaled.jpg"
+     "assets/img/products/as-1542-c4-front.webp?v=1",
+     "assets/img/products/as-1542-c4-side.webp?v=1"
     ]
    }
   ]
@@ -1418,8 +1418,8 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "أسود وأزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-6807-c2-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-6807-c2-1-scaled.png"
+     "assets/img/products/as-6807-c2-front.webp?v=1",
+     "assets/img/products/as-6807-c2-side.webp?v=1"
     ]
    }
   ]
@@ -1438,8 +1438,8 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1506-c2--scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-1506-c2-scaled.jpg"
+     "assets/img/products/as-1506-c2-front.webp?v=1",
+     "assets/img/products/as-1506-c2-side.webp?v=1"
     ]
    }
   ]
@@ -1458,8 +1458,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9010-c1-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9010-c1-scaled.png"
+     "assets/img/products/as-9010-c1-front.webp?v=1",
+     "assets/img/products/as-9010-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1478,8 +1478,8 @@ window.PRODUCTS = [
     "code": "c3",
     "color": "هافانا",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-5200-c3-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-5200-c3-1-scaled.png"
+     "assets/img/products/as-5200-c3-front.webp?v=1",
+     "assets/img/products/as-5200-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1498,8 +1498,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-2502-c1--scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-2502-c1-scaled.jpg"
+     "assets/img/products/as-2502-c1-front.webp?v=1",
+     "assets/img/products/as-2502-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1518,8 +1518,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9009-c1-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/10/Asin-9009-c1-scaled.png"
+     "assets/img/products/as-9009-c1-front.webp?v=1",
+     "assets/img/products/as-9009-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1538,8 +1538,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-3288-c1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-3288-c1--scaled.jpg"
+     "assets/img/products/an3288-c1-front.webp?v=1",
+     "assets/img/products/an3288-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1558,8 +1558,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "بنفسجي متدرج إلى ليلكي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13459-c3-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13459-c3--scaled.jpg"
+     "assets/img/products/an13459-c3-front.webp?v=1",
+     "assets/img/products/an13459-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1578,8 +1578,8 @@ window.PRODUCTS = [
     "code": "C8",
     "color": "وردي شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13451-c8-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-13451-c8--scaled.jpg"
+     "assets/img/products/an13451-c8-front.webp?v=1",
+     "assets/img/products/an13451-c8-side.webp?v=1"
     ]
    }
   ]
@@ -1598,8 +1598,8 @@ window.PRODUCTS = [
     "code": "B1",
     "color": "فضي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-6104-B1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-6104-B1--scaled.jpg"
+     "assets/img/products/an6104-b1-front.webp?v=1",
+     "assets/img/products/an6104-b1-side.webp?v=1"
     ]
    }
   ]
@@ -1618,8 +1618,8 @@ window.PRODUCTS = [
     "code": "C03",
     "color": "رمادي غامق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2434-c03-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2434-c03--scaled.jpg"
+     "assets/img/products/an2434-c03-front.webp?v=1",
+     "assets/img/products/an2434-c03-side.webp?v=1"
     ]
    }
   ]
@@ -1638,8 +1638,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2287-c1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2287-c1--scaled.jpg"
+     "assets/img/products/an2287-c1-front.webp?v=1",
+     "assets/img/products/an2287-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1658,8 +1658,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "أسود متدرج إلى شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-18004-c3-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-18004-c3-1-1-scaled.jpg"
+     "assets/img/products/an18004-c3-front.webp?v=1",
+     "assets/img/products/an18004-c3-side.webp?v=1"
     ]
    }
   ]
@@ -1678,8 +1678,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-5972-c1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-5972-c1--scaled.jpg"
+     "assets/img/products/an5972-c1-front.webp?v=1",
+     "assets/img/products/an5972-c1-side.webp?v=1"
     ]
    }
   ]
@@ -1698,8 +1698,8 @@ window.PRODUCTS = [
     "code": "C6",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2364-c6-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-2364-c6--scaled.jpg"
+     "assets/img/products/an2364-c6-front.webp?v=1",
+     "assets/img/products/an2364-c6-side.webp?v=1"
     ]
    }
   ]
@@ -1718,8 +1718,8 @@ window.PRODUCTS = [
     "code": "C4",
     "color": "أسود ورمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-8012-c4-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angela-8012-c4--scaled.jpg"
+     "assets/img/products/an8012-c4-front.webp?v=1",
+     "assets/img/products/an8012-c4-side.webp?v=1"
     ]
    }
   ]
@@ -1738,32 +1738,32 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c1-1-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c1-scaled.png"
+     "assets/img/products/an2007-c1-front.webp?v=1",
+     "assets/img/products/an2007-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c3",
     "color": "رمادي متدرج إلى أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c3-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c3-scaled.jpg"
+     "assets/img/products/an2007-c3-front.webp?v=1",
+     "assets/img/products/an2007-c3-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بنفسجي متدرج إلى شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c2-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c2-scaled.jpg"
+     "assets/img/products/an2007-c2-front.webp?v=1",
+     "assets/img/products/an2007-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "رمادي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c4-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2007-c4-1-scaled.jpg"
+     "assets/img/products/an2007-c4-front.webp?v=1",
+     "assets/img/products/an2007-c4-side.webp?v=1"
     ]
    }
   ]
@@ -1782,24 +1782,24 @@ window.PRODUCTS = [
     "code": "M1",
     "color": "أسود وذهبي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-m1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-m1-1-scaled.jpg"
+     "assets/img/products/an2002-m1-front.webp?v=1",
+     "assets/img/products/an2002-m1-side.webp?v=1"
     ]
    },
    {
     "code": "A1",
     "color": "رمادي غامق وفضي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-A1-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-A1-scaled.jpg"
+     "assets/img/products/an2002-a1-front.webp?v=1",
+     "assets/img/products/an2002-a1-side.webp?v=1"
     ]
    },
    {
     "code": "B1",
     "color": "كحلي وفضي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1--scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2002-B1-scaled.jpg"
+     "assets/img/products/an2002-b1-front.webp?v=1",
+     "assets/img/products/an2002-b1-side.webp?v=1"
     ]
    }
   ]
@@ -1838,32 +1838,32 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "بني غامق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-c1-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-c1-scaled.jpg"
+     "assets/img/products/an1067-c1-front.webp?v=1",
+     "assets/img/products/an1067-c1-side.webp?v=1"
     ]
    },
    {
     "code": "M1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-M1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-M1-1-scaled.jpg"
+     "assets/img/products/an1067-m1-front.webp?v=1",
+     "assets/img/products/an1067-m1-side.webp?v=1"
     ]
    },
    {
     "code": "A3",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A3-move-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A3-move-scaled.jpg"
+     "assets/img/products/an1067-a3-front.webp?v=1",
+     "assets/img/products/an1067-a3-side.webp?v=1"
     ]
    },
    {
     "code": "A4",
     "color": "أسود متدرج إلى شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A4-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1067-A4-1-scaled.jpg"
+     "assets/img/products/an1067-a4-front.webp?v=1",
+     "assets/img/products/an1067-a4-side.webp?v=1"
     ]
    }
   ]
@@ -1882,24 +1882,24 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c1-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c1-scaled.jpg"
+     "assets/img/products/an2008-c1-front.webp?v=1",
+     "assets/img/products/an2008-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "شفاف",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c2-1-scaled.jpg"
+     "assets/img/products/an2008-c2-front.webp?v=1",
+     "assets/img/products/an2008-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "أزرق وبني منقوش",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2008-c4-scaled.jpg"
+     "assets/img/products/an2008-c4-front.webp?v=1",
+     "assets/img/products/an2008-c4-side.webp?v=1"
     ]
    },
    {
@@ -1926,8 +1926,8 @@ window.PRODUCTS = [
     "code": "A2",
     "color": "أسود وفضي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1041-A2-scaled.jpg"
+     "assets/img/products/an1041-a2-front.webp?v=1",
+     "assets/img/products/an1041-a2-side.webp?v=1"
     ]
    },
    {
@@ -1954,16 +1954,16 @@ window.PRODUCTS = [
     "code": "A1",
     "color": "أسود وفضي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-A1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-A1-1-scaled.jpg"
+     "assets/img/products/an1017-a1-front.webp?v=1",
+     "assets/img/products/an1017-a1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بني غامق ونحاسي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-c2-1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-1017-c2-scaled.jpg"
+     "assets/img/products/an1017-c2-front.webp?v=1",
+     "assets/img/products/an1017-c2-side.webp?v=1"
     ]
    }
   ]
@@ -1982,24 +1982,24 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c1-1-scaled.jpg"
+     "assets/img/products/an2003-c1-front.webp?v=1",
+     "assets/img/products/an2003-c1-side.webp?v=1"
     ]
    },
    {
     "code": "c2",
     "color": "بني غامق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c2-1-scaled.jpg"
+     "assets/img/products/an2003-c2-front.webp?v=1",
+     "assets/img/products/an2003-c2-side.webp?v=1"
     ]
    },
    {
     "code": "c4",
     "color": "رمادي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c4-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2003-c4-1-scaled.jpg"
+     "assets/img/products/an2003-c4-front.webp?v=1",
+     "assets/img/products/an2003-c4-side.webp?v=1"
     ]
    }
   ]
@@ -2018,8 +2018,8 @@ window.PRODUCTS = [
     "code": "c2",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2001-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/Angel-S.G-2001-c2-1-scaled.jpg"
+     "assets/img/products/an2001-c2-front.webp?v=1",
+     "assets/img/products/an2001-c2-side.webp?v=1"
     ]
    },
    {
@@ -2062,8 +2062,8 @@ window.PRODUCTS = [
     "code": "C1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-815-c1-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-815-c1--scaled.jpg"
+     "assets/img/products/sa815-c1-front.webp?v=1",
+     "assets/img/products/sa815-c1-side.webp?v=1"
     ]
    }
   ]
@@ -2082,16 +2082,16 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-16-at-6.40.28-PM.jpeg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c2-scaled.jpg"
+     "assets/img/products/sa302-c2-front.webp?v=1",
+     "assets/img/products/sa302-c2-side.webp?v=1"
     ]
    },
    {
     "code": "C4",
     "color": "أزرق",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c4-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-302-c4--scaled.jpg"
+     "assets/img/products/sa302-c4-front.webp?v=1",
+     "assets/img/products/sa302-c4-side.webp?v=1"
     ]
    }
   ]
@@ -2110,8 +2110,8 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "أسود متدرج إلى رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-303-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-303-c2--scaled.jpg"
+     "assets/img/products/sa303-c2-front.webp?v=1",
+     "assets/img/products/sa303-c2-side.webp?v=1"
     ]
    }
   ]
@@ -2130,8 +2130,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-8202-c3-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-8202-c3--scaled.jpg"
+     "assets/img/products/sa8202-c3-front.webp?v=1",
+     "assets/img/products/sa8202-c3-side.webp?v=1"
     ]
    }
   ]
@@ -2150,8 +2150,8 @@ window.PRODUCTS = [
     "code": "C3",
     "color": "بني",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-16-at-6.40.04-PM.jpeg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-308-c3-scaled.jpg"
+     "assets/img/products/sa308-c3-front.webp?v=1",
+     "assets/img/products/sa308-c3-side.webp?v=1"
     ]
    }
   ]
@@ -2170,8 +2170,8 @@ window.PRODUCTS = [
     "code": "C6",
     "color": "أزرق ورمادي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-304-c6-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-304-c6--scaled.jpg"
+     "assets/img/products/sa304-c6-front.webp?v=1",
+     "assets/img/products/sa304-c6-side.webp?v=1"
     ]
    }
   ]
@@ -2190,8 +2190,8 @@ window.PRODUCTS = [
     "code": "C6",
     "color": "أزرق ورمادي مخطط",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-307-c6-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-307-c6--scaled.jpeg"
+     "assets/img/products/sa307-c6-front.webp?v=1",
+     "assets/img/products/sa307-c6-side.webp?v=1"
     ]
    }
   ]
@@ -2210,8 +2210,8 @@ window.PRODUCTS = [
     "code": "C2",
     "color": "رمادي",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-0866-c2-scaled.jpg",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-0866-c2--scaled.jpg"
+     "assets/img/products/sa0866-c2-front.webp?v=1",
+     "assets/img/products/sa0866-c2-side.webp?v=1"
     ]
    }
   ]
@@ -2231,7 +2231,7 @@ window.PRODUCTS = [
     "color": "هافانا",
     "img": [
      "assets/img/products/sa3023-c6-front.webp?v=1",
-     "https://visionhubeg.com/wp-content/uploads/2026/09/SARA-3023-c6-scaled.jpg"
+     "assets/img/products/sa3023-c6-side.webp?v=1"
     ]
    }
   ]
