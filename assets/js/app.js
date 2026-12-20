@@ -392,8 +392,6 @@
       <div class="cats">
         <a class="cat cat--photo" href="#/shop?type=optical"><img src="assets/img/cat-eyeglasses.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:46% 50%"><span><small>${L("Frames", "إطارات")}</small>${L("Eyeglasses", "نظارات طبية")}</span></a>
         <a class="cat cat--photo" href="#/shop?type=sun"><img src="assets/img/cat-sunglasses.webp?v=1" alt="" loading="lazy" decoding="async" style="object-position:58% 50%"><span><small>${L("All seasons", "صيف وشتا")}</small>${L("Sunglasses", "نظارات شمسية")}</span></a>
-        <a class="cat" href="#/shop?gender=w">${imgTag(pick("es-2706"), "")}<span><small>${L("For her", "لها")}</small>${L("Women", "حريمي")}</span></a>
-        <a class="cat" href="#/shop?gender=m">${imgTag(pick("an1017"), "")}<span><small>${L("For him", "له")}</small>${L("Men", "رجالي")}</span></a>
       </div>
     </section>
 
