@@ -727,7 +727,7 @@
       <div class="done__mark">✓</div>
       <h1 class="page-title">${tryK ? L("Your Home Try-On is booked", "تم حجز التجربة المنزلية") : L("We've received your order", "تم استلام طلبك")}</h1>
       <p>${L("Order number", "رقم الطلب")}: <b dir="ltr">${esc(q.n || "")}</b></p>
-      <p class="muted">${L("If WhatsApp didn't open,", "لو واتساب ما اتفتحش،")} <a href="${esc(sessionStorage.getItem("vh_last_wa") || "#")}" target="_blank" rel="noopener">${L("tap here to send the message", "دوس هنا وابعت الرسالة")}</a>. ${tryK ? L("We'll call you during working hours to confirm the visit time.", "هنكلمك خلال ساعات العمل لتأكيد ميعاد الزيارة.") : L("We'll call you during working hours to confirm your order.", "هنكلمك خلال ساعات العمل لتأكيد الطلب.")}</p>
+      <p class="muted">${tryK ? L("We'll call you during working hours to confirm the visit time.", "هنكلمك خلال ساعات العمل لتأكيد ميعاد الزيارة.") : L("We'll call you during working hours to confirm your order.", "هنكلمك خلال ساعات العمل لتأكيد الطلب.")}</p>
       <a class="btn btn--line" href="#/shop">${L("Continue shopping", "كمّل تسوّق")}</a>
     </section>`;
   }
@@ -758,13 +758,11 @@
       `${L("Language", "اللغة")}: ${AR() ? "عربي" : "English"}`
     ].filter(x => x !== "").join("\n");
     const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
-    sessionStorage.setItem("vh_last_wa", wa);
     if (S.orderWebhook) {
       fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), subtotal: sub, shipping: ship, total, date: new Date().toISOString() }) }).catch(() => { });
     }
     if (kind === "order") track("Purchase", { value: total, num_items: items.reduce((s, i) => s + i.qty, 0) });
     else track("Lead", { value: FEE });
-    window.open(wa, "_blank", "noopener");
     if (kind === "order") { if (buyNow) buyNow = null; else { cart = []; saveCart(); } }
     else { tray = []; saveTray(); }
     location.hash = `#/done?n=${no}&k=${kind === "order" ? "order" : "try"}`;
