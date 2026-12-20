@@ -114,8 +114,8 @@ window.PRODUCTS = [
     "code": "c1",
     "color": "أسود",
     "img": [
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c1-1-front-scaled.png",
-     "https://visionhubeg.com/wp-content/uploads/2026/12/ES-3703-c1-2-side-scaled.png"
+     "assets/img/products/es3703-c1-front.webp?v=1",
+     "assets/img/products/es3703-c1-side.webp?v=1"
     ]
    },
    {
