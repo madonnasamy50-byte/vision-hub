@@ -107,6 +107,10 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 .cat{position:relative;background:var(--paper);aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .cat img{width:85%;mix-blend-mode:multiply;transition:transform .8s var(--ease)}
 .cat:hover img{transform:scale(1.06)}
+.cat--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.cat--photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);pointer-events:none}
+.cat--photo span{z-index:1;color:#fff}
+.cat--photo small{color:#f1e3c8}
 .cat span{position:absolute;bottom:18px;right:20px;font-family:var(--ar-display);font-size:22px;display:flex;flex-direction:column;line-height:1.2}
 .cat small{font-family:var(--lat);font-style:italic;font-size:15px;color:var(--gold-ink)}
 
