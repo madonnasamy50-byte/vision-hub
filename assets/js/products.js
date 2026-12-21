@@ -1035,6 +1035,7 @@ window.PRODUCTS = [
     ]
    },
    {
+    "soldOut": true,
     "code": "C4",
     "color": "أسود متدرج إلى أحمر",
     "img": [
