@@ -139,7 +139,7 @@
   }
   const swatches = (p, active, size = "sm") => `
     <div class="swatches swatches--${size}" role="radiogroup" aria-label="${L("Colours", "الألوان")}">
-      ${p.variants.map(v => `<button class="sw" role="radio" aria-checked="${v.code === active}" aria-label="${esc(colName(v))}" title="${esc(colName(v))} · ${esc(v.code)}" data-code="${esc(v.code)}"><i style="${swatchStyle(v.color)}"></i></button>`).join("")}
+      ${p.variants.map(v => `<button class="sw${isOut(p, v) ? " sw--out" : ""}" role="radio" aria-checked="${v.code === active}" aria-label="${esc(colName(v))}${isOut(p, v) ? " · " + L("Sold out", "نفذت الكمية") : ""}" title="${esc(colName(v))} · ${esc(v.code)}${isOut(p, v) ? " · " + L("Sold out", "نفذت الكمية") : ""}" data-code="${esc(v.code)}"><i style="${swatchStyle(v.color)}"></i></button>`).join("")}
     </div>`;
 
   /* ---------------- state ---------------- */

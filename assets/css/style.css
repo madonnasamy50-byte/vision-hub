@@ -620,3 +620,8 @@ html,body{overflow-x:clip}
 .btn--out{display:none;background:#e9e6e1;color:#777;cursor:not-allowed;text-align:center}
 .pdp.is-out .btn--out{display:flex}
 .pdp.is-out .buy,.pdp.is-out [data-buy-now],.pdp.is-out .pdp__info [data-try]{display:none}
+.sw--out{position:relative}
+.sw--out i{opacity:.7}
+.sw--out::before,.sw--out::after{content:"";position:absolute;left:50%;top:50%;width:120%;height:2px;background:#c0392b;border-radius:2px;box-shadow:0 0 0 1px #fff;pointer-events:none}
+.sw--out::before{transform:translate(-50%,-50%) rotate(45deg)}
+.sw--out::after{transform:translate(-50%,-50%) rotate(-45deg)}
