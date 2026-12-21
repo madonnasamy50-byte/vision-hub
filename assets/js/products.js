@@ -961,6 +961,27 @@ window.PRODUCTS = [
   ]
  },
  {
+  "id": "es-3d-23sa052",
+  "model": "ES-3D 23SA052",
+  "type": "optical",
+  "gender": "u",
+  "shape": "square",
+  "price": 1450,
+  "was": 2900,
+  "best": false,
+  "soldOut": true,
+  "variants": [
+   {
+    "code": "C1",
+    "color": "أسود",
+    "img": [
+     "assets/img/products/es-3d-23sa052-c1-front.webp?v=1",
+     "assets/img/products/es-3d-23sa052-c1-side.webp?v=1"
+    ]
+   }
+  ]
+ },
+ {
   "id": "es-3d-5345",
   "model": "ES-3D 5345",
   "type": "optical",
@@ -2154,6 +2175,15 @@ window.PRODUCTS = [
      "assets/img/products/sa308-c3-front.webp?v=1",
      "assets/img/products/sa308-c3-side.webp?v=1"
     ]
+   },
+   {
+    "code": "C6",
+    "color": "أزرق ورمادي مخطط",
+    "soldOut": true,
+    "img": [
+     "assets/img/products/sa308-c6-front.webp?v=1",
+     "assets/img/products/sa308-c6-side.webp?v=1"
+    ]
    }
   ]
  },
@@ -2173,6 +2203,15 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/sa304-c6-front.webp?v=1",
      "assets/img/products/sa304-c6-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "C4",
+    "color": "كحلي شفاف",
+    "soldOut": true,
+    "img": [
+     "assets/img/products/sa304-c4-front.webp?v=1",
+     "assets/img/products/sa304-c4-side.webp?v=1"
     ]
    }
   ]
@@ -2213,6 +2252,15 @@ window.PRODUCTS = [
     "img": [
      "assets/img/products/sa0866-c2-front.webp?v=1",
      "assets/img/products/sa0866-c2-side.webp?v=1"
+    ]
+   },
+   {
+    "code": "C5",
+    "color": "رمادي شفاف",
+    "soldOut": true,
+    "img": [
+     "assets/img/products/sa0866-c5-front.webp?v=1",
+     "assets/img/products/sa0866-c5-side.webp?v=1"
     ]
    }
   ]
