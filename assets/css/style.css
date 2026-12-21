@@ -156,7 +156,7 @@ h1 em,h2 em{font-style:normal;color:var(--gold)}
 
 /* ---------- offer band ---------- */
 .offer-band{margin-top:90px;background:var(--ink);color:#fff;text-align:center;padding:84px 28px;position:relative;overflow:hidden}
-.offer-band::before{content:"20%";position:absolute;font-family:var(--lat);font-size:340px;line-height:1;color:rgba(176,141,87,.09);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.offer-band::before{content:attr(data-pct);position:absolute;font-family:var(--lat);font-size:340px;line-height:1;color:rgba(176,141,87,.09);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 .offer-band__in{position:relative;max-width:600px;margin:0 auto}
 .offer-band h2{font-size:clamp(28px,4vw,46px);margin-bottom:12px}
 .offer-band p{color:#cfc6b6;margin-bottom:28px}
@@ -609,3 +609,14 @@ html,body{overflow-x:clip}
 .drawer{visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .drawer.open{visibility:visible;transition:transform .45s var(--ease),visibility 0s}
 @media (max-width:1180px){.nav{display:none}.menu-btn{display:grid}}
+
+/* ---- sold out ---- */
+.soldout{display:none;position:absolute;inset:0;z-index:2;place-items:center;background:rgba(255,255,255,.55);pointer-events:none}
+.soldout b{background:rgba(20,20,20,.88);color:#fff;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 20px;transform:rotate(-8deg);border:1px solid rgba(255,255,255,.4)}
+.gallery__main .soldout b{font-size:24px;padding:14px 32px}
+.is-out .card__media .soldout,.pdp.is-out .gallery__main .soldout{display:grid}
+.is-out .card__media img{filter:grayscale(.6);opacity:.75}
+.card.is-out .card__add,.card.is-out .card__try{display:none}
+.btn--out{display:none;background:#e9e6e1;color:#777;cursor:not-allowed;text-align:center}
+.pdp.is-out .btn--out{display:flex}
+.pdp.is-out .buy,.pdp.is-out [data-buy-now],.pdp.is-out .pdp__info [data-try]{display:none}

@@ -6,7 +6,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": true,
   "variants": [
@@ -42,7 +42,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": true,
   "variants": [
@@ -78,7 +78,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": true,
   "variants": [
@@ -106,7 +106,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "rect",
-  "price": 3600,
+  "price": 2250,
   "was": 4500,
   "best": false,
   "variants": [
@@ -134,7 +134,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -154,7 +154,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": true,
   "variants": [
@@ -182,7 +182,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -202,7 +202,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -230,7 +230,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -266,7 +266,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -294,7 +294,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -322,7 +322,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -342,7 +342,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -362,7 +362,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "hex",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -382,7 +382,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "hex",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -402,7 +402,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -430,7 +430,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -450,7 +450,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -470,7 +470,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -490,7 +490,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -518,7 +518,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "hex",
-  "price": 3600,
+  "price": 2250,
   "was": 4500,
   "best": false,
   "variants": [
@@ -554,7 +554,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -582,7 +582,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -602,7 +602,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -622,7 +622,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -650,7 +650,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": true,
   "variants": [
@@ -670,7 +670,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": true,
   "variants": [
@@ -706,7 +706,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": true,
   "variants": [
@@ -742,7 +742,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -762,7 +762,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -798,7 +798,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -834,7 +834,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -854,7 +854,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -882,7 +882,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -910,7 +910,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -946,7 +946,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "round",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -966,7 +966,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -994,7 +994,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1022,7 +1022,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1050,7 +1050,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1086,7 +1086,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": true,
   "variants": [
@@ -1106,7 +1106,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1126,7 +1126,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -1146,7 +1146,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -1174,7 +1174,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -1194,7 +1194,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1214,7 +1214,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1234,7 +1234,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1254,7 +1254,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1274,7 +1274,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "round",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1294,7 +1294,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "classic",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -1314,7 +1314,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1334,7 +1334,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1354,7 +1354,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "metal",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -1382,7 +1382,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "round",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -1410,7 +1410,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "round",
-  "price": 2000,
+  "price": 1250,
   "was": 2500,
   "best": false,
   "variants": [
@@ -1430,7 +1430,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1450,7 +1450,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "square",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1470,7 +1470,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "round",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1490,7 +1490,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": true,
   "variants": [
@@ -1510,7 +1510,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -1530,7 +1530,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -1550,7 +1550,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1570,7 +1570,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "classic",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1590,7 +1590,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rimless",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -1610,7 +1610,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1630,7 +1630,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1650,7 +1650,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1670,7 +1670,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "classic",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1690,7 +1690,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -1710,7 +1710,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": true,
   "variants": [
@@ -1730,7 +1730,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1774,7 +1774,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1810,7 +1810,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1830,7 +1830,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1874,7 +1874,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1918,7 +1918,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "classic",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -1946,7 +1946,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": true,
   "variants": [
@@ -1974,7 +1974,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2010,7 +2010,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2054,7 +2054,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": true,
   "variants": [
@@ -2074,7 +2074,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2102,7 +2102,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2122,7 +2122,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2142,7 +2142,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2162,7 +2162,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2182,7 +2182,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2202,7 +2202,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "round",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2222,7 +2222,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "round",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2242,7 +2242,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2262,7 +2262,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2282,7 +2282,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2310,7 +2310,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2338,7 +2338,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2366,7 +2366,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2394,7 +2394,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2422,7 +2422,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2442,7 +2442,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2462,7 +2462,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2482,7 +2482,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2518,7 +2518,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2538,7 +2538,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2558,7 +2558,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "u",
   "shape": "square",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2578,7 +2578,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -2598,7 +2598,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2618,7 +2618,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2646,7 +2646,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2666,7 +2666,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2686,7 +2686,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -2706,7 +2706,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "m",
   "shape": "rect",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -2726,7 +2726,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2754,7 +2754,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2782,7 +2782,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2826,7 +2826,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "rect",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -2854,7 +2854,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "hex",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2882,7 +2882,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2910,7 +2910,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2954,7 +2954,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -2990,7 +2990,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3034,7 +3034,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3062,7 +3062,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3082,7 +3082,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3110,7 +3110,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3138,7 +3138,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3166,7 +3166,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3194,7 +3194,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3222,7 +3222,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3250,7 +3250,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3302,7 +3302,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "round",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3338,7 +3338,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3366,7 +3366,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3394,7 +3394,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "rect",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3430,7 +3430,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "hex",
-  "price": 2000,
+  "price": 1250,
   "was": 2500,
   "best": false,
   "variants": [
@@ -3466,7 +3466,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -3494,7 +3494,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3522,7 +3522,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3558,7 +3558,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3578,7 +3578,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3598,7 +3598,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3618,7 +3618,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3638,7 +3638,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "hex",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3658,7 +3658,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3678,7 +3678,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3698,7 +3698,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3718,7 +3718,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "aviator",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3738,7 +3738,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "cat",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3758,7 +3758,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3778,7 +3778,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "round",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3798,7 +3798,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "u",
   "shape": "hex",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3818,7 +3818,7 @@ window.PRODUCTS = [
   "type": "sun",
   "gender": "m",
   "shape": "rect",
-  "price": 2800,
+  "price": 1750,
   "was": 3500,
   "best": false,
   "variants": [
@@ -3838,7 +3838,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "cat",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [
@@ -3858,7 +3858,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "rimless",
-  "price": 2560,
+  "price": 1600,
   "was": 3200,
   "best": false,
   "variants": [
@@ -3878,7 +3878,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "square",
-  "price": 2320,
+  "price": 1450,
   "was": 2900,
   "best": false,
   "variants": [
@@ -3898,7 +3898,7 @@ window.PRODUCTS = [
   "type": "optical",
   "gender": "w",
   "shape": "square",
-  "price": 3160,
+  "price": 1975,
   "was": 3950,
   "best": false,
   "variants": [

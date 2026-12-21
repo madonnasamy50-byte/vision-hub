@@ -13,8 +13,9 @@ window.STORE = {
 
   winter: true,                      // winter mood: falling snow + frosty colours. false = turn it off
   defaultLang: "en",                 // "en" or "ar" — the language a new visitor sees first
-  offerLabelEn: "20% off all eyewear",
-  offerLabel: "خصم 20% على كل النظارات",   // shown in the top bar and on the offers page
+  offerPct: 50,                      // the sale % shown on the home banner (prices themselves are in products.js)
+  offerLabelEn: "50% off all eyewear",
+  offerLabel: "خصم 50% على كل النظارات",   // shown in the top bar and on the offers page
   shippingFee: 0,                    // fallback only — used for a governorate missing from shippingRates below
   // Shipping price per governorate (EGP). Keys are the English governorate names.
   shippingRates: {

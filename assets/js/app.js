@@ -37,6 +37,10 @@
   const pct = p => Math.round((1 - p.price / p.was) * 100);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const variant = (p, code) => p.variants.find(v => v.code === code) || p.variants[0];
+  // sold out: "soldOut": true on a model (all colours) or on one colour inside variants
+  const isOut = (p, v) => !!(p.soldOut || (v || p.variants[0]).soldOut);
+  const allOut = p => !!(p.soldOut || p.variants.every(v => v.soldOut));
+  const outBadge = `<span class="soldout"><b>${L("Sold out", "نفذت الكمية")}</b></span>`;
 
   const SHAPES = {
     square: ["Square", "مربعة"], round: ["Round", "دائرية"], cat: ["Cat-Eye", "كات آي"], aviator: ["Aviator", "أفييتور"],
@@ -167,6 +171,7 @@
   /* ---------------- cart ---------------- */
   function addToCart(id, code, qty = 1, open = false) {
     const p = byId[id]; const v = variant(p, code);
+    if (isOut(p, v)) { toast(L("Sorry, this one is sold out", "للأسف النظارة دي نفذت")); return; }
     const line = cart.find(i => i.id === id && i.code === v.code);
     line ? line.qty = Math.min(line.qty + qty, 10) : cart.push({ id, code: v.code, qty });
     saveCart();
@@ -226,6 +231,7 @@
   function toggleTray(id, code) {
     const p = byId[id], v = variant(p, code);
     if (inTray(id, v.code)) { tray = tray.filter(t => !(t.id === id && t.code === v.code)); saveTray(); return false; }
+    if (isOut(p, v)) { toast(L("Sorry, this one is sold out", "للأسف النظارة دي نفذت")); return null; }
     if (tray.length >= MAX) { toast(L(`You can pick up to ${MAX} frames for Home Try-On. Remove one first.`, `تقدر تختار ${MAX} نظارات بس للتجربة المنزلية. شيل واحدة الأول.`)); return null; }
     tray.push({ id, code: v.code }); saveTray();
     track("AddToWishlist", { content_ids: [id + "-" + v.code] });
@@ -259,13 +265,14 @@
   /* ---------------- product card ---------------- */
   const tryIcon = `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="9.5" cy="15" r="1.6"/><circle cx="14.5" cy="15" r="1.6"/><path d="M11.1 15h1.8"/></svg>`;
   function card(p, eager = false) {
-    const v = p.variants[0];
-    return `<article class="card" data-id="${p.id}" data-code="${esc(v.code)}">
+    const v = p.variants.find(x => !x.soldOut) || p.variants[0];
+    return `<article class="card${isOut(p, v) ? " is-out" : ""}" data-id="${p.id}" data-code="${esc(v.code)}">
       <a class="card__media" href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" aria-label="${esc(title(p) + " " + p.model)}">
         ${imgTag(v.img[0], `${title(p)} ${p.model} ${colName(v)}`, "card__img", "card", eager)}
         ${v.img[1] ? imgTag(v.img[1], "", "card__img2") : ""}
         <span class="tag" dir="ltr">-${pct(p)}%</span>
         ${p.best ? `<span class="tag tag--dark">${L("Best seller", "الأكثر مبيعًا")}</span>` : ""}
+        ${outBadge}
       </a>
       <button class="card__try" data-try aria-pressed="false" aria-label="${L("Add to Home Try-On", "أضف للتجربة المنزلية")}" title="${L("Try it at home", "جرّبها في البيت")}">${tryIcon}</button>
       ${swatches(p, v.code)}
@@ -282,6 +289,7 @@
   function selectCardVariant(cardEl, code) {
     const p = byId[cardEl.dataset.id], v = variant(p, code);
     cardEl.dataset.code = v.code;
+    cardEl.classList.toggle("is-out", isOut(p, v));
     setImg($(".card__img", cardEl), v.img[0]);
     const i2 = $(".card__img2", cardEl);
     if (i2) v.img[1] ? (setImg(i2, v.img[1]), i2.hidden = false) : (i2.hidden = true);
@@ -311,14 +319,15 @@
 
   /* ---------------- views ---------------- */
   const sectionHead = (eyebrow, h, link) => `<div class="sec-head"><div><span class="eyebrow">${eyebrow}</span><h2>${h}</h2></div>${link ? `<a class="link-arrow" href="${link[1]}"${link[1].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${link[0]}</a>` : ""}</div>`;
-  const offerLabel = () => L(S.offerLabelEn || "20% off all eyewear", S.offerLabel);
+  const OFF = S.offerPct || 20;
+  const offerLabel = () => L(S.offerLabelEn || `${OFF}% off all eyewear`, S.offerLabel);
 
 
   /* ---------------- top banner slides ---------------- */
   const BANNERS = () => [
     { theme: "wine", img: "assets/img/products/banner-aviator-black.webp?v=2", alt: "Zercon black aviator sunglasses", href: "#/offers",
       kicker: L("❄ Winter Collection 2026", "❄ مجموعة شتاء ٢٠٢٦"),
-      title: L("WINTER SALE<br>20% OFF", "عروض الشتا<br>خصم 20%"),
+      title: L(`WINTER SALE<br>${OFF}% OFF`, `عروض الشتا<br>خصم ${OFF}%`),
       sub: L("ON SUNGLASSES AND EYEGLASSES", "على النظارات الشمسية والطبية"),
       cta: L("Shop the sale", "تسوّق العروض") },
     { theme: "champagne", light: true, img: "assets/img/products/banner-es25647-gold.webp", alt: "Zercon ES 25647 gold rimless", href: "#/try-home",
@@ -355,7 +364,7 @@
   const reduceMotionBanner = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function viewHome() {
-    const best = P.filter(p => p.best).slice(0, 8);
+    const best = P.filter(p => p.best && !allOut(p)).slice(0, 8);
     const hero = byId["es-3709"] || P[0];
     const newSun = P.filter(p => p.type === "sun" && p.model.startsWith("ES")).slice(0, 8);
     const optical = P.filter(p => p.type === "optical" && p.variants.length > 1).slice(0, 8);
@@ -400,7 +409,7 @@
       <div class="best-grid">${grid(best, 4)}</div>
     </section>
 
-    <section class="offer-band">
+    <section class="offer-band" data-pct="${OFF}%">
       <div class="offer-band__in">
         <span class="eyebrow eyebrow--light">${L("❄ Winter offer · limited time", "❄ عرض الشتا · لفترة محدودة")}</span>
         <h2>${esc(offerLabel())}</h2>
@@ -557,6 +566,7 @@
     else if (f.sort === "high") list.sort((a, b) => b.price - a.price);
     else if (f.sort === "colors") list.sort((a, b) => b.variants.length - a.variants.length);
     else list.sort((a, b) => (b.best - a.best));
+    list.sort((a, b) => allOut(a) - allOut(b)); // sold-out models go to the end
     return list;
   }
   function viewShop(f, offers = false) {
@@ -599,11 +609,11 @@
     const related = P.filter(x => x.id !== p.id && x.type === p.type && (x.shape === p.shape || x.gender === p.gender)).slice(0, 4);
     const nC = p.variants.length;
     return `
-    <section class="wrap pdp" data-id="${p.id}" data-code="${esc(v.code)}">
+    <section class="wrap pdp${isOut(p, v) ? " is-out" : ""}" data-id="${p.id}" data-code="${esc(v.code)}">
       <nav class="crumbs"><a href="#/">${L("Home", "الرئيسية")}</a><span>/</span><a href="#/shop?type=${p.type}">${p.type === "sun" ? L("Sunglasses", "نظارات شمسية") : L("Eyeglasses", "نظارات طبية")}</a><span>/</span><b>${esc(p.model)}</b></nav>
       <div class="pdp__grid">
         <div class="gallery">
-          <div class="gallery__main">${imgTag(v.img[0], `${title(p)} ${p.model} ${colName(v)}`, "gallery__img", "big", true)}<span class="tag" dir="ltr">-${pct(p)}%</span></div>
+          <div class="gallery__main">${imgTag(v.img[0], `${title(p)} ${p.model} ${colName(v)}`, "gallery__img", "big", true)}<span class="tag" dir="ltr">-${pct(p)}%</span>${outBadge}</div>
           <div class="gallery__thumbs">${v.img.map((u, k) => `<button class="thumb ${k ? "" : "on"}" data-img="${k}">${imgTag(u, "", "", "small")}</button>`).join("")}</div>
         </div>
         <div class="pdp__info">
@@ -618,6 +628,7 @@
             <button class="btn btn--line btn--grow" data-pdp-add>${L("Add to bag", "أضف للسلة")}</button>
           </div>
           <button class="btn btn--gold btn--block btn--big" data-buy-now>${L("Buy now · Cash on delivery", "اشتري الآن · الدفع عند الاستلام")}</button>
+          <div class="btn btn--block btn--big btn--out">${L("Sold out", "نفذت الكمية")}</div>
           <button class="btn btn--try btn--block" data-try data-label><span>${L("Try it at home", "جرّبها في البيت")}</span></button>
           <ul class="specs">
             <li><span>${L("Model", "الموديل")}</span><b class="spec-model">${esc(p.model)} · ${esc(v.code)}</b></li>
@@ -693,7 +704,7 @@
       const p = byId[t.id], v = variant(p, t.code);
       return `<div class="tslot">${imgTag(v.img[0], p.model, "", "small")}<b>${esc(p.model)}</b><small>${esc(colName(v))}</small><button data-untray="${k}" aria-label="${L("Remove", "شيل")}">×</button></div>`;
     }).join("");
-    const suggestions = P.filter(p => p.best && !tray.some(t => t.id === p.id)).slice(0, 8);
+    const suggestions = P.filter(p => p.best && !allOut(p) && !tray.some(t => t.id === p.id)).slice(0, 8);
     return `
     <section class="try-hero">
       <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>
@@ -857,6 +868,7 @@
         const p = byId[host.dataset.id], v = variant(p, sw.dataset.code);
         history.replaceState(null, "", `#/p/${p.id}?c=${encodeURIComponent(v.code)}`);
         host.dataset.code = v.code;
+        host.classList.toggle("is-out", isOut(p, v));
         setImg($(".gallery__img", host), v.img[0], "big");
         $(".gallery__img", host).alt = `${title(p)} ${p.model} ${colName(v)}`;
         $(".gallery__thumbs", host).innerHTML = v.img.map((u, k) => `<button class="thumb ${k ? "" : "on"}" data-img="${k}">${imgTag(u, "", "", "small")}</button>`).join("");
@@ -890,6 +902,7 @@
     if (t.closest("[data-pdp-add]")) { const c = t.closest(".pdp"); addToCart(c.dataset.id, c.dataset.code, +$("#pdpQty span").textContent, true); return; }
     if (t.closest("[data-buy-now]")) {
       const c = t.closest(".pdp");
+      if (isOut(byId[c.dataset.id], variant(byId[c.dataset.id], c.dataset.code))) return;
       buyNow = { id: c.dataset.id, code: c.dataset.code, qty: +$("#pdpQty span").textContent };
       location.hash = "#/checkout"; return;
     }
