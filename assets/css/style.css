@@ -608,11 +608,10 @@ html,body{overflow-x:clip}
 @media (max-width:1180px){.nav{display:none}.menu-btn{display:grid}}
 
 /* ---- sold out ---- */
-.soldout{display:none;position:absolute;inset:0;z-index:2;place-items:center;background:rgba(255,255,255,.55);pointer-events:none}
-.soldout b{background:rgba(20,20,20,.88);color:#fff;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 20px;transform:rotate(-8deg);border:1px solid rgba(255,255,255,.4)}
-.gallery__main .soldout b{font-size:24px;padding:14px 32px}
-.is-out .card__media .soldout,.pdp.is-out .gallery__main .soldout{display:grid}
-.is-out .card__media img{filter:grayscale(.6);opacity:.75}
+.soldout{display:none;position:absolute;top:12px;inset-inline-end:12px;z-index:2;pointer-events:none}
+.soldout b{display:block;background:var(--ink);color:#fff;font-size:12px;font-weight:600;line-height:1.7;padding:3px 10px}
+.gallery__main .soldout b{font-size:14px;padding:5px 14px}
+.is-out .card__media .soldout,.pdp.is-out .gallery__main .soldout{display:block}
 .card.is-out .card__add,.card.is-out .card__try{display:none}
 .btn--out{display:none;background:#e9e6e1;color:#777;cursor:not-allowed;text-align:center}
 .pdp.is-out .btn--out{display:flex}
