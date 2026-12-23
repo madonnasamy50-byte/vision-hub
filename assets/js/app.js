@@ -228,7 +228,7 @@
   }
 
   /* ---------------- try at home tray ---------------- */
-  const MAX = S.tryHome.maxFrames, FEE = S.tryHome.fee;
+  const MAX = S.tryHome.maxFrames;
   const inTray = (id, code) => tray.some(t => t.id === id && t.code === code);
   function toggleTray(id, code) {
     const p = byId[id], v = variant(p, code);
@@ -393,7 +393,7 @@
 
     <section class="trust">
       <div><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><span>${L("Pay when your glasses arrive", "ادفع لما النظارة توصلك")}</span></div>
-      <div><b>${L("Home Try-On", "تجربة منزلية")}</b><span>${L(`Up to ${MAX} frames · EGP ${FEE}`, `لحد ${MAX} نظارات · ${FEE} ج.م`)}</span></div>
+      <div><b>${L("Home Try-On", "تجربة منزلية")}</b><span>${L(`Up to ${MAX} frames · All Egypt`, `لحد ${MAX} نظارات · لكل المحافظات`)}</span></div>
       <div><b>${L("Prescription lenses", "عدسات طبية بمقاسك")}</b><span>${L("Send your prescription, we prepare them", "ابعت الروشتة ونجهزها")}</span></div>
       <div class="trust__visit"><b><a href="#/?s=visit">${L("Visit our store", "فرعنا")}</a></b><span>${esc(L(S.addressEn, S.address))}</span></div>
     </section>
@@ -439,7 +439,7 @@
         <ol class="steps">
           <li><b>${L(`Pick up to ${MAX} frames`, `اختار لحد ${MAX} نظارات`)}</b><span>${L("Tap the house icon on any frame.", "دوس على علامة البيت على أي نظارة.")}</span></li>
           <li><b>${L("We bring them to you", "بنوصلهم لحد عندك")}</b><span>${L("Try them in front of your own mirror, with your family.", "جرّبهم براحتك قدام المراية ومع أهلك.")}</span></li>
-          <li><b>${L("Keep only the one you love", "خلّي اللي عجبتك بس")}</b><span>${L(`Pay for it plus an EGP ${FEE} service fee; the rest go back with the courier.`, `بتدفع تمنها + ${FEE} ج.م رسوم الخدمة، والباقي يرجع مع المندوب.`)}</span></li>
+          <li><b>${L("Keep only the one you love", "خلّي اللي عجبتك بس")}</b><span>${L("You pay its price + shipping only; the rest go back with the courier.", "بتدفع سعر النظارة + الشحن بس، والباقي يرجع مع المندوب.")}</span></li>
         </ol>
         <a class="btn btn--dark" href="#/try-home">${L("Start Home Try-On", "ابدأ التجربة المنزلية")}</a>
       </div>
@@ -651,16 +651,17 @@
   // shipping price for a governorate (select value is the Arabic name); null = not chosen yet
   const shipFor = (govAr, items) => {
     if (!govAr) return null;
-    const g = GOVS.find(x => x[1] === govAr), R = S.shippingRates || {};
-    const fee = g && R[g[0]] != null ? R[g[0]] : (S.shippingFee || 0);
+    const g = GOVS.find(x => x[1] === govAr), z = g && (S.shippingZones || []).find(x => x.govs.includes(g[0]));
+    const fee = z ? z.fee : (S.shippingFee || 0);
     return S.freeShippingOver && cartTotal(items) >= S.freeShippingOver ? 0 : fee;
   };
+  const tryZones = () => (S.shippingZones || []).filter(z => TRY_GOVS.some(g => z.govs.includes(g[0])));
   const TRY_AREA_EN = TRY_GOVS.map(g => g[0]).join(" & "), TRY_AREA_AR = TRY_GOVS.map(g => g[1]).join(" و");
   const formFields = (extra = "", govs = GOVS) => `
     <div class="field"><label for="f_name">${L("Full name", "الاسم بالكامل")}</label><input id="f_name" name="name" required autocomplete="name"></div>
     <div class="field"><label for="f_phone">${L("Mobile number", "رقم الموبايل")}</label><input id="f_phone" name="phone" required inputmode="tel" autocomplete="tel" dir="ltr" pattern="^(\\+?20|0)?1[0125][0-9]{8}$" placeholder="01xxxxxxxxx"><small class="err">${L("Enter a valid Egyptian mobile number (11 digits)", "اكتب رقم موبايل مصري صحيح (11 رقم)")}</small></div>
     <div class="field-row">
-      <div class="field"><label for="f_gov">${L("Governorate", "المحافظة")}</label><select id="f_gov" name="gov" required><option value="">${L("Select", "اختار")}</option>${govs.map(g => `<option value="${g[1]}">${L(...g)}</option>`).join("")}</select>${govs !== GOVS ? `<small class="muted">${L(`Home Try-On is available in ${TRY_AREA_EN} only`, `التجربة المنزلية متاحة في ${TRY_AREA_AR} بس`)}</small>` : ""}</div>
+      <div class="field"><label for="f_gov">${L("Governorate", "المحافظة")}</label><select id="f_gov" name="gov" required><option value="">${L("Select", "اختار")}</option>${govs.map(g => `<option value="${g[1]}">${L(...g)}</option>`).join("")}</select>${govs.length < GOVS.length ? `<small class="muted">${L(`Home Try-On is available in ${TRY_AREA_EN} only`, `التجربة المنزلية متاحة في ${TRY_AREA_AR} بس`)}</small>` : ""}</div>
       <div class="field"><label for="f_area">${L("Area", "المنطقة")}</label><input id="f_area" name="area" required></div>
     </div>
     <div class="field"><label for="f_addr">${L("Full address", "العنوان بالتفصيل")}</label><input id="f_addr" name="address" required placeholder="${L("Street, building no., floor, apartment, landmark", "الشارع، رقم العمارة، الدور، الشقة، علامة مميزة")}" autocomplete="street-address"></div>
@@ -710,14 +711,24 @@
     <section class="try-hero">
       <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>
       <h1>${L(`Pick up to ${MAX} frames<br><em>and try them at home.</em>`, `اختار لحد ${MAX} نظارات<br><em>وجرّبهم في بيتك.</em>`)}</h1>
-      <p>${L(`No commitment: you only pay for the frame you keep, plus an EGP ${FEE} service fee. The rest go back with the courier.`, `بدون أي التزام: بتدفع بس تمن النظارة اللي هتختارها + ${FEE} ج.م رسوم الخدمة. الباقي يرجع مع المندوب.`)}</p>
-      <p><strong>${L(`Available in ${TRY_AREA_EN} only.`, `متاحة في ${TRY_AREA_AR} بس.`)}</strong></p>
+      <p>${L("You pay for the glasses you keep + shipping only. The rest go back with the courier.", "هتدفع سعر النظارة اللي هتختارها + الشحن بس. والباقي يرجع مع المندوب.")}</p>
+      <p><strong>${TRY_GOVS.length < GOVS.length ? L(`Available in ${TRY_AREA_EN} only.`, `متاحة في ${TRY_AREA_AR} بس.`) : L("Available in all governorates.", "متاحة لكل المحافظات.")}</strong></p>
     </section>
     <section class="wrap narrow">
+      <div class="paybox">
+        <h2 class="h-sm">${L("What will you pay?", "هتدفع كام؟")}</h2>
+        <div class="paybox__eq">
+          <div><b>${L("Price of the glasses", "سعر النظارة")}</b><small>${L("only the pair you keep", "اللي هتختارها بس")}</small></div>
+          <i>+</i>
+          <div><b>${L("Shipping", "الشحن")}</b><small>${L("by governorate", "حسب محافظتك")}</small></div>
+        </div>
+        <p class="paybox__only">${L("That's all. The try-on itself has no fee.", "وبس كده. التجربة نفسها من غير أي رسوم.")}</p>
+        <ul class="paybox__rates">${tryZones().map(z => `<li><span>${L(z.en, z.ar)}</span><b>${money(z.fee)}</b></li>`).join("")}</ul>
+      </div>
       <ol class="steps steps--row">
         <li><b>${L("1. Pick", "١. اختار")}</b><span>${L("Tap the house icon on any frame on the site.", "دوس على علامة البيت على أي نظارة في الموقع.")}</span></li>
         <li><b>${L("2. Book", "٢. احجز")}</b><span>${L("Enter your address and number below.", "اكتب عنوانك ورقمك تحت.")}</span></li>
-        <li><b>${L("3. Try & choose", "٣. جرّب واختار")}</b><span>${L("The courier waits while you choose; you only pay for what you keep.", "المندوب يستناك تختار، وتدفع اللي هتخليه بس.")}</span></li>
+        <li><b>${L("3. Try & choose", "٣. جرّب واختار")}</b><span>${L("The courier waits while you choose. Pay for the glasses you keep + shipping only.", "المندوب يستناك تختار، وتدفع سعر النظارة اللي هتاخدها + الشحن بس.")}</span></li>
       </ol>
       <h2 class="h-sm">${L("Your try-on frames", "نظاراتك للتجربة")} (${tray.length}/${MAX})</h2>
       <div class="tslots">${slots}</div>
@@ -725,7 +736,8 @@
       <form id="tryForm" class="form form--card" novalidate>
         <h3>${L("Visit details", "بيانات الزيارة")}</h3>
         ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`, TRY_GOVS)}
-        <div class="sum-row"><span>${L("Service fee", "رسوم الخدمة")}</span><strong>${money(FEE)}</strong></div>
+        <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><strong data-try-ship>${L("Choose governorate", "اختار المحافظة")}</strong></div>
+        <div class="sum-row sum-row--total"><span>${L("You pay on delivery", "هتدفع عند الاستلام")}</span><strong data-try-total>${L("Glasses you keep + shipping", "سعر النظارة + الشحن")}</strong></div>
         <button class="btn btn--gold btn--block btn--big" type="submit">${L("Book Home Try-On", "احجز التجربة المنزلية")}</button>
         <p class="muted small">${L("This booking is separate from your shopping bag. WhatsApp will open with the frames you picked.", "الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.")}</p>
       </form>` : `<div class="empty"><p>${L("You haven't picked any frames yet. Tap the house icon on any frame.", "لسه مختارتش نظارات للتجربة. دوس على علامة البيت على أي نظارة.")}</p></div>`}
@@ -760,11 +772,11 @@
     const d = Object.fromEntries(new FormData(form));
     const no = "VH-" + Date.now().toString(36).toUpperCase().slice(-6);
     const lines = items.map((i, k) => { const p = byId[i.id], v = variant(p, i.code); return `${k + 1}) ${p.model} – ${v.color} / ${enColour(v.color)} (${v.code})${kind === "order" ? ` × ${i.qty} = ${Number(p.price * i.qty).toLocaleString("en-US")} EGP` : ` – ${Number(p.price).toLocaleString("en-US")} EGP`}`; });
-    const sub = cartTotal(items), ship = kind === "order" ? (shipFor(d.gov, items) || 0) : 0, total = sub + ship;
+    const sub = cartTotal(items), ship = shipFor(d.gov, kind === "order" ? items : []) || 0, total = kind === "order" ? sub + ship : sub;
     const msg = [
       kind === "order" ? `🛍️ ${L("New website order", "طلب جديد من الموقع")} – ${no}` : `🏠 ${L("Home Try-On booking", "حجز تجربة منزلية")} – ${no}`,
       "", ...lines, "",
-      kind === "order" ? `${L("Subtotal", "المجموع")}: ${sub.toLocaleString("en-US")} EGP\n${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Service fee", "رسوم الخدمة")}: ${FEE} EGP`,
+      kind === "order" ? `${L("Subtotal", "المجموع")}: ${sub.toLocaleString("en-US")} EGP\n${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("To pay: price of the glasses you keep + shipping only", "المطلوب دفعه: سعر النظارة اللي هتختارها + الشحن بس")}`,
       "", `${L("Name", "الاسم")}: ${d.name}`, `${L("Mobile", "الموبايل")}: ${d.phone}`, `${L("Address", "العنوان")}: ${d.gov} – ${d.area} – ${d.address}`,
       d.time ? `${L("Visit time", "وقت الزيارة")}: ${d.time}` : "", d.notes ? `${L("Notes", "ملاحظات")}: ${d.notes}` : "",
       `${L("Language", "اللغة")}: ${AR() ? "عربي" : "English"}`
@@ -774,7 +786,7 @@
       fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), subtotal: sub, shipping: ship, total, date: new Date().toISOString() }) }).catch(() => { });
     }
     if (kind === "order") track("Purchase", { value: total, num_items: items.reduce((s, i) => s + i.qty, 0) });
-    else track("Lead", { value: FEE });
+    else track("Lead", { value: ship });
     if (kind === "order") { if (buyNow) buyNow = null; else { cart = []; saveCart(); } }
     else { tray = []; saveTray(); }
     location.hash = `#/done?n=${no}&k=${kind === "order" ? "order" : "try"}`;
@@ -934,6 +946,11 @@
       const items = buyNow ? [buyNow] : cart, sh = shipFor(e.target.value, items);
       $$("[data-ship]").forEach(x => x.textContent = sh == null ? L("Choose governorate", "اختار المحافظة") : (sh ? money(sh) : L("Free", "مجاني")));
       $$("[data-grand]").forEach(x => x.textContent = money(cartTotal(items) + (sh || 0)));
+    }
+    if (e.target.id === "f_gov" && e.target.form && e.target.form.id === "tryForm") {
+      const sh = shipFor(e.target.value, []);
+      $("[data-try-ship]").textContent = sh == null ? L("Choose governorate", "اختار المحافظة") : money(sh);
+      $("[data-try-total]").textContent = sh == null ? L("Glasses you keep + shipping", "سعر النظارة + الشحن") : L(`Glasses you keep + ${money(sh)}`, `سعر النظارة + ${money(sh)}`);
     }
     if (e.target.id === "sortSel") {
       const [path, qs] = location.hash.split("?"); const q = parseQuery(qs);

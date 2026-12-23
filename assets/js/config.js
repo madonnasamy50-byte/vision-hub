@@ -16,25 +16,21 @@ window.STORE = {
   offerPct: 50,                      // the sale % shown on the home banner (prices themselves are in products.js)
   offerLabelEn: "50% off all eyewear",
   offerLabel: "خصم 50% على كل النظارات",   // shown in the top bar and on the offers page
-  shippingFee: 0,                    // fallback only — used for a governorate missing from shippingRates below
-  // Shipping price per governorate (EGP). Keys are the English governorate names.
-  shippingRates: {
-    "Cairo": 100, "Giza": 100,                                                     // القاهرة والجيزة
-    "Alexandria": 120, "Qalyubia": 120, "Sharqia": 120, "Dakahlia": 120,           // الإسكندرية والدلتا والقناة
-    "Gharbia": 120, "Monufia": 120, "Beheira": 120, "Kafr El Sheikh": 120,
-    "Damietta": 120, "Port Said": 120, "Ismailia": 120, "Suez": 120,
-    "Faiyum": 135, "Beni Suef": 135, "Minya": 135, "Asyut": 135,                  // الصعيد
-    "Sohag": 135, "Qena": 135, "Luxor": 135, "Aswan": 135,
-    "Red Sea": 190, "New Valley": 190,                                             // الوادي الجديد والبحر الأحمر
-    "Matrouh": 190,                                                                // مطروح والساحل الشمالي
-    "North Sinai": 190, "South Sinai": 190                                         // سيناء: not in the price list — set to 190
-  },
+  shippingFee: 0,                    // fallback only — used for a governorate missing from shippingZones below
+  // Shipping prices (EGP). Used at checkout AND in Home Try-On. govs = the English governorate names.
+  shippingZones: [
+    { en: "Greater Cairo", ar: "القاهرة الكبرى", fee: 120, govs: ["Cairo", "Giza", "Qalyubia"] },
+    { en: "Delta, Alexandria & Canal", ar: "محافظات الدلتا وبحري", fee: 140,
+      govs: ["Alexandria", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira", "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez"] },
+    { en: "Upper Egypt", ar: "الصعيد", fee: 160, govs: ["Faiyum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxor", "Aswan"] },
+    // Price list names Hurghada only; Matrouh, Sinai and New Valley follow the same price
+    { en: "Hurghada & remote governorates", ar: "الغردقة والمحافظات الحدودية", fee: 200, govs: ["Red Sea", "Matrouh", "North Sinai", "South Sinai", "New Valley"] }
+  ],
   freeShippingOver: 0,               // e.g. 3000 → free shipping above 3000. 0 = off.
 
   tryHome: {
     maxFrames: 5,                    // how many frames a customer can pick for home try-on
-    fee: 150,                        // service fee in EGP
-    governorates: ["Cairo", "Giza"]  // Home Try-On is offered only here (English names). Empty [] = all Egypt
+    governorates: []                 // [] = all Egypt. To limit it: ["Cairo", "Giza"] (English names)
   },
 
   // Videos are stored in the GitHub repo (assets/video) and served fast through the jsDelivr CDN.
