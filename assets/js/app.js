@@ -721,6 +721,7 @@
           <i>+</i>
           <div><b>${L("Shipping", "الشحن")}</b></div>
         </div>
+        <p class="paybox__note">${L("If you don't keep any of the glasses, you pay shipping only.", "لو مفيش نظارة عجبتك، هتدفع الشحن بس.")}</p>
       </div>
       <ol class="steps steps--row">
         <li><b>${L("1. Pick", "١. اختار")}</b><span>${L("Tap the house icon on any frame on the site.", "دوس على علامة البيت على أي نظارة في الموقع.")}</span></li>
@@ -735,6 +736,7 @@
         ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`, TRY_GOVS)}
         <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><strong data-try-ship>${L("Choose governorate", "اختار المحافظة")}</strong></div>
         <div class="sum-row sum-row--total"><span>${L("You pay on delivery", "هتدفع عند الاستلام")}</span><strong data-try-total>${L("Glasses you keep + shipping", "سعر النظارة + الشحن")}</strong></div>
+        <p class="muted small">${L("If you don't keep any of the glasses, you pay shipping only.", "لو مفيش نظارة عجبتك، هتدفع الشحن بس.")}</p>
         <button class="btn btn--gold btn--block btn--big" type="submit">${L("Book Home Try-On", "احجز التجربة المنزلية")}</button>
         <p class="muted small">${L("This booking is separate from your shopping bag. WhatsApp will open with the frames you picked.", "الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.")}</p>
       </form>` : `<div class="empty"><p>${L("You haven't picked any frames yet. Tap the house icon on any frame.", "لسه مختارتش نظارات للتجربة. دوس على علامة البيت على أي نظارة.")}</p></div>`}

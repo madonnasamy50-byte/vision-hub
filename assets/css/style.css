@@ -631,3 +631,4 @@ html,body{overflow-x:clip}
 .paybox__eq small{font-size:13px;color:var(--gold-2)}
 .paybox__eq i{align-self:center;font-style:normal;font-size:30px;line-height:1;color:var(--gold-ink)}
 @media(max-width:560px){.paybox{padding:20px 16px}.paybox__eq{gap:10px}.paybox__eq b{font-size:16px}}
+.paybox__note{margin:14px 0 0;font-weight:500}
