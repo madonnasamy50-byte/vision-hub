@@ -49,5 +49,5 @@ window.STORE = {
 
   // Optional: Microsoft Clarity project ID (heatmaps + session recordings). From clarity.microsoft.com →
   // your project → Settings → Setup: the short code after "clarity.ms/tag/". Leave empty to turn it off.
-  clarityId: ""
+  clarityId: "zxmha7j4ze"
 };

@@ -158,6 +158,18 @@
   if (S.clarityId) {
     (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", S.clarityId);
   }
+  // Clarity only: page and form steps, so recordings can be filtered by how far a visitor got
+  const step = ev => { try { window.clarity && clarity("event", ev); } catch { } };
+  const PAGE_NAMES = { shop: "Shop", offers: "Offers", p: "Product", checkout: "Checkout", "try-home": "Home Try-On", about: "About", done: "Thank you" };
+  const FORM_NAMES = { orderForm: "Checkout", tryForm: "Home Try-On" };
+  let lastPage = null, startedForm = null;
+  const trackPage = part => {
+    const name = part ? PAGE_NAMES[part] || "Not found" : "Home";
+    if (location.hash === lastPage) return;
+    lastPage = location.hash; startedForm = null;
+    step("Page - " + name);
+    try { window.clarity && clarity("set", "language", lang); } catch { }
+  };
   const track = (ev, data) => {
     try { window.fbq && fbq("track", ev, { currency: "EGP", ...data }); } catch { }
     try { window.clarity && clarity("event", ev); } catch { }   // same events show up as filters in Clarity
@@ -677,7 +689,7 @@
     <section class="wrap checkout">
       <h1 class="page-title">${L("Checkout", "إتمام الطلب")}</h1>
       <div class="checkout__grid">
-        <form id="orderForm" class="form" novalidate>
+        <form id="orderForm" data-clarity-mask="true" class="form" novalidate>
           <h3>${L("Delivery details", "بيانات التوصيل")}</h3>
           ${formFields()}
           <div class="pay"><h3>${L("Payment method", "طريقة الدفع")}</h3>
@@ -731,7 +743,7 @@
       <h2 class="h-sm">${L("Your try-on frames", "نظاراتك للتجربة")} (${tray.length}/${MAX})</h2>
       <div class="tslots">${slots}</div>
       ${tray.length ? `
-      <form id="tryForm" class="form form--card" novalidate>
+      <form id="tryForm" data-clarity-mask="true" class="form form--card" novalidate>
         <h3>${L("Visit details", "بيانات الزيارة")}</h3>
         ${formFields(`<div class="field"><label for="f_time">${L("Best time to visit", "أنسب وقت للزيارة")}</label><select id="f_time" name="time"><option value="أي وقت">${L("Any time", "أي وقت")}</option><option value="الصبح (10 – 2)">${L("Morning (10 – 2)", "الصبح (10 – 2)")}</option><option value="بعد الضهر (2 – 6)">${L("Afternoon (2 – 6)", "بعد الضهر (2 – 6)")}</option><option value="بالليل (6 – 10)">${L("Evening (6 – 10)", "بالليل (6 – 10)")}</option></select></div>`, TRY_GOVS)}
         <div class="sum-row"><span>${L("Shipping", "الشحن")}</span><strong data-try-ship>${L("Choose governorate", "اختار المحافظة")}</strong></div>
@@ -762,6 +774,7 @@
     $$("input,select", form).forEach(el => {
       const bad = !el.checkValidity();
       el.closest(".field")?.classList.toggle("invalid", bad);
+      if (bad) step(`${FORM_NAMES[form.id]} - error in ${el.name}`);   // field name only, never what was typed
       if (bad && ok) { el.focus(); ok = false; }
     });
     return ok;
@@ -848,6 +861,7 @@
     closeAll(); $("#search").hidden = true; $("#toast").classList.remove("show");
     $$(".nav a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === location.hash));
     renderTrayBits(); renderCartBits(); winterize(); startBanner();
+    trackPage(parts[0]);
     if (!route.keepScroll) window.scrollTo(0, 0);
     route.keepScroll = false;
     if (q.s) { const el = document.getElementById(q.s); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60); }
@@ -930,7 +944,12 @@
     if (t.closest("#searchBtn")) { const s = $("#search"); s.hidden = !s.hidden; if (!s.hidden) $("#searchInput").focus(); return; }
     if (t.closest("#mobileNav a")) { $("#mobileNav").hidden = true; }
   });
+  document.addEventListener("focusin", e => {
+    const f = e.target.form;
+    if (f && FORM_NAMES[f.id] && startedForm !== f.id) { startedForm = f.id; step(FORM_NAMES[f.id] + " - started form"); }
+  });
   document.addEventListener("change", e => {
+    if (e.target.id === "f_gov" && e.target.value && e.target.form && FORM_NAMES[e.target.form.id]) step(FORM_NAMES[e.target.form.id] + " - saw shipping price");
     if (e.target.id === "f_gov" && e.target.form && e.target.form.id === "orderForm") {
       const items = buyNow ? [buyNow] : cart, sh = shipFor(e.target.value, items);
       $$("[data-ship]").forEach(x => x.textContent = sh == null ? L("Choose governorate", "اختار المحافظة") : (sh ? money(sh) : L("Free", "مجاني")));
