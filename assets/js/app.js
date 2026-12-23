@@ -5,6 +5,8 @@
   const S = window.STORE;
   const P = window.PRODUCTS;
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  // best sellers: "best" is the position in the section (1, 2, 3...)
+  const bestSellers = () => P.filter(p => p.best && !allOut(p)).sort((a, b) => a.best - b.best);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const app = $("#app");
@@ -363,7 +365,7 @@
   const reduceMotionBanner = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function viewHome() {
-    const best = P.filter(p => p.best && !allOut(p)).slice(0, 8);
+    const best = bestSellers();
     const hero = byId["es-3709"] || P[0];
     const newSun = P.filter(p => p.type === "sun" && p.model.startsWith("ES")).slice(0, 8);
     const optical = P.filter(p => p.type === "optical" && p.variants.length > 1).slice(0, 8);
@@ -564,7 +566,7 @@
     if (f.sort === "low") list.sort((a, b) => a.price - b.price);
     else if (f.sort === "high") list.sort((a, b) => b.price - a.price);
     else if (f.sort === "colors") list.sort((a, b) => b.variants.length - a.variants.length);
-    else list.sort((a, b) => (b.best - a.best));
+    else list.sort((a, b) => ((a.best || Infinity) === (b.best || Infinity) ? 0 : (a.best || Infinity) - (b.best || Infinity)));
     list.sort((a, b) => allOut(a) - allOut(b)); // sold-out models go to the end
     return list;
   }
@@ -703,7 +705,7 @@
       const p = byId[t.id], v = variant(p, t.code);
       return `<div class="tslot">${imgTag(v.img[0], p.model, "", "small")}<b>${esc(p.model)}</b><small>${esc(colName(v))}</small><button data-untray="${k}" aria-label="${L("Remove", "شيل")}">×</button></div>`;
     }).join("");
-    const suggestions = P.filter(p => p.best && !allOut(p) && !tray.some(t => t.id === p.id)).slice(0, 8);
+    const suggestions = bestSellers().filter(p => !tray.some(t => t.id === p.id)).slice(0, 8);
     return `
     <section class="try-hero">
       <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>

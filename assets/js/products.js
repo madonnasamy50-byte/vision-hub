@@ -8,7 +8,7 @@ window.PRODUCTS = [
   "shape": "aviator",
   "price": 1750,
   "was": 3500,
-  "best": true,
+  "best": 9,
   "variants": [
    {
     "code": "c1",
@@ -44,7 +44,7 @@ window.PRODUCTS = [
   "shape": "round",
   "price": 1450,
   "was": 2900,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "c1",
@@ -80,7 +80,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1450,
   "was": 2900,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "c1",
@@ -156,7 +156,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1750,
   "was": 3500,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "c1",
@@ -268,7 +268,7 @@ window.PRODUCTS = [
   "shape": "cat",
   "price": 1750,
   "was": 3500,
-  "best": false,
+  "best": 8,
   "variants": [
    {
     "code": "c3",
@@ -604,7 +604,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1750,
   "was": 3500,
-  "best": false,
+  "best": 11,
   "variants": [
    {
     "code": "c3",
@@ -652,7 +652,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1450,
   "was": 2900,
-  "best": true,
+  "best": 10,
   "variants": [
    {
     "code": "c4",
@@ -672,7 +672,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1750,
   "was": 3500,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "C1",
@@ -708,7 +708,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1750,
   "was": 3500,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "C1",
@@ -856,7 +856,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1450,
   "was": 2900,
-  "best": false,
+  "best": 5,
   "variants": [
    {
     "code": "C3",
@@ -1074,7 +1074,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1450,
   "was": 2900,
-  "best": false,
+  "best": 4,
   "variants": [
    {
     "code": "C2",
@@ -1110,7 +1110,7 @@ window.PRODUCTS = [
   "shape": "rect",
   "price": 1450,
   "was": 2900,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "C1",
@@ -1514,7 +1514,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1750,
   "was": 3500,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "c1",
@@ -1734,7 +1734,7 @@ window.PRODUCTS = [
   "shape": "cat",
   "price": 1975,
   "was": 3950,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "C4",
@@ -1970,7 +1970,7 @@ window.PRODUCTS = [
   "shape": "aviator",
   "price": 1450,
   "was": 2900,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "A1",
@@ -2078,7 +2078,7 @@ window.PRODUCTS = [
   "shape": "rect",
   "price": 1975,
   "was": 3950,
-  "best": true,
+  "best": false,
   "variants": [
    {
     "code": "C1",
@@ -2224,7 +2224,7 @@ window.PRODUCTS = [
   "shape": "rect",
   "price": 1975,
   "was": 3950,
-  "best": false,
+  "best": 1,
   "variants": [
    {
     "code": "C6",
@@ -2333,7 +2333,7 @@ window.PRODUCTS = [
   "shape": "rimless",
   "price": 1600,
   "was": 3200,
-  "best": false,
+  "best": 3,
   "variants": [
    {
     "code": "c3",
@@ -2445,7 +2445,7 @@ window.PRODUCTS = [
   "shape": "rimless",
   "price": 1600,
   "was": 3200,
-  "best": false,
+  "best": 2,
   "variants": [
    {
     "code": "c1",
@@ -3133,7 +3133,7 @@ window.PRODUCTS = [
   "shape": "square",
   "price": 1450,
   "was": 2900,
-  "best": false,
+  "best": 7,
   "variants": [
    {
     "code": "c1",
@@ -3189,7 +3189,7 @@ window.PRODUCTS = [
   "shape": "cat",
   "price": 1750,
   "was": 3500,
-  "best": false,
+  "best": 6,
   "variants": [
    {
     "code": "c1",
