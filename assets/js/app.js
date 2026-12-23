@@ -263,7 +263,6 @@
   }
 
   /* ---------------- product card ---------------- */
-  const tryIcon = `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="9.5" cy="15" r="1.6"/><circle cx="14.5" cy="15" r="1.6"/><path d="M11.1 15h1.8"/></svg>`;
   function card(p, eager = false) {
     const v = p.variants.find(x => !x.soldOut) || p.variants[0];
     return `<article class="card${isOut(p, v) ? " is-out" : ""}" data-id="${p.id}" data-code="${esc(v.code)}">
@@ -274,7 +273,6 @@
         ${p.best ? `<span class="tag tag--dark">${L("Best seller", "الأكثر مبيعًا")}</span>` : ""}
         ${outBadge}
       </a>
-      <button class="card__try" data-try aria-pressed="false" aria-label="${L("Add to Home Try-On", "أضف للتجربة المنزلية")}" title="${L("Try it at home", "جرّبها في البيت")}">${tryIcon}</button>
       ${swatches(p, v.code)}
       <div class="card__info">
         <a href="#/p/${p.id}?c=${encodeURIComponent(v.code)}" class="card__title">${esc(title(p))}</a>
@@ -282,6 +280,7 @@
         <div class="price"><strong>${money(p.price)}</strong><s>${money(p.was)}</s></div>
       </div>
       <button class="card__add" data-add>${L("Add to bag", "أضف للسلة")}</button>
+      <button class="card__add card__try" data-try data-label aria-pressed="false"><span>${L("Try it at home", "جرّبها في البيت")}</span></button>
     </article>`;
   }
   const grid = (list, eagerN = 0) => `<div class="grid">${list.map((p, i) => card(p, i < eagerN)).join("")}</div>`;
