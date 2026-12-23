@@ -3,7 +3,7 @@
    ============================================================ */
 window.STORE = {
   name: "Vision Hub",
-  whatsapp: "201063122722",          // WhatsApp number that receives orders (international format, no +)
+  whatsapp: "201063122722",          // WhatsApp number for the contact links (international format, no +)
   phone: "01063122722",
   address: "ذا ماركت مول – التجمع الخامس",
   addressEn: "The Market Mall, Fifth Settlement",
@@ -40,8 +40,8 @@ window.STORE = {
   videos: ["reel-1", "reel-2", "reel-3"],      // home page reels (each needs NAME.mp4 + NAME.jpg)
   storeVideo: "store",                          // "Visit our store" directions video
 
-  // Optional: Google Apps Script web-app URL that saves every order into a Google Sheet.
-  // Leave empty to send orders by WhatsApp only.
+  // REQUIRED: Google Apps Script web-app URL that saves every order into a Google Sheet.
+  // This is the only place orders are sent; if it is empty, orders are lost.
   orderWebhook: "https://script.google.com/macros/s/AKfycbwhBO72Ts1NWN-DKAfZZuH1RA7_2OILVJHZYKGKYxahR8eLIBf17vPe_60Sx_r4wMGZ/exec",
 
   // Optional: Meta (Facebook) Pixel ID — fires ViewContent, AddToCart, InitiateCheckout, Purchase, Lead.

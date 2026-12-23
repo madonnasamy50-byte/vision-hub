@@ -684,7 +684,7 @@
             <label class="radio on"><input type="radio" name="pay" value="cod" checked> <span><b>${L("Cash on delivery", "الدفع عند الاستلام")}</b><small>${L("Pay the courier in cash when your order arrives", "ادفع كاش للمندوب لما الطلب يوصلك")}</small></span></label>
           </div>
           <button class="btn btn--gold btn--block btn--big" type="submit">${L("Place order", "تأكيد الطلب")} · <span data-grand>${money(cartTotal(items) + ship)}</span></button>
-          <p class="muted small">${L("We'll call this number to confirm. WhatsApp will open with your order details — just tap send.", "هنكلمك على الرقم ده عشان نأكد الطلب. هيتفتح واتساب برسالة فيها تفاصيل طلبك، دوس إرسال.")}</p>
+          <p class="muted small">${L("We'll call you on this number to confirm your order.", "هنكلمك على الرقم ده نأكد معاك الأوردر.")}</p>
         </form>
         <aside class="summary">
           <h3>${L("Your order", "طلبك")} ${buyNow ? `<a class="small" href="#/checkout" data-clear-buynow>(${L("back to bag", "رجوع للسلة")})</a>` : ""}</h3>
@@ -738,7 +738,7 @@
         <div class="sum-row sum-row--total"><span>${L("You pay on delivery", "هتدفع عند الاستلام")}</span><strong data-try-total>${L("Glasses you keep + shipping", "سعر النظارة + الشحن")}</strong></div>
         <p class="muted small">${L("If you don't keep any of the glasses, you pay shipping only.", "لو مفيش نظارة عجبتك، هتدفع الشحن بس.")}</p>
         <button class="btn btn--gold btn--block btn--big" type="submit">${L("Book Home Try-On", "احجز التجربة المنزلية")}</button>
-        <p class="muted small">${L("This booking is separate from your shopping bag. WhatsApp will open with the frames you picked.", "الطلب ده منفصل عن عربة التسوق. هيتفتح واتساب برسالة فيها النظارات اللي اخترتها.")}</p>
+        <p class="muted small">${L("We'll call you on this number to confirm your booking.", "هنكلمك على الرقم ده نأكد معاك الحجز.")}</p>
       </form>` : `<div class="empty"><p>${L("You haven't picked any frames yet. Tap the house icon on any frame.", "لسه مختارتش نظارات للتجربة. دوس على علامة البيت على أي نظارة.")}</p></div>`}
     </section>
     <section class="wrap">${sectionHead(L("Suggestions", "اقتراحات"), L("Start with our best sellers", "ابدأ بالأكثر طلبًا"), [L("All eyewear", "كل النظارات"), "#/shop"])}${grid(suggestions)}</section>`;
@@ -750,7 +750,7 @@
       <div class="done__mark">✓</div>
       <h1 class="page-title">${tryK ? L("Your Home Try-On is booked", "تم حجز التجربة المنزلية") : L("We've received your order", "تم استلام طلبك")}</h1>
       <p>${L("Order number", "رقم الطلب")}: <b dir="ltr">${esc(q.n || "")}</b></p>
-      <p class="muted">${tryK ? L("We'll call you during working hours to confirm the visit time.", "هنكلمك خلال ساعات العمل لتأكيد ميعاد الزيارة.") : L("We'll call you during working hours to confirm your order.", "هنكلمك خلال ساعات العمل لتأكيد الطلب.")}</p>
+      <p><strong>${tryK ? L("We'll call you to confirm your booking and visit time.", "هنكلمك نأكد معاك الحجز وميعاد الزيارة.") : L("We'll call you to confirm your order.", "هنكلمك نأكد معاك الأوردر.")}</strong></p>
       <a class="btn btn--line" href="#/shop">${L("Continue shopping", "كمّل تسوّق")}</a>
     </section>`;
   }
@@ -766,21 +766,11 @@
     });
     return ok;
   }
-  // The shop receives every message in Arabic + English so staff can read it and the customer understands what they send.
+  // Orders go to the Google Sheet through orderWebhook only (no WhatsApp).
   function sendOrder(kind, form, items) {
     const d = Object.fromEntries(new FormData(form));
     const no = "VH-" + Date.now().toString(36).toUpperCase().slice(-6);
-    const lines = items.map((i, k) => { const p = byId[i.id], v = variant(p, i.code); return `${k + 1}) ${p.model} – ${v.color} / ${enColour(v.color)} (${v.code})${kind === "order" ? ` × ${i.qty} = ${Number(p.price * i.qty).toLocaleString("en-US")} EGP` : ` – ${Number(p.price).toLocaleString("en-US")} EGP`}`; });
     const sub = cartTotal(items), ship = shipFor(d.gov, kind === "order" ? items : []) || 0, total = kind === "order" ? sub + ship : sub;
-    const msg = [
-      kind === "order" ? `🛍️ ${L("New website order", "طلب جديد من الموقع")} – ${no}` : `🏠 ${L("Home Try-On booking", "حجز تجربة منزلية")} – ${no}`,
-      "", ...lines, "",
-      kind === "order" ? `${L("Subtotal", "المجموع")}: ${sub.toLocaleString("en-US")} EGP\n${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("Total", "الإجمالي")}: ${total.toLocaleString("en-US")} EGP (${L("cash on delivery", "الدفع عند الاستلام")})` : `${L("Shipping", "الشحن")} (${d.gov}): ${ship.toLocaleString("en-US")} EGP\n${L("To pay: price of the glasses you keep + shipping only", "المطلوب دفعه: سعر النظارة اللي هتختارها + الشحن بس")}`,
-      "", `${L("Name", "الاسم")}: ${d.name}`, `${L("Mobile", "الموبايل")}: ${d.phone}`, `${L("Address", "العنوان")}: ${d.gov} – ${d.area} – ${d.address}`,
-      d.time ? `${L("Visit time", "وقت الزيارة")}: ${d.time}` : "", d.notes ? `${L("Notes", "ملاحظات")}: ${d.notes}` : "",
-      `${L("Language", "اللغة")}: ${AR() ? "عربي" : "English"}`
-    ].filter(x => x !== "").join("\n");
-    const wa = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
     if (S.orderWebhook) {
       fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), subtotal: sub, shipping: ship, total, date: new Date().toISOString() }) }).catch(() => { });
     }
