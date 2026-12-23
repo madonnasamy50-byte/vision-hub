@@ -625,13 +625,9 @@ html,body{overflow-x:clip}
 /* Home Try-On: what the customer pays */
 .paybox{border:1px solid var(--gold);background:var(--paper);padding:26px 24px;margin:0 0 32px;text-align:center}
 .paybox .h-sm{margin-top:0}
-.paybox__eq{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0}
+.paybox__eq{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 0}
 .paybox__eq div{flex:1;max-width:240px;display:flex;flex-direction:column;padding:14px 8px;background:var(--ink);color:#fff}
 .paybox__eq b{font-size:18px;font-weight:600}
 .paybox__eq small{font-size:13px;color:var(--gold-2)}
 .paybox__eq i{font-style:normal;font-size:30px;line-height:1;color:var(--gold-ink)}
-.paybox__only{font-weight:600;margin:0 0 16px}
-.paybox__rates{list-style:none;margin:0;padding:0;text-align:start}
-.paybox__rates li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
-.paybox__rates b{white-space:nowrap}
 @media(max-width:560px){.paybox{padding:20px 16px}.paybox__eq{gap:10px}.paybox__eq b{font-size:16px}}

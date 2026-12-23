@@ -655,7 +655,6 @@
     const fee = z ? z.fee : (S.shippingFee || 0);
     return S.freeShippingOver && cartTotal(items) >= S.freeShippingOver ? 0 : fee;
   };
-  const tryZones = () => (S.shippingZones || []).filter(z => TRY_GOVS.some(g => z.govs.includes(g[0])));
   const TRY_AREA_EN = TRY_GOVS.map(g => g[0]).join(" & "), TRY_AREA_AR = TRY_GOVS.map(g => g[1]).join(" و");
   const formFields = (extra = "", govs = GOVS) => `
     <div class="field"><label for="f_name">${L("Full name", "الاسم بالكامل")}</label><input id="f_name" name="name" required autocomplete="name"></div>
@@ -722,8 +721,6 @@
           <i>+</i>
           <div><b>${L("Shipping", "الشحن")}</b><small>${L("by governorate", "حسب محافظتك")}</small></div>
         </div>
-        <p class="paybox__only">${L("That's all. The try-on itself has no fee.", "وبس كده. التجربة نفسها من غير أي رسوم.")}</p>
-        <ul class="paybox__rates">${tryZones().map(z => `<li><span>${L(z.en, z.ar)}</span><b>${money(z.fee)}</b></li>`).join("")}</ul>
       </div>
       <ol class="steps steps--row">
         <li><b>${L("1. Pick", "١. اختار")}</b><span>${L("Tap the house icon on any frame on the site.", "دوس على علامة البيت على أي نظارة في الموقع.")}</span></li>
