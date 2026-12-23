@@ -719,7 +719,7 @@
         <div class="paybox__eq">
           <div><b>${L("Price of the glasses", "سعر النظارة")}</b><small>${L("only the pair you keep", "اللي هتختارها بس")}</small></div>
           <i>+</i>
-          <div><b>${L("Shipping", "الشحن")}</b><small>${L("by governorate", "حسب محافظتك")}</small></div>
+          <div><b>${L("Shipping", "الشحن")}</b></div>
         </div>
       </div>
       <ol class="steps steps--row">
