@@ -446,7 +446,7 @@
     </section>
 
     <section class="wrap">
-      ${sectionHead(L("Most loved", "الأكثر طلبًا"), L("Our customers' picks", "اختيارات عملائنا"), [L("View all", "عرض الكل"), "#/shop"])}
+      ${sectionHead(L("Most loved", "الأكثر طلبًا"), L("Our customers' picks", "اختيارات عملائنا"), [L("All best sellers", "كل الأكثر مبيعًا"), "#/shop?best=1"])}
       <div class="best-grid">${grid(best, 4)}</div>
     </section>
 
@@ -587,6 +587,7 @@
   function parseQuery(q) { return Object.fromEntries(new URLSearchParams(q || "")); }
   function filterList(f) {
     let list = P.slice();
+    if (f.best) list = list.filter(p => p.best);
     if (f.type) list = list.filter(p => p.type === f.type);
     if (f.gender === "w") list = list.filter(p => p.gender !== "m");
     if (f.gender === "m") list = list.filter(p => p.gender !== "w")
@@ -614,14 +615,14 @@
     const list = filterList(f);
     const qs = o => "#/" + (offers ? "offers" : "shop") + "?" + new URLSearchParams(Object.fromEntries(Object.entries({ ...f, ...o }).filter(([, v]) => v))).toString();
     const chip = (label, key, val) => `<a class="chip ${(f[key] || "") === val ? "on" : ""}" href="${qs({ [key]: val })}">${label}</a>`;
-    let h = L("All eyewear", "كل النظارات");
-    if (f.type) h = f.type === "sun" ? L("Sunglasses", "نظارات شمسية") : L("Eyeglasses", "نظارات طبية");
+    let h = f.best ? L("Best sellers", "الأكثر مبيعًا") : L("All eyewear", "كل النظارات");
+    if (f.type) h = (f.best ? h + " · " : "") + (f.type === "sun" ? L("Sunglasses", "نظارات شمسية") : L("Eyeglasses", "نظارات طبية"));
     if (f.gender) h += " · " + (f.gender === "w" ? L("Women", "حريمي") : L("Men", "رجالي"));
     if (f.shape && SHAPES[f.shape]) h += " · " + shapeName(f.shape);
     if (f.q) h = `${L("Search results", "نتائج البحث")}: “${esc(f.q)}”`;
     return `
     ${offers ? `<section class="offers-hero"><span class="eyebrow eyebrow--light">${L("Offers", "العروض")}</span><h1>${esc(offerLabel())}</h1><p>${L("The discount is already applied to the price on every frame, with the original price struck through next to it.", "الخصم محسوب في السعر اللي قدامك على كل نظارة. السعر القديم مشطوب جنبه.")}</p></section>` : ""}
-    <section class="wrap shop">
+    <section class="wrap shop${f.best ? " shop--best" : ""}">
       <div class="shop__head">
         <h1 class="page-title">${offers ? L("All offers", "كل العروض") : h}</h1>
         <span class="muted">${list.length} ${L("models", "موديل")}</span>
@@ -877,7 +878,7 @@
     $("#footer").innerHTML = `
       <div class="footer__in">
         <div class="footer__brand"><a href="#/" class="logo-foot" aria-label="Vision Hub"><img src="assets/img/logo-full-light.png" alt="Vision Hub" width="110" height="112"></a><p>${L("Refined eyeglasses and sunglasses. Choose your colour and try them at home.", "نظارات طبية وشمسية بتصميمات راقية. اختار لونك وجرّب في بيتك.")}</p></div>
-        <div><h4>${L("Shop", "تسوّق")}</h4><a href="#/shop?type=optical">${L("Eyeglasses", "نظارات طبية")}</a><a href="#/shop?type=sun">${L("Sunglasses", "نظارات شمسية")}</a><a href="#/offers">${L("Offers", "العروض")}</a><a href="#/try-home">${L("Home Try-On", "التجربة المنزلية")}</a><a href="#/about">${L("About us & Zercon", "من نحن وزيركون")}</a></div>
+        <div><h4>${L("Shop", "تسوّق")}</h4><a href="#/shop?best=1">${L("Best sellers", "الأكثر مبيعًا")}</a><a href="#/shop?type=optical">${L("Eyeglasses", "نظارات طبية")}</a><a href="#/shop?type=sun">${L("Sunglasses", "نظارات شمسية")}</a><a href="#/offers">${L("Offers", "العروض")}</a><a href="#/try-home">${L("Home Try-On", "التجربة المنزلية")}</a><a href="#/about">${L("About us & Zercon", "من نحن وزيركون")}</a></div>
         <div><h4>${L("Contact us", "تواصل معنا")}</h4><a href="https://wa.me/${S.whatsapp}" target="_blank" rel="noopener">WhatsApp: <span dir="ltr">${esc(S.phone)}</span></a><a href="tel:${esc(S.phone)}">${L("Call", "اتصل")}: <span dir="ltr">${esc(S.phone)}</span></a><a href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">${esc(L(S.addressEn, S.address))}</a></div>
         <div><h4>${L("Follow us", "تابعنا")}</h4><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a><a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a></div>
       </div>

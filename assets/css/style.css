@@ -643,3 +643,7 @@ html,body{overflow-x:clip}
 .card__media .low{position:absolute;bottom:10px;inset-inline-start:10px;z-index:1;background:#fff;border:1px solid var(--sale);line-height:1.7;padding:2px 8px}
 .low--lg{font-size:16px;margin:18px 0 0}
 .low--lg:not([hidden])+.buy{margin-top:10px}
+
+/* best sellers category: every card is one, so the label is not repeated */
+.shop--best .tag--dark{display:none}
+@media (min-width:1181px){.header__inner{column-gap:28px}}
