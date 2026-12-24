@@ -635,3 +635,4 @@ html,body{overflow-x:clip}
 
 /* last piece of a colour: buy only, no home try-on */
 [data-try]:disabled,[data-try]:disabled:hover{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+.stock-note{background:#fbeeda;border:1px solid var(--gold);color:var(--ink);padding:12px 14px;margin:0 0 18px;font-weight:500}

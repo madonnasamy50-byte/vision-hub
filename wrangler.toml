@@ -1,0 +1,9 @@
+# Cloudflare Pages settings. The database holds piece counts and order numbers only, no customer details.
+name = "visionhubeg"
+pages_build_output_dir = "public"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vision-hub-stock"
+database_id = "1c40fbd7-a7fb-42f9-bdf6-b0e27f88cd8c"

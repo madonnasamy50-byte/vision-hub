@@ -13,7 +13,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p public
-          cp -r index.html assets .nojekyll public/
+          cp -r index.html team.html assets .nojekyll public/
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:

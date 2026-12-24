@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Vision Hub | الستوك والحجوزات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0f0e0c;--muted:#6d665b;--line:#e4ddd0;--bg:#f8f4ee;--paper:#fffefb;--gold:#7a5e33;--red:#a32020}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.7 "IBM Plex Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);padding:0 16px 60px}
+main{max-width:860px;margin:0 auto}
+header{max-width:860px;margin:0 auto;padding:22px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:22px;font-weight:600}h2{font-size:18px;font-weight:600;margin:28px 0 10px}
+button{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.order{background:var(--paper);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.order.late{border-color:var(--red)}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.top b{font-size:17px}
+.muted{color:var(--muted);font-size:14px}.late .age{color:var(--red);font-weight:600}
+.pieces{list-style:none;padding:0;margin:10px 0}
+.pieces label{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line);cursor:pointer}
+.pieces input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+img{width:64px;height:46px;object-fit:contain;background:#fff;flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+input[type=search]{font:inherit;font-size:16px;width:100%;height:46px;padding:0 12px;border:1px solid var(--line);background:var(--paper)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1;min-width:0}.step{display:flex;align-items:center}.step button{width:44px;padding:0}.step span{min-width:38px;text-align:center;font-weight:600}
+#msg{position:fixed;inset:auto 16px 16px;max-width:420px;margin:auto;background:var(--ink);color:#fff;padding:12px 16px;text-align:center}
+[hidden]{display:none!important}bdi{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<header><h1>الستوك والحجوزات</h1><button id="reload">تحديث</button></header>
+<main id="main"><p class="muted">بيحمّل…</p></main>
+<div id="msg" role="status" hidden></div>
+<script src="assets/js/products.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), main = $("#main");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const INFO = {}; window.PRODUCTS.forEach(p => p.variants.forEach(v => INFO[p.id + "|" + v.code] = { name: p.model + " " + v.code.toUpperCase(), color: v.color, img: v.img[0] }));
+  const info = k => INFO[k] || { name: k, color: "", img: "" };
+  let key = ""; const h = new URLSearchParams(location.hash.slice(1)).get("k");
+  try { if (h) localStorage.setItem("vh_team", h); key = h || localStorage.getItem("vh_team") || ""; } catch { key = h || ""; }
+  if (h) history.replaceState(null, "", location.pathname);
+  let data = null, q = "", t;
+  const say = m => { const e = $("#msg"); e.textContent = m; e.hidden = false; clearTimeout(t); t = setTimeout(() => e.hidden = true, 3500); };
+  async function call(body) {
+    const r = await fetch("/api/team", { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + key, ...(body ? { "content-type": "application/json" } : {}) }, body: body && JSON.stringify(body) }).catch(() => null);
+    if (r && r.status === 401) { main.innerHTML = "<p>اللينك ده مش مظبوط. افتحي اللينك الكامل بتاع التيم.</p>"; return false; }
+    if (!r || !r.ok) { say("مقدرناش نوصل للسيستم. جرّبي تاني."); return false; }
+    data = await r.json(); draw(); return true;
+  }
+  const age = d => { const n = Math.floor((Date.now() - new Date(d)) / 36e5); return n < 1 ? "من أقل من ساعة" : n < 48 ? `من ${n} ساعة` : `من ${Math.floor(n / 24)} يوم`; };
+  const pic = i => i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : "";
+  function draw() {
+    const orders = {}; data.holds.filter(x => x.status === "held").forEach(x => (orders[x.order_no] ||= { no: x.order_no, kind: x.kind, created: x.created, items: [] }).items.push(x));
+    const list = Object.values(orders);
+    main.innerHTML = `<h2>حجوزات مفتوحة (${list.length})</h2><p class="muted" style="margin-bottom:12px">القطع دي محجوزة ومش متاحة على الموقع. بيانات العميل في شيت Vision orders بنفس رقم الأوردر.</p>
+    ${list.map(o => { const late = Date.now() - new Date(o.created) > 48 * 36e5, T = o.kind === "try"; return `<form class="order ${late ? "late" : ""}" data-no="${esc(o.no)}">
+      <div class="top"><b dir="ltr">${esc(o.no)}</b><span>${T ? "تجربة منزلية" : "طلب شراء"}</span><span class="muted age">${age(o.created)}${late ? " · محتاج متابعة" : ""}</span></div>
+      <ul class="pieces">${o.items.map(x => { const i = info(x.key); return `<li><label><input type="checkbox" value="${esc(x.key)}" ${T ? "" : "checked"}>${pic(i)}<span><bdi>${esc(i.name)}</bdi> · ${esc(i.color)}${x.qty > 1 ? ` × ${x.qty}` : ""}</span></label></li>`; }).join("")}</ul>
+      <p class="muted" style="margin-bottom:10px">علّمي على اللي العميل اشتراه. الباقي هيرجع للستوك.</p>
+      <div class="acts"><button class="main" name="done">اقفل الأوردر</button><button name="none" value="1">اترفض أو ماخدش حاجة</button></div></form>`; }).join("") || "<p>مفيش حجوزات مفتوحة.</p>"}
+    <h2>الستوك</h2><input type="search" id="q" placeholder="دوّري بالموديل، مثلًا AN2002" aria-label="بحث في الستوك" value="${esc(q)}"><div id="stock"></div>`;
+    stock();
+  }
+  function stock() {
+    const norm = s => s.toLowerCase().replace(/[\s-]/g, ""), n = norm(q);
+    const rows = data.stock.map(r => ({ ...r, i: info(r.key) })).filter(r => !n || norm(r.i.name + r.i.color).includes(n)).sort((a, b) => (a.onhand - a.held) - (b.onhand - b.held));
+    $("#stock").innerHTML = `<p class="muted" style="margin:8px 0">${rows.length} لون. الرقم اللي بتغيّريه هو القطع الموجودة، ومنها المحجوز.</p>` + rows.slice(0, 60).map(r => `<div class="row" data-key="${esc(r.key)}">${pic(r.i)}<div class="n"><bdi>${esc(r.i.name)}</bdi><div class="muted">${esc(r.i.color)} · متاح ${Math.max(0, r.onhand - r.held)}${r.held ? ` · محجوز ${r.held}` : ""}</div></div>
+      <div class="step"><button data-d="-1" aria-label="نقّص" ${r.onhand ? "" : "disabled"}>−</button><span>${r.onhand}</span><button data-d="1" aria-label="زوّد">+</button></div></div>`).join("") + (rows.length > 60 ? '<p class="muted">اكتبي الموديل علشان تشوفي الباقي.</p>' : "");
+  }
+  document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; stock(); } });
+  document.addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.target, none = e.submitter && e.submitter.name === "none";
+    const sold = none ? [] : [...f.querySelectorAll("input:checked")].map(x => x.value);
+    if (!none && !sold.length) { say("علّمي على القطع اللي اتباعت، أو دوسي: اترفض أو ماخدش حاجة"); return; }
+    const all = f.querySelectorAll("input").length;
+    if (!confirm(`${f.dataset.no}\nاتباع: ${sold.map(k => info(k).name).join("، ") || "ولا حاجة"}\nهيرجع للستوك: ${all - sold.length}\n\nتأكيد؟`)) return;
+    f.querySelectorAll("button").forEach(b => b.disabled = true);
+    if (await call({ action: "close", no: f.dataset.no, sold })) say("اتقفل والستوك اتحدّث"); else f.querySelectorAll("button").forEach(b => b.disabled = false);
+  });
+  document.addEventListener("click", async e => {
+    if (e.target.id === "reload") return call();
+    const b = e.target.closest("[data-d]"); if (!b) return;
+    const k = b.closest("[data-key]").dataset.key, r = data.stock.find(x => x.key === k); b.disabled = true;
+    const y = scrollY; if (await call({ action: "set", key: k, onhand: r.onhand + +b.dataset.d })) { scrollTo(0, y); say("اتحفظ"); } else b.disabled = false;
+  });
+  call();
+})();
+</script>
+</body>
+</html>

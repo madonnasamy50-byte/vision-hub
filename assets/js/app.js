@@ -7,7 +7,12 @@
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   // web stock (stock.js): 0 pieces = sold out; a colour missing from the file has no limit except 10 per order
   const STOCK = window.STOCK || {};
-  P.forEach(p => p.variants.forEach(v => { if (STOCK[`${p.id}|${v.code}`] <= 0) v.soldOut = true; }));
+  let RESERVED = new Set();   // colours whose remaining pieces are all out with other customers
+  const applyStock = () => P.forEach(p => {
+    if (p.variants.every(v => `${p.id}|${v.code}` in STOCK)) p.soldOut = false;   // counted colour by colour
+    p.variants.forEach(v => { const n = STOCK[`${p.id}|${v.code}`]; if (n !== undefined) v.soldOut = n <= 0; });
+  });
+  applyStock();
   // the last piece of a colour is for buying only, so it never leaves the shop on a try-on
   const lastPiece = (id, code) => STOCK[`${id}|${code}`] === 1;
   const maxQty = (id, code) => Math.min(10, Math.max(0, STOCK[`${id}|${code}`] ?? 10));
@@ -153,8 +158,10 @@
   /* ---------------- state ---------------- */
   // a bag or try-on list saved on an earlier visit is brought in line with today's stock
   const inStock = i => byId[i.id] && !isOut(byId[i.id], variant(byId[i.id], i.code));
-  let cart = store.get("cart", []).filter(inStock).map(i => ({ ...i, qty: Math.min(i.qty, maxQty(i.id, i.code)) }));
-  let tray = store.get("tray", []).filter(i => inStock(i) && !lastPiece(i.id, i.code));
+  const fitCart = list => list.filter(inStock).map(i => ({ ...i, qty: Math.min(i.qty, maxQty(i.id, i.code)) }));
+  const fitTray = list => list.filter(i => inStock(i) && !lastPiece(i.id, i.code));
+  let cart = fitCart(store.get("cart", []));
+  let tray = fitTray(store.get("tray", []));
   const saveCart = () => { store.set("cart", cart); renderCartBits(); };
   const saveTray = () => { store.set("tray", tray); renderTrayBits(); };
 
@@ -281,6 +288,10 @@
         <a class="btn btn--gold btn--sm" href="#/try-home">${L("Book try-on", "احجز التجربة")}</a></div>`;
       el.hidden = false; document.body.classList.add("has-tray");
     }
+    $$("[data-id][data-code]").forEach(el => {
+      const held = RESERVED.has(`${el.dataset.id}|${el.dataset.code}`);
+      $$(".soldout b, .btn--out", el).forEach(x => x.textContent = held ? L("Reserved for now", "محجوزة حاليًا") : L("Sold out", "نفذت الكمية"));
+    });
     $$("[data-try]").forEach(btn => {
       const card = btn.closest("[data-id]");
       const on = inTray(card.dataset.id, card.dataset.code);
@@ -793,11 +804,59 @@
     });
     return ok;
   }
+  async function api(path, opt = {}) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+    try { const x = await fetch(path, { ...opt, signal: c.signal }); return { status: x.status, data: await x.json() }; }
+    catch { return null; } finally { clearTimeout(t); }
+  }
+  function setStock(data) {
+    if (!data || !data.free) return false;
+    const before = JSON.stringify([STOCK, [...RESERVED]]);
+    Object.assign(STOCK, data.free); RESERVED = new Set(data.reserved || []);
+    applyStock();
+    return before !== JSON.stringify([STOCK, [...RESERVED]]);
+  }
+  const reserve = async (no, kind, items) => {
+    const x = await api("/api/reserve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ no, kind, items: items.map(i => ({ key: `${i.id}|${i.code}`, qty: i.qty })) }) });
+    return x && x.status === 409 ? x.data : null;
+  };
+  // someone else took a piece while this customer was filling the form: update the list, keep what they typed
+  function stockChanged(kind, typed, data) {
+    setStock(data);
+    const names = (data.out || []).map(k => { const [id, code] = k.split("|"), p = byId[id]; return p ? `${esc(p.model)} · ${esc(colName(variant(p, code)))}` : ""; }).filter(Boolean).join(L(", ", "، "));
+    if (kind === "try") { tray = fitTray(tray); saveTray(); }
+    else if (buyNow) { buyNow = fitCart([buyNow])[0] || null; }
+    cart = fitCart(cart); saveCart();
+    route.keepScroll = true; route();
+    const f = $("#tryForm") || $("#orderForm");
+    if (f) { Object.entries(typed).forEach(([k, v]) => { if (f.elements[k] && k !== "pay") f.elements[k].value = v; }); f.elements.gov.dispatchEvent(new Event("change", { bubbles: true })); }
+    const at = f || $("#app section");
+    at.insertAdjacentHTML("afterbegin", `<p class="stock-note" role="alert">${L(`Someone just booked: ${names}. We updated your list; check it and try again.`, `حد لسه حاجز: ${names}. حدّثنا اختياراتك، راجعها وجرّب تاني.`)}</p>`);
+    at.scrollIntoView({ behavior: "smooth", block: "start" });
+    step("Stock ran out at booking");
+  }
+  // live stock from the database; stock.js is used until it arrives, or if it cannot be reached
+  async function refreshStock() {
+    const x = await api("/api/stock");
+    if (!x || x.status !== 200 || !setStock(x.data)) return;
+    const c = fitCart(cart), t = fitTray(tray);
+    if (JSON.stringify(c) !== JSON.stringify(cart)) { cart = c; saveCart(); }
+    if (JSON.stringify(t) !== JSON.stringify(tray)) { tray = t; saveTray(); }
+    if (!$("#orderForm") && !$("#tryForm") && !document.querySelector("video")?.currentTime) { route.keepScroll = true; route(); }
+  }
   // Orders go to the Google Sheet through orderWebhook only (no WhatsApp).
-  function sendOrder(kind, form, items) {
+  let sending = false;
+  async function sendOrder(kind, form, items) {
+    if (sending) return;
     const d = Object.fromEntries(new FormData(form));
     const no = "VH-" + Date.now().toString(36).toUpperCase().slice(-6);
     const sub = cartTotal(items), ship = shipFor(d.gov, kind === "order" ? items : []) || 0, total = kind === "order" ? sub + ship : sub;
+    // hold the pieces first; only a clear "not enough left" stops the order, a connection problem never does
+    const btn = $("button[type=submit]", form); sending = true; btn.disabled = true;
+    const res = await reserve(no, kind, items);
+    sending = false; btn.disabled = false;
+    if (res) { stockChanged(kind, d, res); return; }
+    if (kind === "try") d.time = `${d.time} | الشحن ${ship} ج.م`;   // shown next to the visit time in the orders sheet
     if (S.orderWebhook) {
       fetch(S.orderWebhook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ no, kind, lang, ...d, items: items.map(i => ({ model: byId[i.id].model, code: i.code, color: variant(byId[i.id], i.code).color, qty: i.qty || 1, price: byId[i.id].price })), subtotal: sub, shipping: ship, total, date: new Date().toISOString() }) }).catch(() => { });
     }
@@ -998,4 +1057,5 @@
 
   applyLang();
   route();
+  refreshStock();
 })();
