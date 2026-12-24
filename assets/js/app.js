@@ -5,6 +5,10 @@
   const S = window.STORE;
   const P = window.PRODUCTS;
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  // web stock (stock.js): 0 pieces = sold out; a colour missing from the file has no limit except 10 per order
+  const STOCK = window.STOCK || {};
+  P.forEach(p => p.variants.forEach(v => { if (STOCK[`${p.id}|${v.code}`] <= 0) v.soldOut = true; }));
+  const maxQty = (id, code) => Math.min(10, Math.max(0, STOCK[`${id}|${code}`] ?? 10));
   // best sellers: "best" is the position in the section (1, 2, 3...)
   const bestSellers = () => P.filter(p => p.best && !allOut(p)).sort((a, b) => a.best - b.best);
   const $ = (s, el = document) => el.querySelector(s);
@@ -145,8 +149,10 @@
     </div>`;
 
   /* ---------------- state ---------------- */
-  let cart = store.get("cart", []).filter(i => byId[i.id]);
-  let tray = store.get("tray", []).filter(i => byId[i.id]);
+  // a bag or try-on list saved on an earlier visit is brought in line with today's stock
+  const inStock = i => byId[i.id] && !isOut(byId[i.id], variant(byId[i.id], i.code));
+  let cart = store.get("cart", []).filter(inStock).map(i => ({ ...i, qty: Math.min(i.qty, maxQty(i.id, i.code)) }));
+  let tray = store.get("tray", []).filter(inStock);
   const saveCart = () => { store.set("cart", cart); renderCartBits(); };
   const saveTray = () => { store.set("tray", tray); renderTrayBits(); };
 
@@ -183,11 +189,15 @@
   }
 
   /* ---------------- cart ---------------- */
+  const stockToast = max => toast(L(`Only ${max} available in this colour`, `المتاح من اللون ده ${max} بس`));
   function addToCart(id, code, qty = 1, open = false) {
     const p = byId[id]; const v = variant(p, code);
     if (isOut(p, v)) { toast(L("Sorry, this one is sold out", "للأسف النظارة دي نفذت")); return; }
     const line = cart.find(i => i.id === id && i.code === v.code);
-    line ? line.qty = Math.min(line.qty + qty, 10) : cart.push({ id, code: v.code, qty });
+    const max = maxQty(id, v.code), had = line ? line.qty : 0;
+    if (had >= max) { stockToast(max); if (open) openCart(); return; }
+    qty = Math.min(qty, max - had);
+    line ? line.qty += qty : cart.push({ id, code: v.code, qty });
     saveCart();
     track("AddToCart", { value: p.price * qty, content_ids: [id + "-" + v.code], content_type: "product" });
     $("#cartBtn").classList.remove("bump"); void $("#cartBtn").offsetWidth; $("#cartBtn").classList.add("bump");
@@ -885,6 +895,7 @@
         history.replaceState(null, "", `#/p/${p.id}?c=${encodeURIComponent(v.code)}`);
         host.dataset.code = v.code;
         host.classList.toggle("is-out", isOut(p, v));
+        const qs = $("#pdpQty span"); qs.textContent = Math.max(1, Math.min(+qs.textContent, maxQty(p.id, v.code)));
         setImg($(".gallery__img", host), v.img[0], "big");
         $(".gallery__img", host).alt = `${title(p)} ${p.model} ${colName(v)}`;
         $(".gallery__thumbs", host).innerHTML = v.img.map((u, k) => `<button class="thumb ${k ? "" : "on"}" data-img="${k}">${imgTag(u, "", "", "small")}</button>`).join("");
@@ -924,7 +935,7 @@
     }
     if (t.closest("[data-clear-buynow]")) { buyNow = null; route(); e.preventDefault(); return; }
     const pq = t.closest("[data-pq]");
-    if (pq) { const s = $("#pdpQty span"); s.textContent = Math.max(1, Math.min(10, +s.textContent + +pq.dataset.pq)); return; }
+    if (pq) { const s = $("#pdpQty span"); const c = pq.closest(".pdp"), max = maxQty(c.dataset.id, c.dataset.code), n = +s.textContent + +pq.dataset.pq; if (n > max && max) stockToast(max); s.textContent = Math.max(1, Math.min(max, n)); return; }
     const tr = t.closest("[data-try]");
     if (tr) {
       e.preventDefault();
@@ -935,7 +946,7 @@
     const un = t.closest("[data-untray]");
     if (un) { tray.splice(+un.dataset.untray, 1); saveTray(); route.keepScroll = true; route(); return; }
     const q = t.closest(".qty[data-idx] button");
-    if (q) { const i = +q.parentElement.dataset.idx; cart[i].qty += +q.dataset.q; if (cart[i].qty < 1) cart.splice(i, 1); else cart[i].qty = Math.min(cart[i].qty, 10); saveCart(); return; }
+    if (q) { const i = +q.parentElement.dataset.idx; cart[i].qty += +q.dataset.q; if (cart[i].qty < 1) cart.splice(i, 1); else { const max = maxQty(cart[i].id, cart[i].code); if (cart[i].qty > max) { cart[i].qty = max; stockToast(max); } } saveCart(); return; }
     const rm = t.closest("[data-rm]");
     if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); return; }
     if (t.closest("[data-open-cart]") || t.closest("#cartBtn")) { openCart(); return; }
