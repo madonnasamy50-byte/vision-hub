@@ -447,7 +447,7 @@
 
     <section class="wrap">
       ${sectionHead(L("Most loved", "الأكثر طلبًا"), L("Our customers' picks", "اختيارات عملائنا"), [L("All best sellers", "كل الأكثر مبيعًا"), "#/shop?best=1"])}
-      <div class="best-grid">${grid(best, 4)}</div>
+      <div class="best-grid">${grid(best.slice(0, 12), 4)}</div>
     </section>
 
     <section class="offer-band" data-pct="${OFF}%">
