@@ -1,6 +1,8 @@
 /* ============================================================
    Web stock: how many pieces are left of every colour.
    Source: مخزن ويب.xlsx, minus website orders 2146, 2150 and VH-WKGJBG (updated 24 Dec 2026).
+   Also minus pieces held for home try-on: VH-XKXEWA and VH-0ZPPNT (5 each). Add back what the customer returns.
+   1 = last piece: it can be bought but not booked for home try-on.
    Change a number here when stock changes. 0 = the colour shows as sold out.
    A customer can never order more than the number written here.
    ============================================================ */
@@ -63,17 +65,17 @@ window.STOCK = {
   "es-3d-10188|C1": 6,            // ES-3D 10188 C1 · barcode 5290
   "es-3d-10188|C3": 6,            // ES-3D 10188 C3 · barcode 5292
   "es-3d-2201|C5": 6,             // ES-3D 2201 C5 · barcode 5288
-  "es-3d-10175|C3": 6,            // ES-3D 10175 C3 · barcode 5287
+  "es-3d-10175|C3": 5,            // ES-3D 10175 C3 · barcode 5287
   "es-3d-10175|C4": 6,            // ES-3D 10175 C4 · barcode 5286
   "es-3d-4378|C4": 6,             // ES-3D 4378 C4 · barcode 5285
   "es-3d-4378|C1": 6,             // ES-3D 4378 C1 · barcode 5283
   "es-3d-6005|C4": 6,             // ES-3D 6005 C4 · barcode 5280
   "es-3d-6005|C2": 6,             // ES-3D 6005 C2 · barcode 5282
   "es-3d-6005|C3": 6,             // ES-3D 6005 C3 · barcode 5281
-  "es-3d-23sa050|C1": 6,          // ES-3D 23SA050 C1 · barcode 5279
+  "es-3d-23sa050|C1": 4,          // ES-3D 23SA050 C1 · barcode 5279
   "es-3d-23sa052|C1": 0,          // ES-3D 23SA052 C1 · barcode 5301 · marked sold out (sheet says 6)
   "es-3d-5345|C3": 6,             // ES-3D 5345 C3 · barcode 5275
-  "es-3d-5345|C1": 6,             // ES-3D 5345 C1 · barcode 5274
+  "es-3d-5345|C1": 5,             // ES-3D 5345 C1 · barcode 5274
   "es-3d-10046|C2": 6,            // ES-3D 10046 C2 · barcode 5273
   "es-3d-10046|C1": 6,            // ES-3D 10046 C1 · barcode 5272
   "es-3d-10139|C1": 6,            // ES-3D 10139 C1 · barcode 5268
@@ -88,7 +90,7 @@ window.STOCK = {
   "es-3d-4487|C3": 6,             // ES-3D 4487 C3 · barcode 5260
   "es-3d-9010|C3": 6,             // ES-3D 9010 C3 · barcode 5258
   "es-3d-10137|C4": 6,            // ES-3D 10137 C4 · barcode 5257
-  "es-3d-7151|C1": 6,             // ES-3D 7151 C1 · barcode 5252
+  "es-3d-7151|C1": 5,             // ES-3D 7151 C1 · barcode 5252
   "es-3d-10038|C5": 6,            // ES-3D 10038 C5 · barcode 5251
   "es-3d-10149|C2": 6,            // ES-3D 10149 C2 · barcode 5250
   "es-3d-10176|C3": 6,            // ES-3D 10176 C3 · barcode 5247
@@ -100,7 +102,7 @@ window.STOCK = {
   "as-1542|c4": 5,                // AS 1542 C4 · barcode 5556
   "as-1542|c1": 5,                // AS 1542 C1 · barcode 5555
   "as-6807|c2": 5,                // AS 6807 C2 · barcode 5554
-  "as-1506|c2": 5,                // AS 1506 C2 · barcode 5551
+  "as-1506|c2": 4,                // AS 1506 C2 · barcode 5551
   "as-9010|c1": 4,                // AS 9010 C1 · barcode 5550
   "as-5200|c3": 5,                // AS 5200 C3 · barcode 5549
   "as-2502|c1": 4,                // AS 2502 C1 · barcode 5548
@@ -108,7 +110,7 @@ window.STOCK = {
   "an3288|C1": 5,                 // AN3288 C1 · barcode 5545
   "an13459|C3": 4,                // AN13459 C3 · barcode 5543
   "an13451|C8": 5,                // AN13451 C8 · barcode 5542
-  "an6104|B1": 5,                 // AN6104 B1 · barcode 5541
+  "an6104|B1": 4,                 // AN6104 B1 · barcode 5541
   "an2434|C03": 5,                // AN2434 C03 · barcode 5539
   "an2287|C1": 2,                 // AN2287 C1 · barcode 5538
   "an18004|C3": 5,                // AN18004 C3 · barcode 5536
@@ -161,7 +163,7 @@ window.STOCK = {
   "es-25633|c4": 4,               // ES 25633 C4 · barcode 5227
   "es-40044|c8": 2,               // ES 40044 C8 · barcode 5197
   "es-40044|c9": 2,               // ES 40044 C9 · barcode 5210
-  "es-88027|c9": 2,               // ES 88027 C9 · barcode 5205
+  "es-88027|c9": 1,               // ES 88027 C9 · barcode 5205
   "es-88027|c5": 3,               // ES 88027 C5 · barcode 5233
   "es-25653|c2": 2,               // ES 25653 C2 · barcode 5212
   "es-25653|c4": 3,               // ES 25653 C4 · barcode 5226
@@ -177,12 +179,12 @@ window.STOCK = {
   "es-40120|c4": 4,               // ES 40120 C4 · barcode 5237
   "as-5004|c2": 5,                // AS 5004 C2 · barcode 5552
   "as-88207|c8": 5,               // AS 88207 C8 · barcode 5553
-  "as-40231|c1": 5,               // AS 40231 C1 · barcode 5557
+  "as-40231|c1": 4,               // AS 40231 C1 · barcode 5557
   "as-40227|c4": 5,               // AS 40227 C4 · barcode 5558
   "as-40227|c7": 5,               // AS 40227 C7 · barcode 5565
   "as-88026|c7": 5,               // AS 88026 C7 · barcode 5559
   "as-88027|c9": 5,               // AS 88027 C9 · barcode 5561
-  "as-40229|c4": 5,               // AS 40229 C4 · barcode 5563
+  "as-40229|c4": 4,               // AS 40229 C4 · barcode 5563
   "as-88297|c5": 5,               // AS 88297 C5 · barcode 5564
   "es-5565|c2": 2,                // ES 5565 C2 · barcode 5318
   "es-5565|c1": 2,                // ES 5565 C1 · barcode 5317

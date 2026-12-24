@@ -632,3 +632,6 @@ html,body{overflow-x:clip}
 .paybox__eq i{align-self:center;font-style:normal;font-size:30px;line-height:1;color:var(--gold-ink)}
 @media(max-width:560px){.paybox{padding:20px 16px}.paybox__eq{gap:10px}.paybox__eq b{font-size:16px}}
 .paybox__note{margin:14px 0 0;font-weight:500}
+
+/* last piece of a colour: buy only, no home try-on */
+[data-try]:disabled,[data-try]:disabled:hover{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}

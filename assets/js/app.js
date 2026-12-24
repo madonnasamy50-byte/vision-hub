@@ -8,6 +8,8 @@
   // web stock (stock.js): 0 pieces = sold out; a colour missing from the file has no limit except 10 per order
   const STOCK = window.STOCK || {};
   P.forEach(p => p.variants.forEach(v => { if (STOCK[`${p.id}|${v.code}`] <= 0) v.soldOut = true; }));
+  // the last piece of a colour is for buying only, so it never leaves the shop on a try-on
+  const lastPiece = (id, code) => STOCK[`${id}|${code}`] === 1;
   const maxQty = (id, code) => Math.min(10, Math.max(0, STOCK[`${id}|${code}`] ?? 10));
   // best sellers: "best" is the position in the section (1, 2, 3...)
   const bestSellers = () => P.filter(p => p.best && !allOut(p)).sort((a, b) => a.best - b.best);
@@ -152,7 +154,7 @@
   // a bag or try-on list saved on an earlier visit is brought in line with today's stock
   const inStock = i => byId[i.id] && !isOut(byId[i.id], variant(byId[i.id], i.code));
   let cart = store.get("cart", []).filter(inStock).map(i => ({ ...i, qty: Math.min(i.qty, maxQty(i.id, i.code)) }));
-  let tray = store.get("tray", []).filter(inStock);
+  let tray = store.get("tray", []).filter(i => inStock(i) && !lastPiece(i.id, i.code));
   const saveCart = () => { store.set("cart", cart); renderCartBits(); };
   const saveTray = () => { store.set("tray", tray); renderTrayBits(); };
 
@@ -256,6 +258,7 @@
     const p = byId[id], v = variant(p, code);
     if (inTray(id, v.code)) { tray = tray.filter(t => !(t.id === id && t.code === v.code)); saveTray(); return false; }
     if (isOut(p, v)) { toast(L("Sorry, this one is sold out", "للأسف النظارة دي نفذت")); return null; }
+    if (lastPiece(id, v.code)) { toast(L("This is the last piece, so it's available to buy only", "دي آخر قطعة، فمتاحة للشراء بس")); return null; }
     if (tray.length >= MAX) { toast(L(`You can pick up to ${MAX} frames for Home Try-On. Remove one first.`, `تقدر تختار ${MAX} نظارات بس للتجربة المنزلية. شيل واحدة الأول.`)); return null; }
     tray.push({ id, code: v.code }); saveTray();
     track("AddToWishlist", { content_ids: [id + "-" + v.code] });
@@ -281,8 +284,9 @@
     $$("[data-try]").forEach(btn => {
       const card = btn.closest("[data-id]");
       const on = inTray(card.dataset.id, card.dataset.code);
-      btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
-      if (btn.dataset.label !== undefined) btn.querySelector("span").textContent = on ? L("In your try-on list ✓", "في قائمة التجربة ✓") : L("Try it at home", "جرّبها في البيت");
+      const last = lastPiece(card.dataset.id, card.dataset.code);
+      btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on); btn.disabled = last;
+      if (btn.dataset.label !== undefined) btn.querySelector("span").textContent = last ? L("Last piece · Buy only", "آخر قطعة · للشراء بس") : on ? L("In your try-on list ✓", "في قائمة التجربة ✓") : L("Try it at home", "جرّبها في البيت");
     });
   }
 
@@ -727,7 +731,7 @@
       const p = byId[t.id], v = variant(p, t.code);
       return `<div class="tslot">${imgTag(v.img[0], p.model, "", "small")}<b>${esc(p.model)}</b><small>${esc(colName(v))}</small><button data-untray="${k}" aria-label="${L("Remove", "شيل")}">×</button></div>`;
     }).join("");
-    const suggestions = bestSellers().filter(p => !tray.some(t => t.id === p.id)).slice(0, 8);
+    const suggestions = bestSellers().filter(p => !tray.some(t => t.id === p.id) && !lastPiece(p.id, (p.variants.find(v => !v.soldOut) || p.variants[0]).code)).slice(0, 8);
     return `
     <section class="try-hero">
       <span class="eyebrow eyebrow--light">${L("Home Try-On", "التجربة المنزلية")}</span>
