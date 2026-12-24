@@ -636,3 +636,10 @@ html,body{overflow-x:clip}
 /* last piece of a colour: buy only, no home try-on */
 [data-try]:disabled,[data-try]:disabled:hover{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
 .stock-note{background:#fbeeda;border:1px solid var(--gold);color:var(--ink);padding:12px 14px;margin:0 0 18px;font-weight:500}
+
+/* only 1 or 2 pieces left */
+.low{color:var(--sale);font-weight:600;font-size:13px}
+.low[hidden]{display:none}
+.card__media .low{position:absolute;bottom:10px;inset-inline-start:10px;z-index:1;background:#fff;border:1px solid var(--sale);line-height:1.7;padding:2px 8px}
+.low--lg{font-size:16px;margin:18px 0 0}
+.low--lg:not([hidden])+.buy{margin-top:10px}

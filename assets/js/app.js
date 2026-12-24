@@ -291,6 +291,9 @@
     $$("[data-id][data-code]").forEach(el => {
       const held = RESERVED.has(`${el.dataset.id}|${el.dataset.code}`);
       $$(".soldout b, .btn--out", el).forEach(x => x.textContent = held ? L("Reserved for now", "محجوزة حاليًا") : L("Sold out", "نفذت الكمية"));
+      // low-stock line: real count from the live stock, shown for the last 1 or 2 pieces only
+      const n = STOCK[`${el.dataset.id}|${el.dataset.code}`], low = n === 1 || n === 2;
+      $$("[data-low]", el).forEach(x => { x.hidden = !low; x.textContent = low ? L(`Only ${n} left in stock`, `فاضل ${n} بس في الستوك`) : ""; });
     });
     $$("[data-try]").forEach(btn => {
       const card = btn.closest("[data-id]");
@@ -310,7 +313,7 @@
         ${v.img[1] ? imgTag(v.img[1], "", "card__img2") : ""}
         <span class="tag" dir="ltr">-${pct(p)}%</span>
         ${p.best ? `<span class="tag tag--dark">${L("Best seller", "الأكثر مبيعًا")}</span>` : ""}
-        ${outBadge}
+        ${outBadge}<span class="low" data-low hidden></span>
       </a>
       ${swatches(p, v.code)}
       <div class="card__info">
@@ -661,6 +664,7 @@
           <div class="pdp__colour"><span>${L("Colour", "اللون")}:</span> <b class="pdp__colour-name">${esc(colName(v))}</b> <small class="muted">(${nC} ${nC > 1 ? L("colours", "ألوان") : L("colour", "لون")})</small></div>
           ${swatches(p, v.code, "lg")}
           <p class="pdp__desc">${L(...TYPE_COPY[p.type])} ${L(...SHAPE_COPY[p.shape])}</p>
+          <p class="low low--lg" data-low hidden></p>
           <div class="buy">
             <div class="qty qty--lg" id="pdpQty"><button data-pq="-1" aria-label="${L("Decrease", "أقل")}">−</button><span>1</span><button data-pq="1" aria-label="${L("Increase", "أكتر")}">+</button></div>
             <button class="btn btn--line btn--grow" data-pdp-add>${L("Add to bag", "أضف للسلة")}</button>
