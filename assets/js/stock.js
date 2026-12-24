@@ -1,6 +1,6 @@
 /* ============================================================
    Web stock: how many pieces are left of every colour.
-   Source: مخزن ويب.xlsx, minus confirmed website orders 2146 and 2150 (updated 24 Dec 2026).
+   Source: مخزن ويب.xlsx, minus website orders 2146, 2150 and VH-WKGJBG (updated 24 Dec 2026).
    Change a number here when stock changes. 0 = the colour shows as sold out.
    A customer can never order more than the number written here.
    ============================================================ */
@@ -101,7 +101,7 @@ window.STOCK = {
   "as-1542|c1": 5,                // AS 1542 C1 · barcode 5555
   "as-6807|c2": 5,                // AS 6807 C2 · barcode 5554
   "as-1506|c2": 5,                // AS 1506 C2 · barcode 5551
-  "as-9010|c1": 5,                // AS 9010 C1 · barcode 5550
+  "as-9010|c1": 4,                // AS 9010 C1 · barcode 5550
   "as-5200|c3": 5,                // AS 5200 C3 · barcode 5549
   "as-2502|c1": 4,                // AS 2502 C1 · barcode 5548
   "as-9009|c1": 1,                // AS 9009 C1 · barcode 5359
