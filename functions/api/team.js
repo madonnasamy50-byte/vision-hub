@@ -25,6 +25,14 @@ export async function onRequest({ request, env }) {
       db.prepare("UPDATE holds SET status = 'sold', closed = ?3 WHERE order_no = ?1 AND key = ?2 AND status = 'held'").bind(b.no, k, now)
     ]);
     await db.batch([...st, db.prepare("UPDATE holds SET status = 'returned', closed = ?2 WHERE order_no = ?1 AND status = 'held'").bind(b.no, now)]);
+  } else if (b.action === "add" && /^[A-Za-z0-9-]{2,20}$/.test(b.no) && typeof b.key === "string") {
+    // an order that did not come through this site (old website, phone, branch)
+    const l = await levels(db);
+    if (!(l.free[b.key] > 0)) return json({ error: "none_left" }, 409);
+    const old = await db.prepare("SELECT kind, status FROM holds WHERE order_no = ?1 ORDER BY (key = ?2) DESC, (status = 'held') ASC").bind(b.no, b.key).all();
+    if (old.results.some(x => x.status !== "held")) return json({ error: "closed" }, 409);
+    const r = await db.prepare("INSERT OR IGNORE INTO holds (order_no, kind, key, qty, created) VALUES (?, ?, ?, 1, ?)").bind(b.no, old.results[0]?.kind || "order", b.key, now).run();
+    if (!r.meta.changes) return json({ error: "exists" }, 409);
   } else if (b.action === "set" && typeof b.key === "string" && Number.isInteger(b.onhand) && b.onhand >= 0 && b.onhand < 1000) {
     await db.prepare("UPDATE stock SET onhand = ? WHERE key = ?").bind(b.onhand, b.key).run();
   } else return json({ error: "bad" }, 400);
