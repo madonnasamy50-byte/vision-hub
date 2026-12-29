@@ -1,4 +1,4 @@
-import { init, json, levels, sha } from "../_db.js";
+import { init, json, levels, sha, cleanName, saveName } from "../_db.js";
 
 async function allowed(request, db) {
   const key = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
@@ -9,7 +9,8 @@ async function allowed(request, db) {
 async function state(db) {
   const { rows } = await levels(db);
   const { results: holds } = await db.prepare("SELECT order_no, kind, key, qty, status, created, closed FROM holds WHERE status = 'held' OR closed > ? ORDER BY created DESC").bind(new Date(Date.now() - 14 * 864e5).toISOString()).all();
-  return { stock: rows, holds };
+  const { results: names } = await db.prepare("SELECT order_no, name FROM names").all();
+  return { stock: rows, holds, names: Object.fromEntries(names.map(x => [x.order_no, x.name])) };
 }
 export async function onRequest({ request, env }) {
   const db = env.DB; await init(db);
@@ -24,7 +25,8 @@ export async function onRequest({ request, env }) {
       db.prepare("UPDATE stock SET onhand = MAX(0, onhand - COALESCE((SELECT qty FROM holds WHERE order_no = ?1 AND key = ?2 AND status = 'held'), 0)) WHERE key = ?2").bind(b.no, k),
       db.prepare("UPDATE holds SET status = 'sold', closed = ?3 WHERE order_no = ?1 AND key = ?2 AND status = 'held'").bind(b.no, k, now)
     ]);
-    await db.batch([...st, db.prepare("UPDATE holds SET status = 'returned', closed = ?2 WHERE order_no = ?1 AND status = 'held'").bind(b.no, now)]);
+    await db.batch([...st, db.prepare("UPDATE holds SET status = 'returned', closed = ?2 WHERE order_no = ?1 AND status = 'held'").bind(b.no, now),
+      db.prepare("DELETE FROM names WHERE NOT EXISTS (SELECT 1 FROM holds h WHERE h.order_no = names.order_no AND (h.status = 'held' OR h.closed > ?))").bind(new Date(Date.now() - 14 * 864e5).toISOString())]);
   } else if (b.action === "add" && /^[A-Za-z0-9-]{2,20}$/.test(b.no) && typeof b.key === "string") {
     // an order that did not come through this site (old website, phone, branch)
     const l = await levels(db);
@@ -33,6 +35,7 @@ export async function onRequest({ request, env }) {
     if (old.results.some(x => x.status !== "held")) return json({ error: "closed" }, 409);
     const r = await db.prepare("INSERT OR IGNORE INTO holds (order_no, kind, key, qty, created) VALUES (?, ?, ?, 1, ?)").bind(b.no, old.results[0]?.kind || "order", b.key, now).run();
     if (!r.meta.changes) return json({ error: "exists" }, 409);
+    if (cleanName(b.name)) await saveName(db, b.no, cleanName(b.name)).run();
   } else if (b.action === "set" && typeof b.key === "string" && Number.isInteger(b.onhand) && b.onhand >= 0 && b.onhand < 1000) {
     await db.prepare("UPDATE stock SET onhand = ? WHERE key = ?").bind(b.onhand, b.key).run();
   } else return json({ error: "bad" }, 400);

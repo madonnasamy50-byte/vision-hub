@@ -1,4 +1,4 @@
-# Cloudflare Pages settings. The database holds piece counts and order numbers only, no customer details.
+# Cloudflare Pages settings. The database holds piece counts, order numbers and customer names, no phones or addresses.
 name = "visionhubeg"
 pages_build_output_dir = "public"
 compatibility_date = "2026-10-01"

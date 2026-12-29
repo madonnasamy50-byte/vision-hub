@@ -1,6 +1,6 @@
-import { init, json, levels, sha } from "../_db.js";
+import { init, json, levels, sha, cleanName, saveName } from "../_db.js";
 
-// Holds the pieces of a new order or home try-on. Receives no customer details.
+// Holds the pieces of a new order or home try-on. Keeps the customer name only; phone and address go to the orders sheet.
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get("origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "origin" }, 403);
@@ -20,7 +20,8 @@ export async function onRequestPost({ request, env }) {
 
   try {
     // all pieces or none
-    await db.batch(items.map(i => db.prepare("INSERT INTO holds (order_no, kind, key, qty, visitor, created) VALUES (?, ?, ?, ?, ?, ?)").bind(no, kind, i.key, i.qty, visitor, now)));
+    const name = cleanName(b.name);
+    await db.batch([...items.map(i => db.prepare("INSERT INTO holds (order_no, kind, key, qty, visitor, created) VALUES (?, ?, ?, ?, ?, ?)").bind(no, kind, i.key, i.qty, visitor, now)), ...(name ? [saveName(db, no, name)] : [])]);
     return json({ ok: true });
   } catch (e) {
     if (!String(e).includes("not_enough")) throw e;

@@ -3,6 +3,8 @@ import { STOCK, HOLDS } from "./_seed.js";
 export const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
+export const cleanName = s => typeof s === "string" ? s.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) : "";
+export const saveName = (db, no, name) => db.prepare("INSERT OR REPLACE INTO names (order_no, name) VALUES (?, ?)").bind(no, name);
 export const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 
 const SCHEMA = [
@@ -10,6 +12,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS stock (key TEXT PRIMARY KEY, onhand INTEGER NOT NULL CHECK (onhand >= 0))`,
   `CREATE TABLE IF NOT EXISTS holds (order_no TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, qty INTEGER NOT NULL CHECK (qty > 0),
     status TEXT NOT NULL DEFAULT 'held', visitor TEXT, created TEXT NOT NULL, closed TEXT, PRIMARY KEY (order_no, key))`,
+  // Customer name only, for the team page. Removed 14 days after the order is closed.
+  `CREATE TABLE IF NOT EXISTS names (order_no TEXT PRIMARY KEY, name TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS holds_open ON holds (status, key)`,
   // The database itself refuses a booking when pieces run out, so two customers can never take the same one.
   // A home try-on must leave one piece in the shop: the last piece is for buying only.

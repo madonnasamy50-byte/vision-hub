@@ -821,8 +821,8 @@
     applyStock();
     return before !== JSON.stringify([STOCK, [...RESERVED]]);
   }
-  const reserve = async (no, kind, items) => {
-    const x = await api("/api/reserve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ no, kind, items: items.map(i => ({ key: `${i.id}|${i.code}`, qty: i.qty })) }) });
+  const reserve = async (no, kind, items, name) => {
+    const x = await api("/api/reserve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ no, kind, name, items: items.map(i => ({ key: `${i.id}|${i.code}`, qty: i.qty })) }) });
     return x && x.status === 409 ? x.data : null;
   };
   // someone else took a piece while this customer was filling the form: update the list, keep what they typed
@@ -858,7 +858,7 @@
     const sub = cartTotal(items), ship = shipFor(d.gov, kind === "order" ? items : []) || 0, total = kind === "order" ? sub + ship : sub;
     // hold the pieces first; only a clear "not enough left" stops the order, a connection problem never does
     const btn = $("button[type=submit]", form); sending = true; btn.disabled = true;
-    const res = await reserve(no, kind, items);
+    const res = await reserve(no, kind, items, d.name);
     sending = false; btn.disabled = false;
     if (res) { stockChanged(kind, d, res); return; }
     if (kind === "try") d.time = `${d.time} | الشحن ${ship} ج.م`;   // shown next to the visit time in the orders sheet
