@@ -47,7 +47,7 @@ input[type=search]{font:inherit;font-size:16px;width:100%;height:46px;padding:0 
   try { if (h) localStorage.setItem("vh_team", h); key = h || localStorage.getItem("vh_team") || ""; } catch { key = h || ""; }
   if (h) history.replaceState(null, "", location.pathname);
   const KEYS = {}; Object.entries(INFO).forEach(([k, i]) => KEYS[i.name.toLowerCase().replace(/[\s-]/g, "")] = k);
-  const WHY = { none_left: "اللون ده مفيش منه قطع متاحة", closed: "الأوردر ده اتقفل قبل كده", exists: "القطعة دي متسجلة على الأوردر ده" };
+  const WHY = { none_left: "اللون ده مفيش منه قطع متاحة", closed: "الأوردر ده اتقفل قبل كده", auto: "الأوردر ده بيتسجل لوحده من visionhubeg.com", exists: "القطعة دي متسجلة على الأوردر ده" };
   let data = null, q = "", t, dirty = false, addNo = "", addItem = "", addName = "";
   const say = m => { const e = $("#msg"); e.textContent = m; e.hidden = false; clearTimeout(t); t = setTimeout(() => e.hidden = true, 3500); };
   async function call(body) {

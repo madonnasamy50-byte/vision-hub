@@ -1,4 +1,5 @@
 import { STOCK, HOLDS } from "./_seed.js";
+import { LINK_SCHEMA } from "./_link.js";
 
 export const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
@@ -26,7 +27,7 @@ const SCHEMA = [
 let ready = false;
 export async function init(db) {
   if (ready) return;
-  await db.batch(SCHEMA.map(s => db.prepare(s)));
+  await db.batch([...SCHEMA, ...LINK_SCHEMA].map(s => db.prepare(s)));
   const { n } = await db.prepare("SELECT COUNT(*) AS n FROM stock").first();
   if (!n) await db.batch([
     ...Object.entries(STOCK).map(([k, q]) => db.prepare("INSERT OR IGNORE INTO stock (key, onhand) VALUES (?, ?)").bind(k, q)),
